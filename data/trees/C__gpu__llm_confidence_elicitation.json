@@ -121,9 +121,10 @@
    "id": "n037",
    "parent": "n017",
    "node_type": "EVIDENCE",
-   "status": "complete",
+   "status": "complete · 合并了 1 个同父同类节点，代表节点 id=n037",
    "current_hypothesis": "openai/gpt-4 direct inference coverage measured.",
    "key_evidence": [
+    "mode=direct",
     "successful_calls=24",
     "parse_failures=0",
     "stop=None"
@@ -136,9 +137,10 @@
    "id": "n038",
    "parent": "n017",
    "node_type": "EVIDENCE",
-   "status": "complete",
+   "status": "complete · 合并了 1 个同父同类节点，代表节点 id=n038",
    "current_hypothesis": "openai/gpt-4 reason inference coverage measured.",
    "key_evidence": [
+    "mode=reason",
     "successful_calls=24",
     "parse_failures=0",
     "stop=None"
@@ -151,9 +153,10 @@
    "id": "n039",
    "parent": "n017",
    "node_type": "EVIDENCE",
-   "status": "complete",
+   "status": "complete · 合并了 1 个同父同类节点，代表节点 id=n039",
    "current_hypothesis": "openai/gpt-4 sample_0 inference coverage measured.",
    "key_evidence": [
+    "mode=sample_0",
     "successful_calls=24",
     "parse_failures=0",
     "stop=None"
@@ -181,9 +184,10 @@
    "id": "n041",
    "parent": "n017",
    "node_type": "EVIDENCE",
-   "status": "complete",
+   "status": "complete · 合并了 1 个同父同类节点，代表节点 id=n041",
    "current_hypothesis": "openai/gpt-4 sample_2 inference coverage measured.",
    "key_evidence": [
+    "mode=sample_2",
     "successful_calls=24",
     "parse_failures=0",
     "stop=None"
@@ -199,6 +203,7 @@
    "status": "complete",
    "current_hypothesis": "openai/gpt-3.5-turbo direct inference coverage measured.",
    "key_evidence": [
+    "mode=direct",
     "successful_calls=80",
     "parse_failures=0",
     "stop=None"
@@ -214,6 +219,7 @@
    "status": "complete",
    "current_hypothesis": "openai/gpt-3.5-turbo reason inference coverage measured.",
    "key_evidence": [
+    "mode=reason",
     "successful_calls=80",
     "parse_failures=0",
     "stop=None"
@@ -244,6 +250,7 @@
    "status": "complete",
    "current_hypothesis": "openai/gpt-3.5-turbo sample_1 inference coverage measured.",
    "key_evidence": [
+    "mode=sample_1",
     "successful_calls=80",
     "parse_failures=0",
     "stop=None"
@@ -259,6 +266,7 @@
    "status": "complete",
    "current_hypothesis": "openai/gpt-3.5-turbo sample_2 inference coverage measured.",
    "key_evidence": [
+    "mode=sample_2",
     "successful_calls=80",
     "parse_failures=0",
     "stop=None"
@@ -292,7 +300,7 @@
    "id": "n055",
    "parent": "n054",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 5 个同父同类节点，代表节点 id=n055",
+   "status": "complete · 合并了 10 个同父同类节点，代表节点 id=n055",
    "current_hypothesis": "Measured strategy results on openai/gpt-3.5-turbo, arc.",
    "key_evidence": [
     "{\"strategy\": \"direct\", \"n\": 40, \"failures\": 7, \"accuracy\": 0.825, \"brier\": 0.0964375, \"ece5\": 0.05374999999999995, \"auroc\": 0.8463203463203464, \"risk_at_50\": 0.05}",
@@ -334,51 +342,6 @@
    "main_risk": "",
    "tools_called": ""
   },
-  "n071": {
-   "id": "n071",
-   "parent": "n017",
-   "node_type": "EVIDENCE",
-   "status": "complete",
-   "current_hypothesis": "openai/gpt-4 direct inference coverage measured.",
-   "key_evidence": [
-    "successful_calls=24",
-    "parse_failures=0",
-    "stop=None"
-   ],
-   "lessons": "",
-   "main_risk": "",
-   "tools_called": ""
-  },
-  "n072": {
-   "id": "n072",
-   "parent": "n017",
-   "node_type": "EVIDENCE",
-   "status": "complete",
-   "current_hypothesis": "openai/gpt-4 reason inference coverage measured.",
-   "key_evidence": [
-    "successful_calls=24",
-    "parse_failures=0",
-    "stop=None"
-   ],
-   "lessons": "",
-   "main_risk": "",
-   "tools_called": ""
-  },
-  "n073": {
-   "id": "n073",
-   "parent": "n017",
-   "node_type": "EVIDENCE",
-   "status": "complete",
-   "current_hypothesis": "openai/gpt-4 sample_0 inference coverage measured.",
-   "key_evidence": [
-    "successful_calls=24",
-    "parse_failures=0",
-    "stop=None"
-   ],
-   "lessons": "",
-   "main_risk": "",
-   "tools_called": ""
-  },
   "n074": {
    "id": "n074",
    "parent": "n017",
@@ -386,42 +349,10 @@
    "status": "complete",
    "current_hypothesis": "openai/gpt-4 sample_1 inference coverage measured.",
    "key_evidence": [
+    "mode=sample_1",
     "successful_calls=24",
     "parse_failures=0",
     "stop=None"
-   ],
-   "lessons": "",
-   "main_risk": "",
-   "tools_called": ""
-  },
-  "n075": {
-   "id": "n075",
-   "parent": "n017",
-   "node_type": "EVIDENCE",
-   "status": "complete",
-   "current_hypothesis": "openai/gpt-4 sample_2 inference coverage measured.",
-   "key_evidence": [
-    "successful_calls=24",
-    "parse_failures=0",
-    "stop=None"
-   ],
-   "lessons": "",
-   "main_risk": "",
-   "tools_called": ""
-  },
-  "n077": {
-   "id": "n077",
-   "parent": "n054",
-   "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点，代表节点 id=n077",
-   "current_hypothesis": "Measured strategy results on openai/gpt-3.5-turbo, arc.",
-   "key_evidence": [
-    "{\"strategy\": \"direct\", \"n\": 40, \"failures\": 7, \"accuracy\": 0.825, \"brier\": 0.0964375, \"ece5\": 0.05374999999999995, \"auroc\": 0.8463203463203464, \"risk_at_50\": 0.05}",
-    "{\"strategy\": \"direct_agreement\", \"n\": 39, \"failures\": 6, \"accuracy\": 0.8461538461538461, \"brier\": 0.05982905982905983, \"ece5\": 0.07692307692307693, \"auroc\": 0.9671717171717171, \"risk_at_50\": 0.0}",
-    "{\"strategy\": \"majority_verbal\", \"n\": 39, \"failures\": 4, \"accuracy\": 0.8974358974358975, \"brier\": 0.09140669515669515, \"ece5\": 0.01965811965811981, \"auroc\": 0.5642857142857143, \"risk_at_50\": 0.15384615384615385}",
-    "{\"strategy\": \"majority_vote\", \"n\": 39, \"failures\": 4, \"accuracy\": 0.8974358974358975, \"brier\": 0.07692307692307693, \"ece5\": 0.0769230769230769, \"auroc\": 0.8214285714285714, \"risk_at_50\": 0.030303030303030304}",
-    "{\"strategy\": \"majority_weighted\", \"n\": 39, \"failures\": 4, \"accuracy\": 0.8974358974358975, \"brier\": 0.07606034532659549, \"ece5\": 0.07720419396761921, \"auroc\": 0.8428571428571429, \"risk_at_50\": 0.030303030303030304}",
-    "{\"strategy\": \"reason\", \"n\": 40, \"failures\": 6, \"accuracy\": 0.85, \"brier\": 0.12262500000000001, \"ece5\": 0.06999999999999995, \"auroc\": 0.7598039215686274, \"risk_at_50\": 0.05}"
    ],
    "lessons": "",
    "main_risk": "",
@@ -524,6 +455,7 @@
    "status": "complete",
    "current_hypothesis": "meta-llama/Llama-2-13b-chat-hf direct inference coverage measured.",
    "key_evidence": [
+    "mode=direct",
     "successful_calls=24",
     "parse_failures=11",
     "stop=None"
@@ -539,6 +471,7 @@
    "status": "complete",
    "current_hypothesis": "meta-llama/Llama-2-13b-chat-hf reason inference coverage measured.",
    "key_evidence": [
+    "mode=reason",
     "successful_calls=24",
     "parse_failures=9",
     "stop=None"
@@ -554,6 +487,7 @@
    "status": "complete",
    "current_hypothesis": "meta-llama/Llama-2-13b-chat-hf sample_0 inference coverage measured.",
    "key_evidence": [
+    "mode=sample_0",
     "successful_calls=24",
     "parse_failures=11",
     "stop=None"
@@ -569,6 +503,7 @@
    "status": "complete",
    "current_hypothesis": "meta-llama/Llama-2-13b-chat-hf sample_1 inference coverage measured.",
    "key_evidence": [
+    "mode=sample_1",
     "successful_calls=24",
     "parse_failures=9",
     "stop=None"

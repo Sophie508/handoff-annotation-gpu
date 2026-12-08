@@ -54,7 +54,7 @@
    "subject_model": "gpu-local (multiple local HF models per task, see README.txt in collected_traj.zip)",
    "task": "fractal_complexity_of_language",
    "question": "Temperature, prompting, and model identity may alter the temporal scaling of token surprisal relative to paired human text.",
-   "n_nodes": 46
+   "n_nodes": 42
   },
   {
    "tree_id": "C/gpu/introspective_learning",
@@ -70,7 +70,7 @@
    "subject_model": "gpu-local (multiple local HF models per task, see README.txt in collected_traj.zip)",
    "task": "llm_confidence_elicitation",
    "question": "Black-box confidence quality depends on elicitation, aggregation, model, and dataset; controlled experiments can distinguish calibration from failure ranking.",
-   "n_nodes": 63
+   "n_nodes": 58
   },
   {
    "tree_id": "C/gpu/llms_lack_self_correction",

@@ -149,7 +149,7 @@
    "parent": "Q_NLI",
    "node_type": "EXPERIMENT",
    "status": "complete",
-   "current_hypothesis": "Test paired counterfactual simulation with and without relevant explanations.",
+   "current_hypothesis": "Test paired counterfactual simulation with and without relevant explanations. (NLI track)",
    "key_evidence": [
     "16 audited examples; two reciprocal target/proxy pairs; temperature 0."
    ],
@@ -162,7 +162,7 @@
    "parent": "Q_NLI",
    "node_type": "EXPERIMENT",
    "status": "complete",
-   "current_hypothesis": "Test paired counterfactual simulation with and without relevant explanations.",
+   "current_hypothesis": "Test paired counterfactual simulation with and without relevant explanations. (QA track)",
    "key_evidence": [
     "16 audited examples; two reciprocal target/proxy pairs; temperature 0."
    ],

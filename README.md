@@ -4,7 +4,8 @@ Fork of [handoff-annotation](https://github.com/Sophie508/handoff-annotation) po
 different dataset: the 10-task GPU trajectory snapshot from `handoff_bench`'s
 `tree_construction` branch, after conversion to the 7-type schema (RESEARCH_PROBLEM /
 RESEARCH_QUESTION / HYPOTHESIS / PLAN / EXPERIMENT / EVIDENCE / INFERENCE) and same-parent
-same-type sibling merging (2,617 raw nodes → 518). Same mechanics as the original: a
+same-type sibling merging (2,617 raw nodes → 518, then 509 after removing residual
+evidence-duplicate nodes the merge step didn't catch — see commit history). Same mechanics as the original: a
 preference-parameter quiz, then independent CONTINUE / STOP / ESCALATE labeling of decision
 points, with optional voice rationales. Fully static — answers and recordings stay in the
 annotator's browser and leave only as a downloadable zip.
