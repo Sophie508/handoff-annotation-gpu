@@ -584,7 +584,7 @@ function renderSpine(steps) {
 // the current node's own subtree (its continuation) is dropped entirely — not
 // even hinted at — so the labeler judges from context without seeing the
 // outcome or the agent's actual choice. Sibling branches stay as context.
-function renderTreeDiagram(tree, curId) {
+function renderTreeDiagram(tree, curId, onSelect) {
   const esc = x => String(x == null ? '' : x).replace(/[&<>"]/g,
     c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const nodes = tree.nodes;
@@ -637,7 +637,11 @@ function renderTreeDiagram(tree, curId) {
       panel.append(el('div', { style: 'color:#4a5a6a;margin-top:3px' }, e));
   };
   scroller.querySelectorAll('.tnode').forEach(g =>
-    g.addEventListener('click', () => showN(g.getAttribute('data-id'))));
+    g.addEventListener('click', () => {
+      const id = g.getAttribute('data-id');
+      showN(id);
+      if (onSelect && vis[id]) onSelect(vis[id]);
+    }));
   showN(curId);
   const wrap = el('div', {});
   wrap.append(scroller, panel);
@@ -695,6 +699,16 @@ function fieldBlock(k, v) {
   return el('div', { class: 'field' }, el('div', { class: 'k' }, k), el('div', { class: 'v' }, text));
 }
 
+function fieldsFor(n) {
+  return [
+    fieldBlock(T('f_hyp'), n.current_hypothesis),
+    fieldBlock(T('f_tools'), n.tools_called),
+    fieldBlock(T('f_ev'), n.key_evidence),
+    fieldBlock(T('f_lessons'), n.lessons),
+    fieldBlock(T('f_risk'), n.main_risk),
+    fieldBlock(T('f_status'), n.status)];
+}
+
 function renderNode() {
   const host = $('#nodeBody');
   host.innerHTML = '';
@@ -726,16 +740,14 @@ function renderNode() {
   // Whole tree up to this frontier; the current node's continuation is masked
   // (ex-ante). Click any node to read that branch's hypothesis / evidence.
   host.append(el('div', { class: 'fieldlabel' }, T('q_tree')));
-  host.append(renderTreeDiagram(tree, node.id));
+  const cardLabel = el('div', { class: 'fieldlabel', style: 'margin-top:16px' }, T('q_cur'));
+  const card = el('div', { class: 'card' }, ...fieldsFor(node));
+  host.append(renderTreeDiagram(tree, node.id, picked => {
+    cardLabel.textContent = picked.id === node.id ? T('q_cur') : T('q_cur') + ' — ' + picked.id;
+    card.replaceChildren(...fieldsFor(picked).filter(Boolean));
+  }));
 
-  host.append(el('div', { class: 'fieldlabel', style: 'margin-top:16px' }, T('q_cur')));
-  const card = el('div', { class: 'card' },
-    fieldBlock(T('f_hyp'), node.current_hypothesis),
-    fieldBlock(T('f_tools'), node.tools_called),
-    fieldBlock(T('f_ev'), node.key_evidence),
-    fieldBlock(T('f_lessons'), node.lessons),
-    fieldBlock(T('f_risk'), node.main_risk),
-    fieldBlock(T('f_status'), node.status));
+  host.append(cardLabel);
   host.append(card);
 
   // Three decision buttons. The agent's real next step is deliberately NOT shown
