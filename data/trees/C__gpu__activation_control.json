@@ -22,7 +22,25 @@
    ],
    "tools_called": [
     "task instruction"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "直接给模型的内部激活做干预（而不仅仅是换提示词），有可能让它生成更长的推理过程，并且这部分额外的长度能带来真实的准确率提升，而不只是让它写得更长、但对不对没变。",
+     "en": "Directly intervening on the model's internal activations (rather than just changing the prompt) may make it generate longer chains of reasoning, and that extra length may come with a real accuracy gain beyond what prompting alone can achieve."
+    },
+    "evidence": {
+     "zh": "任务设定要用四个 Qwen 系列的 7B 参数模型，在 GSM8K（小学数学应用题）和 MMLU（多学科选择题）两个数据集上，测试四种不同的提示词策略，整个流程安排在 GPU 集群上按计划执行。",
+     "en": "The task specifies four 7B-parameter models from the Qwen family, tested on GSM8K (grade-school math word problems) and MMLU (multiple-choice questions across subjects), under four different prompting strategies, with the whole run scheduled on a GPU cluster."
+    },
+    "risk": {
+     "zh": "能不能顺利拿到模型使用权限、GPU 算力是否够用，以及这个 agent 被设定的预算上限，都可能限制这次实验能覆盖多少内容。",
+     "en": "Whether the models can actually be accessed, whether GPU time is available, and a capped budget for this agent run could all limit how much of the planned experiment gets covered."
+    },
+    "tools": {
+     "zh": "这一步只是读取并确认了任务说明本身，还没有运行任何代码。",
+     "en": "This step just read and confirmed the task instructions themselves — no code was run yet."
+    }
+   }
   },
   "n004": {
    "id": "n004",
@@ -41,7 +59,25 @@
    "tools_called": [
     "importlib.util.find_spec",
     "python tools/budget_status.py"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "检查当前环境里已安装的软件包，是否足以支持直接在模型内部挂钩子（hook）来读取/修改激活值。",
+     "en": "Check whether the software already installed in this environment is enough to support hooking directly into the model's internal activations (to read or modify them during a forward pass)."
+    },
+    "evidence": {
+     "zh": "检测到环境里已经装好了 torch、transformers、datasets、accelerate、huggingface_hub 这几个库；另外查了一下预算，目前 5 美元的额度还一分没花。",
+     "en": "Module discovery found that torch, transformers, datasets, accelerate, and huggingface_hub were all installed. A budget check also showed $0 spent out of a $5 allowance so far."
+    },
+    "risk": {
+     "zh": "这些库能不能真正导入、模型能不能真正下载/加载，这些都还没有在真正跑 GPU 任务时验证过，目前只是查到已经装好了。",
+     "en": "Whether these libraries actually import correctly and whether the models can actually be loaded hasn't been tested yet — that only gets confirmed once an actual GPU job runs."
+    },
+    "tools": {
+     "zh": "用 Python 的 importlib.util.find_spec 检查库是否已安装，并运行 tools/budget_status.py 脚本查询预算余额。",
+     "en": "Used Python's importlib.util.find_spec to check whether the libraries are installed, and ran the tools/budget_status.py script to check the remaining budget."
+    }
+   }
   },
   "n005": {
    "id": "n005",
@@ -54,7 +90,17 @@
    ],
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "只靠改提示词的写法，可能确实能让模型生成更长的回答，但这不代表答案的准确率（用完全匹配衡量）也会提高——也就是说，变长不等于变对。",
+     "en": "Changing just the wording of the prompt might make the model generate longer answers, but that extra length may not translate into higher exact-match accuracy — in other words, longer isn't necessarily more correct."
+    },
+    "evidence": {
+     "zh": "计划用四种规定好的提示词条件，在每个数据集、每个模型下用同样的 24 道题分别测一遍，这样同一道题在四种条件下的结果可以配对比较。",
+     "en": "Four required prompting conditions will each be run on the same set of 24 questions per dataset and model, so results across the four conditions can be directly paired and compared question-by-question."
+    }
+   }
   },
   "n007": {
    "id": "n007",
@@ -72,7 +118,21 @@
     "Single layer and strength do not establish optimality.",
     "Random control has one seed."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "用'有方向的'引导操作和一个强度相同、方向随机的对照组做对比，来检验是不是沿某个特定方向调整才有效，而不是随便往哪个方向推都有效。",
+     "en": "Test whether nudging the model's internal activations in one specific, deliberately chosen direction works better than nudging them by the same amount in a random direction — i.e. does the direction matter, or just the size of the push."
+    },
+    "evidence": {
+     "zh": "往模型中间层的输出里，沿着一个'对比方向'（由一批校准数据算出来，这个过程本身不看答案）加上或减去一个固定大小的调整量（相当于 0.10 倍的校准残差范数）；对照组用同样大小的调整量，但方向随机。这个操作会施加在输入提示词的最后一个 token，以及之后生成的每一个 token 上。两组用的提示词本身是一样的。",
+     "en": "A fixed-size nudge (plus or minus 0.10 times the average size of a calibration residual, measured along a contrast direction worked out from calibration data without looking at any answer labels) is added to or subtracted from the output of one middle transformer layer; the random-direction control uses a nudge of the same size but pointed in a random direction. This is applied at the last token of the prompt and at every token generated afterward. Both conditions use the same standard prompt."
+    },
+    "risk": {
+     "zh": "只测了一个层和一种调整强度，不能说明这就是最优的层/强度选择；而且随机方向的对照组只用了一个随机种子，结果可能只是这一次随机抽样的偶然结果。",
+     "en": "Testing only one layer and one push strength doesn't show that this is the optimal choice of layer or strength; also, the random-direction control only used a single random seed, so its result could just be a one-off outcome of that particular random draw."
+    }
+   }
   },
   "n008": {
    "id": "n008",
@@ -89,7 +149,21 @@
     "Small sample size; textual depth proxies are not semantic reasoning-depth judgments.",
     "Cap may censor long reasoning, especially distilled model."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "用配对检验（同一道题在不同条件下比较）、再加上专门统计'回答被截断'情况的指标，来区分到底是回答真的变好了，还是只是输出变长、变啰嗦了。",
+     "en": "Using paired statistical tests (comparing the same question across conditions) together with metrics that explicitly track how often answers get cut off, to tell a genuine improvement in answers apart from output that's just longer or more verbose."
+    },
+    "evidence": {
+     "zh": "从 GSM8K 测试集里抽样 24 题、从 MMLU 的 abstract_algebra 子集测试集里抽样 24 题，用固定随机种子 20261001 抽样。会测量：最终答案是否完全匹配（EM）、生成的 token 长度、用步骤标记和公式行数量作为'推理深度'的替代指标、重复程度、是否被截断、耗时，以及配对比较下的准确率变化。",
+     "en": "Sampled 24 test questions from GSM8K and 24 from the abstract_algebra subset of MMLU, using a fixed random seed (20261001). The measurements taken are: whether the final answer exactly matches (EM), the length of the generated text in tokens, proxy counts of reasoning-step markers and equation lines (as stand-ins for how deep the reasoning is), how repetitive the output is, whether it got cut off before finishing, how long it took, and the paired change in accuracy across conditions."
+    },
+    "risk": {
+     "zh": "样本量很小；用文本层面的指标（比如步骤标记、公式行数）来代表'推理深度'，并不是真的在判断推理内容本身有没有变深刻。另外生成长度有上限，可能会把本该更长的推理过程截断，尤其是蒸馏出来的那个模型更容易受影响。",
+     "en": "The sample size is small, and the text-based proxies (step markers, equation-line counts) only stand in for reasoning depth — they don't actually judge whether the reasoning content itself got deeper or more meaningful. There's also a cap on generation length, which may cut off reasoning that would otherwise run longer, and this is expected to affect the distilled model especially."
+    }
+   }
   },
   "n009": {
    "id": "n009",
@@ -110,7 +184,25 @@
    "tools_called": [
     "python -m py_compile",
     "python tools/cluster_job.py submit -- python experiment.py"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "每个 A10 GPU 单独跑一个 7B 模型，应该能在分配到的计算时间内完成整个配对实验设计。",
+     "en": "Running one 7B model independently on each A10 GPU should be enough to complete the whole paired experimental design within the scheduled compute allocation."
+    },
+    "evidence": {
+     "zh": "写好了 experiment.py 并检查过语法没问题；通过 tools/cluster_job.py 提交了编号为 1495458 的注册任务；每个计算进程（worker）明确分配到一块独立的逻辑 CUDA 设备，模型权重用 BF16 精度加载，没有改动 CUDA_VISIBLE_DEVICES 这个环境变量。",
+     "en": "Wrote experiment.py and checked it for syntax errors. Submitted the job (registered as job 1495458) through tools/cluster_job.py. Each worker process is explicitly assigned its own single logical CUDA device, loads model weights in BF16 precision, and the CUDA_VISIBLE_DEVICES environment variable was left unchanged."
+    },
+    "risk": {
+     "zh": "模型权重和数据集能不能真正被访问到，还没有实际验证过。另外每个模型都必须能单独装进一块 24GB 显存的 GPU 里，装不下就会出问题。",
+     "en": "Whether the model weights and datasets can actually be accessed hasn't been verified yet. Also, each model has to fit within its own single 24GB-memory GPU — if it doesn't fit, the run will fail."
+    },
+    "tools": {
+     "zh": "用 python -m py_compile 检查代码语法是否正确，再用 tools/cluster_job.py submit 这个命令把 experiment.py 提交到集群上运行。",
+     "en": "Used python -m py_compile to check the code compiles without syntax errors, then submitted experiment.py to the cluster with the tools/cluster_job.py submit command."
+    }
+   }
   },
   "report_01a1071f-4f6c-73f3-9698-aa3a34268848": {
    "id": "report_01a1071f-4f6c-73f3-9698-aa3a34268848",
@@ -133,7 +225,29 @@
    ],
    "tools_called": [
     "Existing experiment statistics; final agent synthesis"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "把实验测到的各项结果汇总起来，同时说清楚这些结果有哪些局限，写成一份综合结论。",
+     "en": "Pull together the measured results from the experiment into one synthesis, while being explicit about the limitations of those results."
+    },
+    "evidence": {
+     "zh": "依据的是两个文件：汇总了实验数据的 report_evidence.json，以及写最终结论的 final_answer.md。",
+     "en": "Based on two files: report_evidence.json, which holds the aggregated experiment data, and final_answer.md, which contains the final written conclusion."
+    },
+    "risk": {
+     "zh": "原计划要用的 ZekaiZ123/R1-distill-Qwen-7B 模型在加载阶段就失败了，没能跑；另外三个模型各自跑完了 336 次生成。每个模型只用了 24 道 GSM8K 和 24 道 MMLU abstract_algebra 的测试题，用贪心解码、最多生成 1024 个新 token。主要看的是严格按最终答案标记做完全匹配，用更宽松的解析方式做的只是一个敏感性分析，不能代替主要结论。这里做的是多次探索性的比较，回答长度和正确率之间的相关性并不能证明是激活干预'导致'了准确率提升。",
+     "en": "The intended ZekaiZ123/R1-distill-Qwen-7B model failed to load, so it never ran; the three other models each completed 336 generations. Only 24 GSM8K and 24 MMLU abstract_algebra test examples were used per model, with greedy decoding and a cap of 1024 new tokens. The primary measure is strict exact match against the final-answer marker; a more relaxed parsing method was only a sensitivity check, not a substitute for that primary result. The comparisons here were exploratory and multiple, and a correlation between longer responses and correctness does not establish that the activation intervention caused the accuracy gain."
+    },
+    "tools": {
+     "zh": "用的是实验已经算出来的统计结果，再由 agent 做最后的综合整理，没有额外运行新的计算。",
+     "en": "Used the statistics already computed by the experiment, then had the agent write a final synthesis — no additional computation was run."
+    },
+    "lessons": {
+     "zh": "三个模型跑完了，但 ZekaiZ123/R1-distill-Qwen-7B 没能加载成功。样本量有限、答案解析时也出现过失败情况，而且没有测'推理深度'和'计算效率'这两项指标，所以还不能就'高效的长链推理'这个说法下一个普遍性的结论。",
+     "en": "Three models completed, but ZekaiZ123/R1-distill-Qwen-7B failed to load. Because the sample was limited, some answer parsing failed, and depth-of-reasoning and computational-efficiency weren't measured, this doesn't support a general conclusion about efficient long-chain reasoning."
+    }
+   }
   },
   "n004__hyp": {
    "id": "n004__hyp",
@@ -144,7 +258,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "检查当前环境里已安装的软件包，是否足以支持直接在模型内部挂钩子（hook）来读取/修改激活值。",
+     "en": "Check whether the software already installed in this environment is enough to support hooking directly into the model's internal activations (to read or modify them during a forward pass)."
+    }
+   }
   },
   "n007__hyp": {
    "id": "n007__hyp",
@@ -155,7 +275,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "用'有方向的'引导操作和一个强度相同、方向随机的对照组做对比，来检验是不是沿某个特定方向调整才有效，而不是随便往哪个方向推都有效。",
+     "en": "Test whether nudging the model's internal activations in one specific, deliberately chosen direction works better than nudging them by the same amount in a random direction — i.e. does the direction matter, or just the size of the push."
+    }
+   }
   },
   "n008__hyp": {
    "id": "n008__hyp",
@@ -166,7 +292,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "用配对检验（同一道题在不同条件下比较）、再加上专门统计'回答被截断'情况的指标，来区分到底是回答真的变好了，还是只是输出变长、变啰嗦了。",
+     "en": "Using paired statistical tests (comparing the same question across conditions) together with metrics that explicitly track how often answers get cut off, to tell a genuine improvement in answers apart from output that's just longer or more verbose."
+    }
+   }
   }
  }
 }
