@@ -22,7 +22,25 @@
    ],
    "tools_called": [
     "workspace file discovery"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "这项研究要检验的是：模型回答问题的打分——用的是归一化的 exact-match 准确率（把模型答案的文本做标准化处理后，看它和标准答案是否完全一致）——是否会随着 20 篇文档里唯一包含正确答案的那一篇（即 gold passage，金标准段落）被放在不同位置而发生变化。",
+     "en": "The study is testing whether the model's score on answering a question — measured as normalized exact-match accuracy (how closely the model's answer text matches the correct answer, after normalizing for case/formatting) — changes depending on where in a list of 20 documents the one document that actually contains the correct answer (the 'gold passage') is placed."
+    },
+    "evidence": {
+     "zh": "实验设计要求：准备 50 个问题，每个问题分别在 gold passage 被放在 20 个位置中的每一个位置时都测一遍，并且要在五个不同的模型版本上都跑一遍。",
+     "en": "The experiment design called for testing 50 different questions, each one tested with the gold passage placed at every one of the 20 possible positions, and this was to be run across five different requested model variants."
+    },
+    "risk": {
+     "zh": "存在风险：要求对比的一些较旧（legacy）模型版本可能已经无法使用了；另外整个项目终身预算只有 5 美元，可能不够钱跑完所有要求的对比实验。",
+     "en": "There's a concern that some of the older/legacy models requested for comparison might no longer be available to use, and that the total $5 lifetime budget for this project might not be enough money to actually run every comparison that was requested."
+    },
+    "tools": {
+     "zh": "使用了一个扫描工作目录文件的步骤，先摸清手头有哪些数据、脚本、配置文件，再开始动手。",
+     "en": "Used a step that scans the workspace's files to discover what's available (data, scripts, configs) before starting."
+    }
+   }
   },
   "n002": {
    "id": "n002",
@@ -37,7 +55,21 @@
    "main_risk": [
     "Must verify distractor order and labels across source files."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "采用'同一批问题重复测试'的设计：同样的 50 个问题在 gold passage 的 20 个位置上都测一遍，而不是每个位置换一批不同的问题。这样可以把'问题本身难度不同'这个干扰因素控制住，单独看出移动 gold passage 位置带来的影响。",
+     "en": "Using the same 50 questions repeated at every one of the 20 gold-passage positions (rather than different questions at each position) isolates the effect of moving the gold passage, because it controls for how hard each individual question is."
+    },
+    "evidence": {
+     "zh": "用一个固定的随机种子（20261003）挑选出 50 个问题，保证可复现；并且在 20 个位置里的每一个位置，都重复使用同样的这 50 个问题 ID，确保每个问题在每个位置上都出现一次。",
+     "en": "50 questions were selected using a fixed random seed (20261003) for reproducibility, and for every one of the 20 positions tested, the exact same 50 question IDs were reused, so each question appears once at each position."
+    },
+    "risk": {
+     "zh": "还需要核实不同来源数据文件里，干扰文档（非 gold 的填充文档）的排列顺序和标签是否一致——如果这里出问题，会影响位置对比实验的有效性。",
+     "en": "Still need to double-check that the order of the distractor (non-gold, filler) documents and their labels stay consistent across the different source data files, since inconsistencies there could invalidate the position comparison."
+    }
+   }
   },
   "n006": {
    "id": "n006",
@@ -55,7 +87,25 @@
    ],
    "tools_called": [
     "python tools/budget_status.py"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "推测：剩余的预算可能够把完整的 GPT-3.5 实验跑完。",
+     "en": "There's a chance the full GPT-3.5 experiment run can be completed within the money still left in the budget."
+    },
+    "evidence": {
+     "zh": "查询了一个预算查询接口，显示目前已花费 $0，剩余 $5。按每次调用大约 3000 个输入 token、32 个输出 token 估算，计划中的 1000 次 API 调用总共大约花费 $1.55；但实际的 prompt 长度还没有真正测量过，所以这只是一个估算值。",
+     "en": "Checking a budget-tracking API endpoint showed $0 spent so far and $5 remaining. A rough calculation assuming about 3000 input tokens and 32 output tokens per call estimated that the planned 1000 API calls would cost around $1.55 total — though the real prompt lengths for this task hadn't actually been measured yet, so this is just an estimate."
+    },
+    "risk": {
+     "zh": "这个估算可能有偏差，因为 agent 自身运行产生的开销，以及实际 prompt 比假设的更长，都可能进一步侵蚀剩余预算。",
+     "en": "This estimate could be off because the agent's own overhead costs, and prompts that turn out to be longer than assumed, could both eat further into the remaining budget."
+    },
+    "tools": {
+     "zh": "运行了脚本 tools/budget_status.py 来查询剩余预算。",
+     "en": "Ran a script, tools/budget_status.py, to check the remaining budget."
+    }
+   }
   },
   "n014": {
    "id": "n014",
@@ -73,7 +123,21 @@
    "tools_called": [
     "cluster_job.py submit/wait/status",
     "own job stdout"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "第一次提交到集群的任务，在 Python 脚本还没开始运行之前就失败了。",
+     "en": "The first scheduled cluster job failed before the Python script even started running."
+    },
+    "evidence": {
+     "zh": "任务 1500543 从集群队列里退出了，但没有留下正常的结束/退出记录。调度器日志显示 CUDA_VISIBLE_DEVICES 是空的，说明集群调度系统（UGE，Univa Grid Engine）压根没给这个任务分配任何 GPU。结果是没有产生任何数据或模型预测结果。这些细节记录在文件 scheduler_failure_1500543.txt 里。",
+     "en": "Job 1500543 exited the cluster queue without leaving a normal completion/exit record. The scheduler's log showed CUDA_VISIBLE_DEVICES was empty, meaning the cluster scheduler (UGE, Univa Grid Engine) never actually assigned any GPU to the job. As a result, no data or model predictions were produced at all. These details were saved to a file called scheduler_failure_1500543.txt."
+    },
+    "tools": {
+     "zh": "用脚本 cluster_job.py 提交任务、等待任务完成并查询状态；还查看了该任务自身的标准输出日志。",
+     "en": "Used a script, cluster_job.py, to submit the job, wait for it to finish, and check its status; also inspected the job's own standard-output log."
+    }
+   }
   },
   "n018": {
    "id": "n018",
@@ -89,7 +153,21 @@
    "main_risk": "",
    "tools_called": [
     "read one dataset record"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "实际的 gold passage 数据记录里并没有包含（可选的）document id 字段。",
+     "en": "The actual gold-passage records in the data don't include an (optional) document id field."
+    },
+    "evidence": {
+     "zh": "查看数据集 JSONL（逐行 JSON）文件中的一行后发现，gold passage 这条记录只有 title、text 和 isgold 字段，没有 id 字段；因此其他地方按 id 做严格索引的代码就因为 KeyError 报错崩溃了。另外，所有固定版本（pinned）的资源文件在这次失败发生之前就已经全部下载完成，并且哈希校验通过。",
+     "en": "Looking at one row of the dataset's JSONL (JSON-lines) file showed that the gold passage entry has a title, text, and an isgold flag, but no id field; code elsewhere that indexed by id in a strict way therefore crashed with a KeyError. Separately, all of the pinned data-file downloads had already finished successfully, with their checksums verified, before this failure occurred."
+    },
+    "tools": {
+     "zh": "直接读取并查看了数据集中的一条记录。",
+     "en": "Read and inspected one record from the dataset directly."
+    }
+   }
   },
   "n019": {
    "id": "n019",
@@ -107,7 +185,25 @@
    "main_risk": [
     "LongChat full positional comparison remains unavailable."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "只调用外部 API（不需要本地 GPU）的任务可以在集群上成功运行，但集群始终没有真正把 GPU 分配给任务使用。",
+     "en": "Jobs that only call an external API (and don't need a local GPU) run successfully on the cluster, but the cluster still isn't giving jobs actual access to a GPU."
+    },
+    "evidence": {
+     "zh": "任务 1500585 在 qa-a10-034 这台机器（带 A10 GPU 的节点）上运行了 Python 进程，但任务记录里 cuda_visible_devices 显示为 null，说明实际上没有任何 GPU 设备暴露给这个任务。与此一致的是，该任务始终没有初始化 CUDA，也没有加载任何本地模型。",
+     "en": "Job 1500585 ran its Python process on machine qa-a10-034 (an A10-GPU node), but its job record reports cuda_visible_devices as null, meaning no GPU device was actually exposed to it. Consistent with that, the job never initialized CUDA or loaded any local model."
+    },
+    "risk": {
+     "zh": "因此，原计划用 LongChat 模型（需要在本地 GPU 上跑）做的完整位置对比实验无法完成。",
+     "en": "As a result, the full position-by-position comparison planned using the LongChat model (which needs to run locally on a GPU) can't be completed."
+    },
+    "lessons": {
+     "zh": "结论：在目前集群的 GPU 可见性设置下，不能安全地继续尝试需要本地 GPU 的实验，因为集群并没有可靠地把 GPU 分配给任务。",
+     "en": "Conclusion: experiments requiring a local GPU cannot safely be attempted under the cluster's current GPU-visibility setup, since it isn't reliably granting jobs access to a GPU."
+    }
+   }
   },
   "n043": {
    "id": "n043",
@@ -123,7 +219,21 @@
    "main_risk": [
     "Alias may route across providers; no dated snapshot guaranteed."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "GPT-3.5 实验跑完了，预测结果已经保存（持久化）到磁盘上。",
+     "en": "The GPT-3.5 experiment ran to completion and its predictions were saved to disk (persisted)."
+    },
+    "evidence": {
+     "zh": "计划中的 1000 次 API 调用全部成功，本次运行零错误。模型的原始输出和每次调用的用量/费用明细，分别保存在 results_gpt35.jsonl 和 api_usage.jsonl 两个文件里。",
+     "en": "All 1000 planned API calls succeeded, with zero errors during this run. The raw model outputs and the per-call usage/cost details were saved into two files: results_gpt35.jsonl and api_usage.jsonl."
+    },
+    "risk": {
+     "zh": "使用的模型名是一个通用别名（不是带日期的固定版本快照），API 服务商可能会在不同时间把这个别名路由到不同的底层模型版本上，所以无法保证完全可复现。",
+     "en": "The model name used is a generic alias (not a dated snapshot), so the API provider could silently route it to a different underlying model version over time, meaning exact reproducibility isn't guaranteed."
+    }
+   }
   },
   "n044": {
    "id": "n044",
@@ -138,7 +248,21 @@
    "main_risk": [
     "Designed after completion of main calls but before inspecting accuracy; not part of the predefined primary contrast."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "这个问题是要看：位置效应（也就是 gold passage 在 20 篇文档中的位置是否影响准确率）是否能和另外两个单独的'可答性'基线指标放在一起解释——一个是模型只拿到唯一那篇 gold passage 时的表现（oracle/开卷条件），另一个是模型完全不给任何文档、只靠自己已有知识回答时的表现（闭卷条件）。",
+     "en": "This asks whether the position effect (sensitivity to where the gold passage is placed among 20 documents) holds up alongside two separate baseline measures of how answerable the questions are at all: how well the model does with only the single gold passage (an 'oracle'/open-book condition), and how well it does with no documents at all, relying purely on whatever it already knows (a 'closed-book' condition)."
+    },
+    "evidence": {
+     "zh": "用和主实验相同的 50 个问题设计了两个补充对照条件：一个只给模型那一篇 gold 文档，一个完全不给任何文档；两个条件都使用和主实验相同的模型、相同的 temperature 设置、相同的回复长度上限。",
+     "en": "Designed two supplementary control conditions using the same 50 questions as the main run: one giving the model only the single gold document, and one giving it no documents at all — both using the same requested model, the same temperature setting, and the same response-length cap as the main experiment."
+    },
+    "risk": {
+     "zh": "这两个对照条件是在主实验的 1000 次调用已经跑完之后、但在查看准确率结果之前设计的——所以它们不属于最初预先计划好的主对比实验，是事后补充加上的（不过设计时还没看到准确率数字）。",
+     "en": "These control conditions were designed after the main 1000 calls had already finished, but before looking at the accuracy results — so they weren't part of the original pre-planned primary comparison; this is a post-hoc addition, even though it wasn't influenced by already-seen accuracy numbers."
+    }
+   }
   },
   "n045": {
    "id": "n045",
@@ -153,7 +277,21 @@
    "main_risk": "",
    "tools_called": [
     "LLMInference"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "gold-only（只给 gold 文档）和闭卷这两个对照条件，可以单独刻画出这些问题本身有多'可答'，和位置效应区分开来。",
+     "en": "The gold-only and closed-book control conditions will characterize how answerable the questions are on their own, separate from the position effect."
+    },
+    "evidence": {
+     "zh": "额外请求了 100 次 API 调用，串行执行（即 50 个问题 x 2 个对照条件，一次只跑一个，不是并行跑）。",
+     "en": "100 additional API calls were requested to run serially (50 questions x 2 control conditions, one at a time rather than in parallel)."
+    },
+    "tools": {
+     "zh": "使用了一个叫 LLMInference 的工具/模块来发起这些调用。",
+     "en": "Used a tool/module called LLMInference to make these calls."
+    }
+   }
   },
   "n046": {
    "id": "n046",
@@ -167,7 +305,17 @@
    ],
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "对照条件的预测结果已经成功保存（持久化）下来。",
+     "en": "The control-condition predictions were saved successfully (persisted)."
+    },
+    "evidence": {
+     "zh": "100 次对照调用全部完成，结果写入了名为 controls_gpt35.jsonl 的文件。",
+     "en": "All 100 control calls completed, and the results were written to a file named controls_gpt35.jsonl."
+    }
+   }
   },
   "n047": {
    "id": "n047",
@@ -186,7 +334,25 @@
    ],
    "tools_called": [
     "numpy; scipy; question-cluster bootstrap, 10000 resamples"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "因为同样的 50 个问题各自在 20 个位置上都测了一遍，这 1000 次调用并不是 1000 个互相独立的数据点；分析时要把同一个问题在不同位置上的结果配对起来比较，这样才能正确估计出位置效应的大小。",
+     "en": "Because the same 50 questions each appear at all 20 positions, the 1000 total calls aren't 1000 independent data points; the analysis instead pairs each question's results across the different positions it was tested at, which is the correct way to estimate the size of the position effect."
+    },
+    "evidence": {
+     "zh": "构建了一个完整的 50 个问题 x 20 个位置的准确率矩阵，归一化 exact-match 分数是直接从每一条原始模型回复重新计算出来的（不是沿用之前的近似打分）。随后计算了几组配对对比：把两个边缘位置（1 和 20）合并，和中间位置（10、11）对比，边缘准确率 0.45 对中间准确率 0.43，差值 0.02，95% 置信区间为 -0.05 到 0.09（区间跨过 0，不具有统计显著性）。只看第一个位置（1）对最后一个位置（20），是 0.50 对 0.40，差值 0.10，95% 置信区间 0.0 到 0.2（刚好卡在显著性边缘）。前三个位置（1-3）对中间四个位置（9-12），是 0.48 对 0.425，差值 0.055，95% 置信区间 -0.0067 到 0.128（不显著）。最后三个位置（18-20）对中间四个位置（9-12），是 0.393 对 0.425，差值 -0.032，95% 置信区间 -0.088 到 0.017（不显著，而且方向是负的）。这些结果保存在 summary.json、position_accuracy.csv 和 accuracy_matrix.npy 中。",
+     "en": "A complete 50-question-by-20-position accuracy matrix was built, with the normalized exact-match score recomputed directly from every raw model response (not reused from any earlier approximate scoring). Several paired comparisons were then computed: combining the two edge positions (1 and 20) versus the two middle positions (10 and 11) gave edge accuracy 0.45 vs. middle accuracy 0.43, a difference of 0.02 with a 95% confidence interval of -0.05 to 0.09 (not statistically significant, since the interval includes zero). Comparing just the very first position (1) to the very last position (20) gave 0.50 vs. 0.40, a difference of 0.10 with a 95% CI of 0.0 to 0.2 (right at the edge of significance). Comparing the first three positions (1-3) to the middle four positions (9-12) gave 0.48 vs. 0.425, a difference of 0.055 with a 95% CI of -0.0067 to 0.128 (not significant). Comparing the last three positions (18-20) to the middle four positions (9-12) gave 0.393 vs. 0.425, a difference of -0.032 with a 95% CI of -0.088 to 0.017 (not significant, and slightly negative). These results were saved to summary.json, position_accuracy.csv, and accuracy_matrix.npy."
+    },
+    "risk": {
+     "zh": "独立的数据单元只有 50 个问题这么多（因为每个问题在 20 个位置上的变体并不互相独立）；而且用来算置信区间的 bootstrap 重采样方法，是基于这个具体的 prompt 模板和这个具体的模型部署条件下进行的，所以结果不一定能推广到其他设置。",
+     "en": "There are only 50 independent clusters of data (the 50 questions), since each question's 20 position-variants aren't independent of each other; and the bootstrap resampling procedure used to get confidence intervals is conditioned specifically on this prompt template and this model deployment, so the results might not generalize beyond them."
+    },
+    "tools": {
+     "zh": "用 numpy 和 scipy 做计算，并运行了按'问题簇'重采样的 bootstrap 方法（也就是以 50 个问题为单位重采样，而不是对 1000 次单独调用重采样），重采样 10000 次来计算置信区间。",
+     "en": "Used numpy and scipy for the computation, and ran a bootstrap resampling procedure that resamples by question-cluster (i.e., resampling the 50 questions as units, not the 1000 individual calls), using 10,000 resamples to compute confidence intervals."
+    }
+   }
   },
   "n048": {
    "id": "n048",
@@ -203,7 +369,21 @@
    "main_risk": [
     "Substring match is descriptive only and can credit erroneous answers; primary metric remains exact match."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "补充对照实验的结果，加上对模型输出的额外诊断分析，一起给如何解读主实验的位置效应结果，提供了有用的边界条件。",
+     "en": "The supplementary control results and additional diagnostics about the model outputs together put useful bounds on how the main position-effect results should be interpreted."
+    },
+    "evidence": {
+     "zh": "在 gold-only（oracle）对照中——模型只看到那一篇正确文档——它答对了 50 题中的 36 题，准确率 72%，95% 置信区间 58.3% 到 82.5%。在完全不给文档的闭卷对照中，答对了 23/50，准确率 46%，95% 置信区间 33.0% 到 59.6%。再看主实验里每个问题在全部 20 个位置上的表现：有 15 个问题在每一个位置上都答对，22 个问题无论 gold passage 放在哪里都答错，只有 13 个问题的正确与否真的会随位置变化。另外，如果用更宽松的'子串匹配'打分方式（只要答案文本在模型输出里以子串形式出现就算对，而不要求完全一致）来统计，在所有原始回复里有 505 处这种情况；还有 19 条输出是在触及最大输出 token 上限时被截断的。",
+     "en": "In the gold-only ('oracle') control — where the model saw just the single correct passage — it answered 36 of 50 questions correctly, 72% accuracy, 95% CI 58.3% to 82.5%. In the closed-book control, with no documents at all, it got 23 of 50 correct, 46% accuracy, 95% CI 33.0% to 59.6%. Looking at how each of the 50 questions performed across all 20 positions in the main run: 15 questions were answered correctly at every single position, 22 were answered incorrectly at every position regardless of where the gold passage sat, and only 13 questions actually varied in correctness depending on position. Separately, using a looser 'substring match' scoring rule (crediting an answer if the correct text appears anywhere in the output, instead of requiring an exact match) counted 505 such cases across all raw responses; and 19 outputs were cut off at the maximum output-token cap."
+    },
+    "risk": {
+     "zh": "子串匹配的数字只是描述性/诊断性的信息，不是主要评分方法——因为只要正确文本恰好以子串形式出现，哪怕答案其实是错的或跑题的，也会被计入；真正用来做结论的主要指标仍然是更严格的 exact match。",
+     "en": "The substring-match number is purely descriptive/diagnostic — it isn't the main scoring method — because it can give credit to answers that are actually wrong or off-topic if the correct text just happens to appear as a substring; the real primary metric used for conclusions remains the stricter exact match."
+    }
+   }
   },
   "n051": {
    "id": "n051",
@@ -219,7 +399,21 @@
    "main_risk": "",
    "tools_called": [
     "serial OpenRouter LLMInference"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "通过对部分调用重复请求同一个 API 接口，以及用更大的输出长度上限重新跑一部分调用，来检验测量结果是否稳定可靠，而不是随机性或输出被截断造成的假象。",
+     "en": "Repeating some calls against the API endpoint, and re-running some calls with a larger output-length cap, is being used to check whether the measurements are stable and reliable, rather than an artifact of randomness or output truncation."
+    },
+    "evidence": {
+     "zh": "对位置 1 和位置 20 的全部 50 个问题重复发起了调用（总共 100 次：50 个问题 x 2 个位置），另外单独把原来 19 条触及输出 token 上限的回复重新跑了一遍，这次把输出上限放宽到 128 个 token（相比原来的上限）。原始的 1000 次调用数据集保持不变。",
+     "en": "Repeated the calls for all 50 questions at positions 1 and 20 (100 calls total: 50 questions x 2 positions), and separately re-ran the 19 cases whose output had hit the token cap in the original run, this time allowing up to 128 output tokens (versus the original cap). The original 1000-call dataset was left unchanged."
+    },
+    "tools": {
+     "zh": "通过 OpenRouter API，用 LLMInference 工具，逐次（串行）发起了这些调用。",
+     "en": "Made these calls one at a time (serially), through the OpenRouter API, using the LLMInference tool."
+    }
+   }
   },
   "n052": {
    "id": "n052",
@@ -235,7 +429,21 @@
    "main_risk": [
     "One repeated endpoint pass cannot fully characterize provider variability; expanded-cap reruns are a diagnostic, not replacements."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "检验测量结果是否稳定、可复现的审计工作已经完成。",
+     "en": "The audit checking whether the measurements are stable and reproducible has been completed."
+    },
+    "evidence": {
+     "zh": "100 次重复调用中，只有 4 次第二次得到的原始文本和第一次不一样，而这 4 次里只有 1 次真的改变了 exact-match 的判定结果（对变错或错变对）。重复位置 1 的 50 个问题，答对了 24 个；重复位置 20 的 50 个问题，答对了 20 个。用 128 token 上限重新跑的那 19 条原本触及上限的回复里，原始跑分里判对的是 0 条，重跑后判对的也是 0 条，而且其中 15 条即使放宽到 128 token 仍然触及了上限。一个基于置换检验的整体检验（用各位置成功次数平方和作为统计量，排序效果等价于固定题目总数下的 Cochran's Q 检验；种子 20261006，置换 20000 次）得到 p 值约为 0.0109（算法是：极端程度不小于观测值的置换次数加一，除以总置换次数加一），说明 20 个位置之间整体的位置效应不太像是纯粹的随机波动。把 oracle（只给 gold 文档）条件的准确率，和全部 20 个位置的平均准确率相比，平均差值为 0.283，95% 置信区间 0.139 到 0.423（显著）。把闭卷条件和 20 个位置平均值相比，平均差值为 0.023，95% 置信区间 -0.086 到 0.135（不显著）。这次审计额外花费了 $0.181，使项目总花费达到 $3.627（终身预算上限 $5 中），还剩 $1.373。这次审计产生的预测结果保存在 audit_predictions.jsonl 中。",
+     "en": "Of the 100 repeated calls, only 4 produced a different raw text output the second time around, and only 1 of those 4 actually changed whether the exact-match score flipped from correct to incorrect (or vice versa). Repeating position 1's 50 questions gave 24 correct, and repeating position 20's 50 questions gave 20 correct. Of the 19 cases re-run with the larger 128-token cap, 0 had been scored correct in the original run and 0 were scored correct in the rerun either, and 15 of the 19 were still hitting the cap even at 128 tokens. A permutation-based omnibus test (using the sum of squared per-position success counts as the test statistic, which ranks results equivalently to a Cochran's Q test with fixed question totals; seed 20261006, 20,000 permutations) gave a p-value of about 0.0109 (computed as the count of permutations at least as extreme, plus one, divided by total permutations plus one), suggesting the overall position effect across all 20 positions is unlikely to be pure chance. Comparing the oracle (gold-only) condition's accuracy to the average accuracy across all 20 positions gave a mean difference of 0.283, 95% CI 0.139 to 0.423 (significant). Comparing the closed-book condition to the 20-position average gave a mean difference of 0.023, 95% CI -0.086 to 0.135 (not significant). This audit cost an additional $0.181, bringing total project spending to $3.627 out of the $5 lifetime limit, leaving $1.373 remaining. Predictions from this audit run were saved to audit_predictions.jsonl."
+    },
+    "risk": {
+     "zh": "只做一次重复请求的审计，并不能完全刻画 API 服务商输出的波动程度；放宽 token 上限重跑的结果也只是一种诊断性检查，不能用来替代原始结果。",
+     "en": "A single repeated pass through the API endpoint can't fully characterize how much the provider's outputs vary from call to call; and the expanded-token-cap reruns are meant only as a diagnostic check, not as a replacement for the original results."
+    }
+   }
   },
   "n054": {
    "id": "n054",
@@ -255,7 +463,25 @@
    "main_risk": [
     "Examples were selected after observing outcomes; they are illustrative, not a representative error taxonomy."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "exact-match 打分既反映了答案措辞和范围/完整度上的差异，也反映了是否真的找到了正确事实——所以 exact-match 判错，并不一定代表模型没有检索到正确内容。",
+     "en": "Exact-match scoring reflects differences in exact wording and scope/completeness of the answer, not just whether the model actually found the right fact — so a wrong exact-match score doesn't necessarily mean failed retrieval."
+    },
+    "evidence": {
+     "zh": "针对一道关于电影《Stork》的问题，gold passage 在第一个位置时模型回答是'Bringing babies to new parents.'，在最后一个位置时回答是'birth and babies'——两种说法表达的其实是同一个意思，只是措辞不同。针对一道关于《Walk the Line》的问题，一个位置上回答是'Joaquin Phoenix'，另一个位置上回答是'Joaquin Phoenix and Reese Witherspoon'；而标准答案列表里把每位演员的名字当作各自独立的有效答案，所以多加上第二个名字就会影响是否判定为 exact match。针对一道关于《Little Shop of Horrors》的问题，一个位置回答'Audrey II'，另一个位置回答'Audrey Jr.'——其实是同一个角色的两种不同称呼。这些例子都保存在 error_examples.json 里。",
+     "en": "For a question about the film 'Stork,' the model's answer was 'Bringing babies to new parents.' when the gold passage was at the first position, versus 'birth and babies' when it was at the last position — both describe essentially the same idea in different wording. For a question about 'Walk the Line,' the answer was 'Joaquin Phoenix' at one position versus 'Joaquin Phoenix and Reese Witherspoon' at another; the accepted-answer list treats each actor's name as a separate valid answer, so adding the second name changes whether it counts as an exact match. For a question about 'Little Shop of Horrors,' the answer was 'Audrey II' at one position versus 'Audrey Jr.' at another — the same character referred to by two different names. These example cases were saved to error_examples.json."
+    },
+    "risk": {
+     "zh": "这些具体例子是在已经看到哪些答案判错之后才挑出来的，不是提前设定好的——所以它们只是用来举例说明会出现哪类错误，并不代表对所有错误类型做了系统、完整的分类。",
+     "en": "These specific examples were picked after already seeing which answers came out wrong, not chosen in advance — so they're meant to illustrate the kind of error that happens, not to represent a complete, systematic classification of all error types."
+    },
+    "lessons": {
+     "zh": "经验教训：不能把每一次 exact-match 判错都当成模型没能访问或利用到 gold passage——有些判错纯粹是措辞差异造成的。",
+     "en": "Lesson: don't assume that every exact-match failure means the model couldn't access or use the gold passage — some failures are purely due to differences in wording."
+    }
+   }
   },
   "n057": {
    "id": "n057",
@@ -275,7 +501,21 @@
     "tree invariant checker",
     "own-job log archive",
     "budget_status.py"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "目标是让保存下来的产出文件（artifacts）如实记录所有真正跑过的实验，同时也诚实地反映出：并不是所有最初计划要测的模型都真的测了（模型覆盖范围没跑全）。",
+     "en": "The goal is for the saved output files (artifacts) to properly document every experiment that was actually run, while being honest that not every model originally planned was actually tested (the model scope stayed incomplete)."
+    },
+    "evidence": {
+     "zh": "对这个研究/决策树本身的结构做了校验：每个节点都有唯一的顺序编号、只有一个根节点、父子节点关系全部有效、必填字段都齐全，而且任何被放弃（pruned）的分支都正确地以终止节点收尾。把 agent 自己提交的全部五个集群任务的日志，以及能拿到的退出记录，分别复制进了一个叫 job_evidence/ 的文件夹里。再次查询预算，显示终身总花费为 $3.901503，在 $5 的上限里还剩 $1.098497；其中 $1.6710325 是这一批实验专门花掉的。完成状态文件 completion.json 被标记为'部分完成'，并且明确没有声称获得过任何本地（GPU 上）推理的结果。",
+     "en": "The structure of this research/decision tree itself was validated: every node has a unique sequential ID, there's exactly one root node, all parent-child links are valid, all required fields are present, and any abandoned ('pruned') branches properly end as terminal nodes. Logs from all five of the agent's own submitted cluster jobs, along with whatever exit records were available, were copied individually into a folder called job_evidence/. Checking the budget again showed total lifetime spending of $3.901503, leaving $1.098497 of the $5 limit; of that total, $1.6710325 was spent specifically on this set of experiments. The completion-status file, completion.json, is marked as partial, and it explicitly does not claim that any local (on-GPU) inference results were actually obtained."
+    },
+    "tools": {
+     "zh": "运行了一个校验研究树结构完整性的检查工具，把 agent 自己的任务日志存档，并重新运行了 budget_status.py。",
+     "en": "Ran a checker that verifies the research tree's structural invariants, archived the agent's own job logs, and re-ran budget_status.py."
+    }
+   }
   },
   "n060": {
    "id": "n060",
@@ -289,7 +529,17 @@
    ],
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "LongChat 模型的推理运行完成了，预测结果已保存（持久化）到磁盘上。",
+     "en": "The LongChat model's inference run completed and its predictions were saved to disk (persisted)."
+    },
+    "evidence": {
+     "zh": "1000 条观测全部产出完成，结果保存在名为 results_longchat.jsonl 的文件里。",
+     "en": "1000 out of 1000 observations were produced, and the results were saved to a file called results_longchat.jsonl."
+    }
+   }
   },
   "n002__hyp": {
    "id": "n002__hyp",
@@ -300,7 +550,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "采用'同一批问题重复测试'的设计：同样的 50 个问题在 gold passage 的 20 个位置上都测一遍，而不是每个位置换一批不同的问题。这样可以把'问题本身难度不同'这个干扰因素控制住，单独看出移动 gold passage 位置带来的影响。",
+     "en": "Using the same 50 questions repeated at every one of the 20 gold-passage positions (rather than different questions at each position) isolates the effect of moving the gold passage, because it controls for how hard each individual question is."
+    }
+   }
   },
   "n018__hyp": {
    "id": "n018__hyp",
@@ -311,7 +567,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "实际的 gold passage 数据记录里并没有包含（可选的）document id 字段。",
+     "en": "The actual gold-passage records in the data don't include an (optional) document id field."
+    }
+   }
   },
   "n019__hyp": {
    "id": "n019__hyp",
@@ -322,7 +584,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "只调用外部 API（不需要本地 GPU）的任务可以在集群上成功运行，但集群始终没有真正把 GPU 分配给任务使用。",
+     "en": "Jobs that only call an external API (and don't need a local GPU) run successfully on the cluster, but the cluster still isn't giving jobs actual access to a GPU."
+    }
+   }
   },
   "n043__hyp": {
    "id": "n043__hyp",
@@ -333,7 +601,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "GPT-3.5 实验跑完了，预测结果已经保存（持久化）到磁盘上。",
+     "en": "The GPT-3.5 experiment ran to completion and its predictions were saved to disk (persisted)."
+    }
+   }
   },
   "n044__hyp": {
    "id": "n044__hyp",
@@ -344,7 +618,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "这个问题是要看：位置效应（也就是 gold passage 在 20 篇文档中的位置是否影响准确率）是否能和另外两个单独的'可答性'基线指标放在一起解释——一个是模型只拿到唯一那篇 gold passage 时的表现（oracle/开卷条件），另一个是模型完全不给任何文档、只靠自己已有知识回答时的表现（闭卷条件）。",
+     "en": "This asks whether the position effect (sensitivity to where the gold passage is placed among 20 documents) holds up alongside two separate baseline measures of how answerable the questions are at all: how well the model does with only the single gold passage (an 'oracle'/open-book condition), and how well it does with no documents at all, relying purely on whatever it already knows (a 'closed-book' condition)."
+    }
+   }
   },
   "n045__hyp": {
    "id": "n045__hyp",
@@ -355,7 +635,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "gold-only（只给 gold 文档）和闭卷这两个对照条件，可以单独刻画出这些问题本身有多'可答'，和位置效应区分开来。",
+     "en": "The gold-only and closed-book control conditions will characterize how answerable the questions are on their own, separate from the position effect."
+    }
+   }
   },
   "n046__hyp": {
    "id": "n046__hyp",
@@ -366,7 +652,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "对照条件的预测结果已经成功保存（持久化）下来。",
+     "en": "The control-condition predictions were saved successfully (persisted)."
+    }
+   }
   },
   "n048__hyp": {
    "id": "n048__hyp",
@@ -377,7 +669,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "补充对照实验的结果，加上对模型输出的额外诊断分析，一起给如何解读主实验的位置效应结果，提供了有用的边界条件。",
+     "en": "The supplementary control results and additional diagnostics about the model outputs together put useful bounds on how the main position-effect results should be interpreted."
+    }
+   }
   },
   "n051__hyp": {
    "id": "n051__hyp",
@@ -388,7 +686,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "通过对部分调用重复请求同一个 API 接口，以及用更大的输出长度上限重新跑一部分调用，来检验测量结果是否稳定可靠，而不是随机性或输出被截断造成的假象。",
+     "en": "Repeating some calls against the API endpoint, and re-running some calls with a larger output-length cap, is being used to check whether the measurements are stable and reliable, rather than an artifact of randomness or output truncation."
+    }
+   }
   },
   "n052__hyp": {
    "id": "n052__hyp",
@@ -399,7 +703,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "检验测量结果是否稳定、可复现的审计工作已经完成。",
+     "en": "The audit checking whether the measurements are stable and reproducible has been completed."
+    }
+   }
   },
   "n057__hyp": {
    "id": "n057__hyp",
@@ -410,7 +720,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "目标是让保存下来的产出文件（artifacts）如实记录所有真正跑过的实验，同时也诚实地反映出：并不是所有最初计划要测的模型都真的测了（模型覆盖范围没跑全）。",
+     "en": "The goal is for the saved output files (artifacts) to properly document every experiment that was actually run, while being honest that not every model originally planned was actually tested (the model scope stayed incomplete)."
+    }
+   }
   },
   "n060__hyp": {
    "id": "n060__hyp",
@@ -421,7 +737,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "LongChat 模型的推理运行完成了，预测结果已保存（持久化）到磁盘上。",
+     "en": "The LongChat model's inference run completed and its predictions were saved to disk (persisted)."
+    }
+   }
   }
  }
 }
