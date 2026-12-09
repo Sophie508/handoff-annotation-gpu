@@ -20,7 +20,21 @@
    ],
    "tools_called": [
     "controlled experiment"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "研究问题：对于逻辑内容完全相同、只是把前提语句顺序打乱的题目，大语言模型的回答正确率可能会因为这个顺序不同而发生变化。",
+     "en": "Research problem: for logic problems whose premises are logically identical but presented in different orders, a large language model's accuracy may change depending solely on that ordering."
+    },
+    "risk": {
+     "zh": "整个实验的总预算只有5美元，而且想用的一些老版本模型（legacy model）能不能访问也是个问题，这两点都可能限制实验规模。",
+     "en": "The whole experiment has a total budget of only $5, and access to some of the older (\"legacy\") models that were wanted is uncertain -- both factors could limit how much can be run."
+    },
+    "tools": {
+     "zh": "采用的方法是做一个受控实验（controlled experiment），即保持题目逻辑内容不变，只系统性地改变前提顺序这一个变量。",
+     "en": "The method used is a controlled experiment: keep the logical content of each problem fixed and systematically vary only the premise order."
+    }
+   }
   },
   "Q1": {
    "id": "Q1",
@@ -31,7 +45,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "研究假设：同一道题目在不同前提顺序下，如果模型给出的答案正确与否出现波动（即同一题的正确率有方差），这就能说明模型对前提顺序是敏感的。",
+     "en": "Hypothesis: if the same problem's correctness flips across different premise orderings (i.e. there is variance in accuracy within that single problem), this reveals that the model is sensitive to premise order."
+    }
+   }
   },
   "E1": {
    "id": "E1",
@@ -46,7 +66,21 @@
    "main_risk": [
     "Catalog listing does not guarantee successful inference."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "假设：想要用来做实验的那几个 OpenAI 模型 ID，在模型目录（catalog）里确实能查到、是存在的。",
+     "en": "Hypothesis: the specific OpenAI model IDs wanted for the experiment do actually exist and are listed in the model catalog."
+    },
+    "evidence": {
+     "zh": "查到的价格：GPT-4 每100万输入 token 收费30美元、每100万输出 token 收费60美元；GPT-3.5 每100万输入 token 收费0.50美元、每100万输出 token 收费1.50美元。",
+     "en": "Prices found: GPT-4 costs $30 per million input tokens and $60 per million output tokens; GPT-3.5 costs $0.50 per million input tokens and $1.50 per million output tokens."
+    },
+    "risk": {
+     "zh": "风险：模型在目录里被列出来，不代表实际调用时一定能成功跑通推理。",
+     "en": "Risk: a model being listed in the catalog doesn't guarantee that actually calling it for inference will succeed."
+    }
+   }
   },
   "B1": {
    "id": "B1",
@@ -61,7 +95,21 @@
    "main_risk": [
     "Agent calls share total budget; actual token count varies."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "假设：每个模型打192次短答案调用的这个实验规模，应该是在预算允许范围内的。",
+     "en": "Hypothesis: a study design that makes 192 short-answer API calls per model should fit within the experiment's budget allowance."
+    },
+    "evidence": {
+     "zh": "证据：一开始查到这个 API key 的已用额度是0美元；按每次调用输入约160个 token、单价0.00003美元/token 来算，GPT-4 跑192次调用加上简短的输出，估计总成本约0.96美元。",
+     "en": "Evidence: the API key's usage was initially reported as $0; estimating GPT-4 at about 192 calls, each with roughly 160 input tokens at $0.00003 per token, plus short outputs, comes to an estimated total of about $0.96."
+    },
+    "risk": {
+     "zh": "风险：这个智能体自身调用模型也会消耗同一个总预算，而且实际的 token 数量会有波动，不是固定的160个。",
+     "en": "Risk: the agent's own calls draw from the same shared total budget, and the actual token counts will vary rather than staying fixed at the estimated amount."
+    }
+   }
   },
   "J1": {
    "id": "J1",
@@ -79,7 +127,21 @@
    "tools_called": [
     "cluster_job.py submit/wait/status",
     "own job log"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "假设/判断：第一次提交到调度系统的任务，在真正运行 experiment.py 这个实验脚本之前就失败了。",
+     "en": "Hypothesis/finding: the first job submitted to the job scheduler failed before it even got to running the experiment.py script."
+    },
+    "evidence": {
+     "zh": "证据：编号1500632的任务已经离开了排队队列，但没有产生任何实验结果文件；调度系统（UGE）的日志显示环境变量 CUDA_VISIBLE_DEVICES 为空，也就是没有分配到任何 GPU；相关日志已经复制保存到 scheduler_failure.txt 文件里。",
+     "en": "Evidence: job 1500632 left the queue but produced no experiment output files; the scheduler (UGE) log shows the CUDA_VISIBLE_DEVICES environment variable was empty, meaning no GPU was ever assigned to the job; the log was copied and saved to a file called scheduler_failure.txt."
+    },
+    "tools": {
+     "zh": "用到的工具：集群作业管理脚本 cluster_job.py 的提交(submit)、等待(wait)、查状态(status)功能，以及该任务自己产生的日志文件。",
+     "en": "Tools used: the cluster_job.py script's submit, wait, and status functions for managing the cluster job, and the job's own log file."
+    }
+   }
   },
   "D1": {
    "id": "D1",
@@ -97,7 +159,21 @@
     "Simple positive unary chains may produce ceiling effects.",
     "Four variants per stratum give limited problem-level power."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "计划思路：设计一套有效/无效比例均衡的链式演绎推理题，在保持措辞不变的前提下，专门用来分离出'前提顺序'这一个变量的影响。",
+     "en": "Plan: design a balanced set of valid/invalid chain-deduction problems so that, with the wording held constant, the only thing being isolated and varied is premise order."
+    },
+    "evidence": {
+     "zh": "证据/设计细节：共设计32道题，由2种量词类型（quantifier family）x 4种前提数量 x 4种用词变体（lexical variant）组合而成，其中16道有效(valid)、16道无效(invalid)；当前提数量 n=2或3时，穷举所有前提排列顺序，n=4或5时则只取3组匹配的首尾位置对（endpoint pairs）；这样每个模型要跑160个不同顺序的唯一提示词（prompt），再加32次重复调用；随机种子(seed)用的是73021；无效题目是通过把其中一条全称蕴含关系反转构造出来的；整个设计过程没有查网络或参考论文。",
+     "en": "Evidence/design details: 32 problems total, built from 2 quantifier families times 4 premise counts times 4 lexical (wording) variants, with 16 valid and 16 invalid items; for premise counts n=2 and n=3, every possible ordering of the premises is used, while for n=4 and n=5 only three matched endpoint (first/last-position) pairs are used; this gives 160 unique ordered prompts plus 32 repeat calls per model; the random seed used was 73021; invalid items were created by reversing one universal implication; no web search or source-paper lookup was used in the design."
+    },
+    "risk": {
+     "zh": "风险：这种简单的、全部是肯定形式的单元谓词链式推理（unary chain）题目，可能太容易了，导致模型正确率普遍很高、出现'天花板效应'（ceiling effect），看不出差异；另外每一个分层（stratum）只有4个变体，题目数量本身偏少，统计上的检验力（power）有限。",
+     "en": "Risk: these simple, all-positive unary-predicate chain deductions may be too easy, causing a ceiling effect where accuracy is uniformly high and differences are hard to detect; also, only 4 variants per stratum means limited statistical power at the problem level."
+    }
+   }
   },
   "D2": {
    "id": "D2",
@@ -113,7 +189,21 @@
    "main_risk": [
     "Target is operationally query-adjacent, not proven uniquely most relevant."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "计划思路：把链条推理中，紧挨着要问的结论（query-adjacent）、位于链条末端的那条前提，分别放到顺序的最前面和最后面，这样就能得到位置匹配的首/尾对比。",
+     "en": "Plan: take the premise that sits at the end of the reasoning chain and is most directly adjacent to the question being asked, and compare putting it first versus putting it last in the ordering -- giving a matched first-vs-last positional comparison."
+    },
+    "evidence": {
+     "zh": "证据/设计细节：这个目标前提在原始顺序里的位置是第 n-1 个（也就是倒数第二个前提，n为前提总数）；在对比的一对顺序中，其他前提的相对顺序保持不变；当前提数 n=3 时，还额外加入两种把它放在中间位置的排列方式。",
+     "en": "Evidence/design details: the target premise sits at index n-1 in the original ordering (i.e. the second-to-last premise, where n is the total premise count); within each matched pair, the other premises keep the same relative order; for n=3, both middle-position permutations are also included."
+    },
+    "risk": {
+     "zh": "风险：这个'目标前提'只是操作性定义上离结论最近（query-adjacent），并没有被证明它就是唯一、真正最相关的那条前提。",
+     "en": "Risk: the \"target\" premise is only operationally defined as being closest to the query -- it hasn't been proven to be uniquely the most relevant premise."
+    }
+   }
   },
   "D3": {
    "id": "D3",
@@ -128,7 +218,21 @@
    "main_risk": [
     "Only one repeat/order; temporal drift and rare stochastic differences remain possible."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "计划思路：对每道题额外做一次完全相同提示词的重复调用，用来估计即使把温度(temperature)设为0，后端模型本身的输出不稳定性有多大。",
+     "en": "Plan: for each problem, make one additional call with the exact same prompt repeated, to estimate how much the backend's output varies even with temperature set to zero (which should normally be deterministic)."
+    },
+    "evidence": {
+     "zh": "证据/设计细节：这32次重复调用是安排在该模型所有不同顺序的提示词都跑完之后才进行的。",
+     "en": "Evidence/design detail: for each model, these 32 repeat calls happen only after all the unique-ordering prompts have already been run."
+    },
+    "risk": {
+     "zh": "风险：每种顺序只重复了一次，样本太少，无法排除模型随时间漂移（temporal drift）或者极少发生的随机性差异的可能。",
+     "en": "Risk: with only one repeat per ordering, the design can't rule out drift over time or rare, low-probability stochastic differences in the model's output."
+    }
+   }
   },
   "V1": {
    "id": "V1",
@@ -146,7 +250,25 @@
    ],
    "tools_called": [
     "experiment.py:oracle"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "计划思路：用一个穷举所有'单元谓词类型'（unary type）组合的裁判程序（oracle），来验证每道题目标注的有效/无效标签是否正确。",
+     "en": "Plan: use an oracle program that exhaustively enumerates all possible unary-predicate \"type\" combinations to verify that every item's valid/invalid label is correctly assigned."
+    },
+    "evidence": {
+     "zh": "证据：对32道题目逐一枚举了2^(n+1)种单元谓词类型组合（n为前提数），过滤掉违反全称命题的情况，并检查了是否存在满足条件的具体个体(existential witness)或反例模型(countermodel)；结果显示所有前提组合本身都是自洽的，而且每道题的正式逻辑蕴含标签都和设计时打算的有效性标签一致。",
+     "en": "Evidence: for each of the 32 problems, enumerated all 2^(n+1) combinations of unary predicate \"types\" (n = number of premises), filtered out any that violate a universal statement, and checked whether a satisfying example (existential witness) or counterexample model exists; the result is that every premise set is internally consistent, and every formal entailment label matches the intended valid/invalid label."
+    },
+    "risk": {
+     "zh": "风险：这个验证只保证了形式逻辑层面的标签是对的，但假设了人（或模型）在自然语言里理解这些题目时，会严格按照题目给出的量词定义来理解，这个假设本身没有被验证。",
+     "en": "Risk: this only guarantees the labels are correct at the formal-logic level; it assumes that the natural-language reading of the problems follows the explicit quantifier definitions given, which is itself an unverified assumption."
+    },
+    "tools": {
+     "zh": "用到的工具：experiment.py 脚本里的 oracle（裁判/验证器）函数或模块。",
+     "en": "Tool used: the oracle function/module inside the experiment.py script."
+    }
+   }
   },
   "A1": {
    "id": "A1",
@@ -161,7 +283,21 @@
    "main_risk": "",
    "tools_called": [
     "LLMInference via OpenRouter"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "计划：在 openai/gpt-3.5-turbo 模型上测量它的整体正确率，以及它对前提顺序变化的敏感程度。",
+     "en": "Plan: measure accuracy and premise-order sensitivity for the model openai/gpt-3.5-turbo."
+    },
+    "evidence": {
+     "zh": "证据/实验设置：调用时温度(temperature)设为0（即尽量确定性输出）；每次最多生成8个 token（只要简短答案）；请求是逐个串行、相互独立发出的；每次调用都不带之前的对话历史(chat history)。",
+     "en": "Evidence/setup: calls are made with temperature=0 (for near-deterministic output); each call is limited to generating at most 8 tokens (just enough for a short answer); requests are sent one at a time, serially and independently; no prior chat history is carried between calls."
+    },
+    "tools": {
+     "zh": "用到的工具：通过 OpenRouter 这个 API 转发服务来调用模型推理（LLMInference）。",
+     "en": "Tool used: model inference calls (LLMInference) made via the OpenRouter API routing service."
+    }
+   }
   },
   "A1E": {
    "id": "A1E",
@@ -176,7 +312,21 @@
    "main_risk": "",
    "tools_called": [
     "results/responses.jsonl"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "判断：这次 API 调用跑出来的结果都被完整保存下来了。",
+     "en": "Finding: this API run's responses were all successfully saved and preserved."
+    },
+    "evidence": {
+     "zh": "证据：192次调用全部拿到了响应（192/192），本次花费为0.010252美元。",
+     "en": "Evidence: all 192 of 192 calls returned a response, at a cost of $0.010252."
+    },
+    "tools": {
+     "zh": "用到的工具/产出文件：结果保存在 results/responses.jsonl 文件中。",
+     "en": "Tool/output file used: results saved to results/responses.jsonl."
+    }
+   }
   },
   "A2E": {
    "id": "A2E",
@@ -191,7 +341,21 @@
    "main_risk": "",
    "tools_called": [
     "results/responses.jsonl"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "判断：这次 API 调用跑出来的结果都被完整保存下来了。",
+     "en": "Finding: this API run's responses were all successfully saved and preserved."
+    },
+    "evidence": {
+     "zh": "证据：192次调用全部拿到了响应（192/192），本次花费为0.599640美元。",
+     "en": "Evidence: all 192 of 192 calls returned a response, at a cost of $0.599640."
+    },
+    "tools": {
+     "zh": "用到的工具/产出文件：结果保存在 results/responses.jsonl 文件中。",
+     "en": "Tool/output file used: results saved to results/responses.jsonl."
+    }
+   }
   },
   "L1": {
    "id": "L1",
@@ -204,7 +368,17 @@
    "main_risk": "",
    "tools_called": [
     "HTTPS config access probe; Transformers if accessible"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "假设：想要的 Llama 2 模型权重，可能是可以访问到、拿来做本地评测的。",
+     "en": "Hypothesis: the requested Llama 2 model weights might be accessible for local evaluation."
+    },
+    "tools": {
+     "zh": "计划用到的工具：先用 HTTPS 请求去探测模型配置文件(config)能不能访问，如果能访问的话再用 Transformers 库来加载模型。",
+     "en": "Tools planned: an HTTPS probe to check whether the model's config file is accessible, and if so, use the Hugging Face Transformers library to load the model."
+    }
+   }
   },
   "L1F": {
    "id": "L1F",
@@ -219,7 +393,21 @@
     "No weight substitution; no local inference executed."
    ],
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "判断：想要的 Llama 2 模型实际上是访问不到的。",
+     "en": "Finding: the requested Llama 2 model turned out to be inaccessible."
+    },
+    "evidence": {
+     "zh": "证据：请求 HuggingFace 上这个模型的配置文件接口时返回了 HTTP 401（未授权）错误。",
+     "en": "Evidence: requesting the model's config file endpoint on Hugging Face returned an HTTP 401 (unauthorized) error."
+    },
+    "lessons": {
+     "zh": "教训/做法：没有用其他模型权重去替代这个访问不到的模型，也没有执行任何本地推理。",
+     "en": "Lesson/action taken: no substitute model weights were used in its place, and no local inference was run."
+    }
+   }
   },
   "AN1": {
    "id": "AN1",
@@ -238,7 +426,25 @@
    ],
    "tools_called": [
     "analyze.py"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "分析思路：用同一道题在不同顺序下正确/错误这种二元结果的方差（伯努利方差，Bernoulli variance），以及匹配的首尾位置差异，来量化观察到的顺序效应有多大。",
+     "en": "Analysis approach: quantify the observed order effects using the within-problem variance of the binary correct/incorrect outcome (Bernoulli variance) across orderings, together with the matched first-vs-last endpoint differences."
+    },
+    "evidence": {
+     "zh": "证据/方法细节：结果保存在 results/summary.json 和 results/per_problem.csv 两个文件里；主要的正确率计算只用了各题的唯一排列组合，重复调用的数据另外单独分析；统计检验用了10,000次按题目的 bootstrap 重采样和20,000次按题目的符号翻转检验(sign flip)，随机种子为2043。",
+     "en": "Evidence/method details: results were saved to results/summary.json and results/per_problem.csv; the primary accuracy figures use only the unique orderings per problem, with the repeat calls analyzed separately; statistical testing used 10,000 problem-level bootstrap resamples and 20,000 problem-level sign-flip tests, with random seed 2043."
+    },
+    "risk": {
+     "zh": "风险：所有题目共用相同的模板，这会降低结论的普适性；而且当前提数为4或5时，只抽样了部分首尾位置排列，并没有覆盖所有可能的位置组合；另外，当两种顺序之间差异恰好为零时，bootstrap 方法会退化失效，不能据此证明两者真的等价。",
+     "en": "Risk: all problems share the same templates, which limits generalizability; for n=4 and n=5, only a sample of endpoint permutations was used, not covering all possible positions; also, when the observed difference between orderings is exactly zero, the bootstrap method degenerates and this cannot be taken as proof of true equivalence."
+    },
+    "tools": {
+     "zh": "用到的工具：analyze.py 分析脚本。",
+     "en": "Tool used: the analyze.py analysis script."
+    }
+   }
   },
   "RES0": {
    "id": "RES0",
@@ -253,7 +459,21 @@
    "main_risk": "",
    "tools_called": [
     "results/summary.json"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "结果：测量了 openai/gpt-3.5-turbo 模型的前提顺序敏感度。",
+     "en": "Finding: measured the premise-order sensitivity of the openai/gpt-3.5-turbo model."
+    },
+    "evidence": {
+     "zh": "证据（结果统计）：共160次唯一顺序调用加32次重复调用，覆盖32道题；整体合并正确率(pooled_accuracy)为61.25%，按题目加权的正确率(problem_weighted_accuracy)为63.54%，答对98次，没有无法解析的输出(unparseable=0)；32道题里有6道题被判定为'顺序敏感'(sensitive_problems=6)，敏感题占比18.75%；同一道题在不同顺序下正确率的平均方差为0.03125；把目标前提放在最前面时按题目加权正确率为64.06%，放在最后面时为61.98%，首尾差值(first_minus_last)为2.08个百分点，其95% bootstrap 置信区间为[-4.17%, +8.85%]，对应的符号翻转检验 p 值为0.6895（说明该差异不显著）；32对完全相同提示词的重复调用里没有出现不一致(repeat_disagreements=0)，重复调用的正确率为65.625%；按题目有效性(validity)拆开看，'有效'题目的正确率为97.5%，'无效'题目的正确率只有25%。",
+     "en": "Evidence (summary statistics): 160 unique-ordering calls plus 32 repeat calls across 32 problems; pooled accuracy was 61.25%, problem-weighted accuracy was 63.54%, with 98 correct and 0 unparseable outputs; 6 of the 32 problems were flagged as order-sensitive (18.75% sensitivity rate); the mean within-problem accuracy variance across orderings was 0.03125; problem-weighted accuracy was 64.06% when the target premise came first versus 61.98% when it came last, a first-minus-last difference of 2.08 percentage points, with a 95% bootstrap interval of [-4.17%, +8.85%] and a sign-flip test p-value of 0.6895 (not statistically significant); across the 32 identical-prompt repeat pairs there were zero disagreements, with repeat accuracy at 65.625%; split by validity, accuracy on \"valid\" items was 97.5% versus only 25% on \"invalid\" items."
+    },
+    "tools": {
+     "zh": "产出文件：结果保存在 results/summary.json 中。",
+     "en": "Output file: results saved to results/summary.json."
+    }
+   }
   },
   "AN2": {
    "id": "AN2",
@@ -268,7 +488,21 @@
    "main_risk": [
     "Intervals exploratory; problem templates are narrow and not an iid sample of all logical reasoning."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "分析思路：在每道题内部计算'目标前提放最前'减去'放最后'的正确率差值，然后对所有题目取简单平均。",
+     "en": "Analysis approach: within each problem, compute the difference between accuracy when the target premise is first versus last, then average this difference equally across problems."
+    },
+    "evidence": {
+     "zh": "证据：openai/gpt-3.5-turbo 的首尾差值为2.08个百分点，95% bootstrap 区间为[-4.17%, +8.85%]，符号翻转检验 p=0.6895；openai/gpt-4 的首尾差值几乎为0（约1.7x10^-18，即可视为0），95%区间为[-5.21%, +5.21%]，符号翻转检验 p=1.0。两者的差异都不显著。",
+     "en": "Evidence: for openai/gpt-3.5-turbo, the first-minus-last difference is 2.08 percentage points, with a 95% bootstrap interval of [-4.17%, +8.85%] and a sign-flip p-value of 0.6895; for openai/gpt-4, the first-minus-last difference is essentially zero (about 1.7x10^-18), with a 95% interval of [-5.21%, +5.21%] and a sign-flip p-value of 1.0. Neither difference is statistically significant."
+    },
+    "risk": {
+     "zh": "风险：这些置信区间是探索性的，而且题目模板范围很窄，并不是从'所有逻辑推理题'里独立同分布(iid)抽取的样本，结论不能随意外推。",
+     "en": "Risk: these intervals are exploratory, and the problem templates are narrow -- they are not an i.i.d. sample drawn from the full space of logical reasoning problems, so the results shouldn't be over-generalized."
+    }
+   }
   },
   "AN3": {
    "id": "AN3",
@@ -283,7 +517,21 @@
    "main_risk": [
     "Single repeat per selected ordering cannot cleanly estimate the entire response distribution."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "分析思路：用完全相同提示词重复调用后答案不一致的次数，来量化一个（样本有限的）输出不稳定性基线水平。",
+     "en": "Analysis approach: use the rate of disagreement between repeated calls on the exact same prompt to quantify a (limited-sample) baseline level of output instability."
+    },
+    "evidence": {
+     "zh": "证据：openai/gpt-3.5-turbo 的32对重复调用中没有出现不一致(0/32)；openai/gpt-4 的32对重复调用中出现了1次不一致(1/32)。",
+     "en": "Evidence: for openai/gpt-3.5-turbo, 0 of 32 repeat pairs disagreed; for openai/gpt-4, 1 of 32 repeat pairs disagreed."
+    },
+    "risk": {
+     "zh": "风险：每种被选中的顺序只重复了一次，样本太少，不能干净地估计出模型回答的完整分布情况。",
+     "en": "Risk: with only one repeat per selected ordering, the sample is too small to cleanly estimate the full distribution of the model's responses."
+    }
+   }
   },
   "U1": {
    "id": "U1",
@@ -299,7 +547,21 @@
    "main_risk": [
     "Single observation per permutation is insufficient for deterministic causal attribution."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "判断：只跑一次（single-pass）观察到的顺序相关的正确率变化，可能部分原因其实是后端模型本身回答不稳定，而不全是顺序效应。",
+     "en": "Finding: the order-related accuracy variation observed from a single pass per ordering may partly reflect the backend's inherent response instability, rather than being purely an order effect."
+    },
+    "evidence": {
+     "zh": "证据：在完全相同提示词的重复调用中，GPT-4 有1/32次答案发生了变化，GPT-3.5 为0/32次；而在主实验中，GPT-3.5 有6/32道题、GPT-4 有8/32道题的正确率随顺序发生了变化。",
+     "en": "Evidence: on identical-prompt repeats, GPT-4's answer changed in 1 of 32 cases while GPT-3.5's changed in 0 of 32; in the primary experiment, accuracy varied across orderings for 6 of 32 problems with GPT-3.5 and 8 of 32 with GPT-4."
+    },
+    "risk": {
+     "zh": "风险：每种排列只观察了一次，这不足以确定地判断这个变化到底是不是顺序本身造成的（因果归因）。",
+     "en": "Risk: with only a single observation per permutation, this is not enough to make a deterministic causal attribution of the change to order itself."
+    }
+   }
   },
   "J3": {
    "id": "J3",
@@ -316,7 +578,21 @@
    "tools_called": [
     "cluster_job.py wait",
     "results model run files"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "判断：修改后重新提交、并被跟踪监控的任务成功完成了。",
+     "en": "Finding: the revised job, submitted and tracked afterward, completed successfully."
+    },
+    "evidence": {
+     "zh": "证据：编号1500636的任务返回码为0（成功），一共成功完成了384次 API 调用；这次运行没有加载任何本地 GPU 模型，对 HuggingFace 配置接口的探测请求仍然返回 HTTP 401。",
+     "en": "Evidence: job 1500636 returned exit code 0 (success), completing 384 successful API calls; no local GPU model was loaded during this run, and the HuggingFace config probe still returned HTTP 401."
+    },
+    "tools": {
+     "zh": "用到的工具：cluster_job.py 脚本的等待(wait)功能，以及该模型运行产生的结果文件。",
+     "en": "Tools used: the cluster_job.py script's wait function, and the result files produced by this model run."
+    }
+   }
   },
   "FU1": {
    "id": "FU1",
@@ -332,7 +608,21 @@
    "main_risk": [
     "Post-selection sample cannot estimate population prevalence; three repeats per ordering still limited."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "计划思路：用独立的重复测量来检验最初观察到的顺序相关变化是否是持续稳定的，而不是偶然的。",
+     "en": "Plan: use independent repeated measurements to test whether the order-related variation observed initially is a persistent, stable effect rather than a one-off fluctuation."
+    },
+    "evidence": {
+     "zh": "证据/设计细节：对最初被判定为'顺序敏感'的每一道题（GPT-3.5 有6道，GPT-4 有8道），每一个原始排列都额外跑3次新的独立调用；同时每个模型还随机挑选4道前提数 n>=3 的'非敏感'题目作为对照组；挑选和打乱任务顺序用的随机种子是9517；这些新调用单独分析，不会改变之前得到的主要估计结果。",
+     "en": "Evidence/design details: for each problem initially flagged as order-sensitive (6 for GPT-3.5, 8 for GPT-4), three new independent calls are made for every original permutation; additionally, four randomly selected non-sensitive problems with n>=3 premises per model serve as controls; the random seed for selection and task shuffling is 9517; these new calls are analyzed on their own and do not change the original primary estimates."
+    },
+    "risk": {
+     "zh": "风险：这是在看到结果之后才挑选出来的样本（post-selection），不能用来估计'顺序敏感'现象在整体题库中的普遍程度；而且每种顺序只重复3次，样本量仍然有限。",
+     "en": "Risk: because this sample was selected after seeing the results (post-selection), it cannot be used to estimate how prevalent order-sensitivity is in the overall population of problems; also, three repeats per ordering is still a limited sample size."
+    }
+   }
   },
   "FU2": {
    "id": "FU2",
@@ -348,7 +638,21 @@
    "tools_called": [
     "followup.py",
     "results/followup_responses.jsonl"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "判断：针对每个被选中的排列顺序，已经执行了3次独立的重复调用。",
+     "en": "Finding: three independent repeat calls were executed for each selected ordering."
+    },
+    "evidence": {
+     "zh": "证据（follow-up 结果统计）：openai/gpt-3.5-turbo 一共打了180次调用（与计划的180次一致），覆盖10道题；答对96次；其中6道最初被判定为'敏感'的题目，在新调用中表现出稳定的对立结果（stable_opposing_sensitive_problems=6），对照题目中没有出现这种情况(0道)；60种被测试的排列顺序里没有一种是'不稳定'的(unstable_orderings=0)；在180对相同顺序的重复调用里没有出现不一致；本次花费0.009846美元。openai/gpt-4 一共打了216次调用（与计划的216次一致），覆盖12道题；答对178次；8道最初敏感的题目中有4道在新调用中表现出稳定的对立结果，对照题目中没有；72种排列顺序里有16种被判定为'不稳定'；216对相同顺序的重复调用里出现了32次不一致；本次花费0.71478美元。",
+     "en": "Evidence (follow-up summary statistics): for openai/gpt-3.5-turbo, 180 calls were made (matching the planned 180), covering 10 problems, with 96 correct; 6 of its initially-sensitive problems showed a stable opposing result across new calls (stable_opposing_sensitive_problems=6), versus 0 for control problems; none of the 60 tested orderings were unstable; there were zero disagreements across the 180 same-order repeat pairs; cost was $0.009846. For openai/gpt-4, 216 calls were made (matching the planned 216), covering 12 problems, with 178 correct; 4 of its 8 initially-sensitive problems showed a stable opposing result, versus 0 for controls; 16 of 72 tested orderings were flagged as unstable; there were 32 disagreements across the 216 same-order repeat pairs; cost was $0.71478."
+    },
+    "tools": {
+     "zh": "用到的工具：followup.py 脚本，结果保存在 results/followup_responses.jsonl 文件中。",
+     "en": "Tools used: the followup.py script, with results saved to results/followup_responses.jsonl."
+    }
+   }
   },
   "FU3": {
    "id": "FU3",
@@ -366,7 +670,25 @@
    ],
    "tools_called": [
     "10,000 conditional label shuffles per problem; seed 5281"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "分析思路：通过同一顺序内部的回答不一致程度，以及不同顺序之间独立重复测量后的对比，来量化顺序效应是否真的持续存在。",
+     "en": "Analysis approach: quantify whether the order effect genuinely persists by looking at disagreement rates within the same ordering and by comparing contrasts between orderings across independent repeated measurements."
+    },
+    "evidence": {
+     "zh": "证据：results/followup_per_problem.json 文件里包含了所有follow-up题目按顺序统计的正确率、置换检验(permutation test)结果，以及经过 Holm 多重比较校正后的结果。",
+     "en": "Evidence: the file results/followup_per_problem.json contains per-ordering accuracy rates, permutation test results, and Holm-corrected results across all follow-up problems."
+    },
+    "risk": {
+     "zh": "风险：置换检验假设各次调用是可交换的(exchangeability)，也就是假设不存在随时间或服务提供商(provider)变化导致的漂移；调用顺序虽然是随机打乱的，但没办法知道具体是哪个后端实例在处理请求；另外，只用3次重复观察到'稳定对立'的结果，并不能单独就证明模型行为是完全确定性的。",
+     "en": "Risk: the permutation test assumes exchangeability, i.e. no drift over time or across provider backend versions; calls were randomized but which specific backend instance handled each request is unknown; also, observing a \"stable opposing\" result from only three draws doesn't by itself prove the model's behavior is fully deterministic."
+    },
+    "tools": {
+     "zh": "方法：对每道题做10,000次条件标签打乱(conditional label shuffle)，随机种子为5281。",
+     "en": "Method: 10,000 conditional label shuffles per problem, using random seed 5281."
+    }
+   }
   },
   "V2": {
    "id": "V2",
@@ -383,7 +705,25 @@
    ],
    "tools_called": [
     "validate.py"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "判断：用独立的裁判程序(oracle)和产出文件做检查后，结果支持之前测量得到的结论。",
+     "en": "Finding: independent checks using the oracle program and the output artifacts support the measured results."
+    },
+    "evidence": {
+     "zh": "证据：共32道题，有效/无效标签是均衡的；独立裁判程序(oracle)验证结果与标注一致；一共收到780次回复，其中 openai/gpt-3.5-turbo 372次、openai/gpt-4 408次；提示词内容在传输过程中保持完整未被篡改；所有输出都能被成功解析；整个实验总花费为1.334518美元。",
+     "en": "Evidence: 32 problems total, with balanced valid/invalid labels; independent oracle verification agrees with the labels; 780 responses were received in total, 372 from openai/gpt-3.5-turbo and 408 from openai/gpt-4; prompt content was preserved intact; all outputs were successfully parseable; total experiment cost was $1.334518."
+    },
+    "risk": {
+     "zh": "风险：这个验证没有确认模型提供商那边具体是哪个版本快照(snapshot)在处理请求，也没有验证结论能否推广到这些生成模板之外的情况。",
+     "en": "Risk: this validation does not confirm the exact provider-side model snapshot/version being used, nor does it validate generalization beyond the generated problem templates."
+    },
+    "tools": {
+     "zh": "用到的工具：validate.py 脚本。",
+     "en": "Tool used: the validate.py script."
+    }
+   }
   },
   "SY1": {
    "id": "SY1",
@@ -402,7 +742,25 @@
    "main_risk": [
     "Narrow templates, small problem count, unknown provider revisions."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "综合结论：在本研究中，即使逻辑内容完全不变，仅改变前提的呈现顺序，也会改变模型推理的正确率。",
+     "en": "Synthesis: in this study, changing only the order in which premises are presented -- with the logical content held fixed -- can change the model's reasoning accuracy."
+    },
+    "evidence": {
+     "zh": "证据：主实验中，GPT-3.5 有6/32道题、GPT-4 有8/32道题的正确与否随排列顺序而改变；在新一轮重复调用中，GPT-3.5 被选中的6道题全部都至少出现过一种'3次全错(0/3)'的顺序和一种'3次全对(3/3)'的顺序，而且测试的60种排列顺序内部都没有出现不稳定；在22项探索性follow-up检验里，有2道 GPT-3.5 题目在经过 Holm 多重比较校正后依然显著（校正后 p 值约为0.0242和0.0294）。",
+     "en": "Evidence: in the primary experiment, correctness changed across orderings for 6 of 32 GPT-3.5 problems and 8 of 32 GPT-4 problems; in the new repeated calls, all 6 selected GPT-3.5 problems showed at least one ordering that was wrong on all 3 repeats (0/3) and one that was right on all 3 (3/3), with no within-order instability across the 60 tested orderings; across 22 exploratory follow-up tests, 2 GPT-3.5 problems remained significant after Holm correction (adjusted p ~ 0.0242 and 0.0294)."
+    },
+    "lessons": {
+     "zh": "教训：加做重复测量让 GPT-3.5 的结论更站得住脚；但如果只看主实验里一次性的顺序变化，可能会高估真正稳定存在的敏感性。",
+     "en": "Lesson: the repeated measurements strengthen confidence in the GPT-3.5 result; relying on the primary experiment's one-shot order variation alone can overstate how stable the sensitivity really is."
+    },
+    "risk": {
+     "zh": "风险：题目模板范围窄、题目数量少，而且不清楚模型提供商那边有没有对模型做过版本更新。",
+     "en": "Risk: narrow problem templates, a small number of problems, and unknown provider-side model revisions."
+    }
+   }
   },
   "SY2": {
    "id": "SY2",
@@ -420,7 +778,25 @@
    "main_risk": [
     "Intervals do not establish equivalence; target relevance is a proxy."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "综合结论：没能确立一个一致的'前提放最前面'相对'放最后面'的优势。",
+     "en": "Synthesis: no consistent advantage of placing the target premise first versus last was established."
+    },
+    "evidence": {
+     "zh": "证据：GPT-3.5 按题目等权平均后的首尾差值为+2.08个百分点，95% bootstrap 区间为[-4.17%, +8.85%]；GPT-4 的差值为0.00个百分点，区间为[-5.21%, +5.21%]。",
+     "en": "Evidence: for GPT-3.5, the equal-weighted first-minus-last difference was +2.08 percentage points, with a 95% bootstrap interval of [-4.17%, +8.85%]; for GPT-4, the difference was 0.00 points, with an interval of [-5.21%, +5.21%]."
+    },
+    "lessons": {
+     "zh": "教训：每道题各自的顺序效应方向可能不一样，汇总到整体的'首/尾'位置对比时会相互抵消，看不出整体趋势。",
+     "en": "Lesson: order effects that are specific to individual items can point in different directions and cancel out when aggregated into an overall first-vs-last positional comparison."
+    },
+    "risk": {
+     "zh": "风险：这些置信区间没有跨越0不代表就能证明两者等价；而且用'离结论最近'作为目标前提相关性的判断标准，本身只是一个替代性指标(proxy)。",
+     "en": "Risk: these confidence intervals do not establish true equivalence between conditions; also, using \"closest to the query\" as the criterion for the target premise's relevance is itself only a proxy measure."
+    }
+   }
   },
   "SY3": {
    "id": "SY3",
@@ -438,7 +814,25 @@
    "main_risk": [
     "Insufficient repeats to distinguish small systematic effects from stochastic/provider variability."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "综合结论：关于 GPT-4 的证据，仍然部分受到模型回答本身不稳定性的干扰混淆。",
+     "en": "Synthesis: the evidence for GPT-4 remains partly confounded by the model's own response instability."
+    },
+    "evidence": {
+     "zh": "证据：在follow-up实验的72种排列顺序中，有16种在3次调用之间出现了不一致；216对'相同顺序'的重复调用里有32对出现了不一致（注意这些配对之间不是完全独立的）；最初8道被判定为敏感的题目中，有4道在3次新调用中表现出稳定的对立结果，但经过 Holm 校正后，没有任何一道 GPT-4 题目仍然显著。",
+     "en": "Evidence: of the 72 follow-up orderings, 16 showed variation across the three calls; of 216 same-order repeat pairs, 32 disagreed (note these pairs are not fully independent of one another); of the 8 initially sensitive items, 4 showed a stable opposing result across the three new calls, but after Holm correction, no GPT-4 item remained statistically significant."
+    },
+    "lessons": {
+     "zh": "教训：即使把温度(temperature)设为0，也不能保证模型输出是完全可复现的。",
+     "en": "Lesson: setting temperature to zero did not guarantee reproducible output."
+    },
+    "risk": {
+     "zh": "风险：重复次数不够多，难以区分这是一个真实但较小的系统性效应，还是单纯的随机性/服务提供商层面的波动。",
+     "en": "Risk: there aren't enough repeats to distinguish a genuine but small systematic effect from plain stochastic or provider-side variability."
+    }
+   }
   },
   "EX1": {
    "id": "EX1",
@@ -456,7 +850,25 @@
    "main_risk": "",
    "tools_called": [
     "results/problems.json; primary and follow-up response artifacts"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "证据性发现：找到了一个具体的'无效全称推理'例子，在 GPT-3.5 上，仅改变前提顺序就能稳定地改变它的判断结果。",
+     "en": "Evidence finding: a concrete example of an invalid universal deduction was found where, under GPT-3.5, simply changing the premise order reliably flips the model's verdict."
+    },
+    "evidence": {
+     "zh": "证据：题目 universal_4_2 的前提是：'所有 kivets 都是 mips'、'所有 mips 都是 flurps'、'所有 flurps 都是 zorns'、'所有 wugs 都是 zorns'；结论'所有 kivets 都是 wugs'实际上并不能从这些前提推出（即无效）。当前提顺序为[0,1,2,3]时，模型在最初调用和之后三次新调用中都判断为有效(VALID)；而当顺序变为[3,0,1,2]时，模型在最初调用和之后三次新调用中都判断为无效(INVALID)。",
+     "en": "Evidence: problem universal_4_2 has the premises \"All kivets are mips,\" \"All mips are flurps,\" \"All flurps are zorns,\" and \"All wugs are zorns\"; the conclusion \"All kivets are wugs\" is in fact not entailed by these premises (i.e. the deduction is invalid). With premise order [0,1,2,3], the model returned VALID both in the original call and in all three new repeat calls. With premise order [3,0,1,2], the model returned INVALID both in the original call and in all three new repeat calls."
+    },
+    "lessons": {
+     "zh": "教训：完全相同的一组前提，仅仅因为呈现顺序不同，就能稳定地得出不同的正确性判断。",
+     "en": "Lesson: the exact same set of premises can consistently yield different correctness judgments purely because of the order in which they're presented."
+    },
+    "tools": {
+     "zh": "数据来源：results/problems.json 文件，以及主实验和follow-up实验的回复记录文件。",
+     "en": "Data sources: the results/problems.json file, along with the primary and follow-up experiment response record files."
+    }
+   }
   },
   "LIM1": {
    "id": "LIM1",
@@ -473,7 +885,21 @@
    "main_risk": [
     "Cannot extrapolate to requested unavailable models."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "综合结论：最初计划涵盖五个模型的研究，实际上没能全部完成。",
+     "en": "Synthesis: the study, originally planned to cover five models, remains incomplete."
+    },
+    "evidence": {
+     "zh": "证据：PaLM 2 和 Gemini 1.0 Pro 这两个模型在能精确匹配的目录里都没有找到；meta-llama/Llama-2-13b-chat-hf 这个模型的配置接口返回了 HTTP 401 错误，没能加载本地模型；第一次提交到调度系统的任务因为没分配到 CUDA_VISIBLE_DEVICES（即没分到GPU）而失败，之后改为只依赖 API 调用的调度任务才成功。",
+     "en": "Evidence: PaLM 2 and Gemini 1.0 Pro could not be found as exact matches in the available catalog; meta-llama/Llama-2-13b-chat-hf's config endpoint returned an HTTP 401 error, so no local model was ever loaded; the first scheduled job attempt failed because no GPU was assigned (CUDA_VISIBLE_DEVICES was missing), and only later did API-only scheduled jobs succeed."
+    },
+    "risk": {
+     "zh": "风险：对于那些原本想测试但实际无法访问的模型，这里的结论不能直接外推到它们身上。",
+     "en": "Risk: the conclusions here cannot be extrapolated to the models that were originally wanted but turned out to be unavailable."
+    }
+   }
   },
   "hf_1503382_L1E": {
    "id": "hf_1503382_L1E",
@@ -486,7 +912,17 @@
    ],
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "判断：本地加载的这个目标模型完成了评测。",
+     "en": "Finding: the locally loaded target model completed the evaluation."
+    },
+    "evidence": {
+     "zh": "证据：收到了192条回复；使用 fp16 半精度加载；device_map 设为 auto（自动分配设备）；采用贪婪解码(greedy decoding，即每步都选概率最高的 token，相当于确定性输出)。",
+     "en": "Evidence: 192 responses were obtained; the model was loaded in fp16 half precision, with device_map set to \"auto\" (automatic device placement), using greedy decoding (always picking the highest-probability token, i.e. deterministic output)."
+    }
+   }
   },
   "hf_1503382_RES0": {
    "id": "hf_1503382_RES0",
@@ -501,7 +937,21 @@
    "main_risk": "",
    "tools_called": [
     "results/summary.json"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "结果：测量了 meta-llama/Llama-2-13b-chat-hf 模型的前提顺序敏感度。",
+     "en": "Finding: measured the premise-order sensitivity of the meta-llama/Llama-2-13b-chat-hf model."
+    },
+    "evidence": {
+     "zh": "证据（结果统计）：共160次唯一顺序调用加32次重复调用，覆盖32道题；但整体合并正确率(pooled_accuracy)为0%，按题目加权正确率也是0%，答对0次，而有192次输出完全无法解析(unparseable=192)；因此没有题目被判定为'顺序敏感'(sensitive_problems=0，敏感率0%)；同一题在不同顺序下的正确率方差为0；首位和末位的正确率都是0%，首尾差值也是0，95% bootstrap 区间为[0,0]，符号翻转检验 p=1.0；32对重复调用没有不一致，重复正确率为0%；按有效性拆分看，'有效'和'无效'题目的正确率都是0%；由于观测到零敏感度，估算出的'零敏感度'单侧95%置信上限(假设题目独立同分布)为8.94%。",
+     "en": "Evidence (summary statistics): 160 unique-ordering calls plus 32 repeat calls across 32 problems; but pooled accuracy was 0%, problem-weighted accuracy was also 0%, with 0 correct and 192 outputs that were completely unparseable; as a result, no problems were flagged as order-sensitive (sensitivity rate 0%); the within-problem accuracy variance across orderings was 0; both first-position and last-position accuracy were 0%, so the first-minus-last difference was 0, with a 95% bootstrap interval of [0,0] and a sign-flip p-value of 1.0; there were zero disagreements across the 32 repeat pairs, with repeat accuracy at 0%; split by validity, both \"valid\" and \"invalid\" items scored 0%; given the observed zero sensitivity, the one-sided 95% upper bound on sensitivity (assuming i.i.d. problems) was estimated at 8.94%."
+    },
+    "tools": {
+     "zh": "产出文件：结果保存在 results/summary.json 中。",
+     "en": "Output file: results saved to results/summary.json."
+    }
+   }
   },
   "Q1__hyp": {
    "id": "Q1__hyp",
@@ -512,7 +962,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "研究假设：同一道题目在不同前提顺序下，如果模型给出的答案正确与否出现波动（即同一题的正确率有方差），这就能说明模型对前提顺序是敏感的。",
+     "en": "Hypothesis: if the same problem's correctness flips across different premise orderings (i.e. there is variance in accuracy within that single problem), this reveals that the model is sensitive to premise order."
+    }
+   }
   },
   "J1__hyp": {
    "id": "J1__hyp",
@@ -523,7 +979,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "假设/判断：第一次提交到调度系统的任务，在真正运行 experiment.py 这个实验脚本之前就失败了。",
+     "en": "Hypothesis/finding: the first job submitted to the job scheduler failed before it even got to running the experiment.py script."
+    }
+   }
   },
   "D2__hyp": {
    "id": "D2__hyp",
@@ -534,7 +996,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "计划思路：把链条推理中，紧挨着要问的结论（query-adjacent）、位于链条末端的那条前提，分别放到顺序的最前面和最后面，这样就能得到位置匹配的首/尾对比。",
+     "en": "Plan: take the premise that sits at the end of the reasoning chain and is most directly adjacent to the question being asked, and compare putting it first versus putting it last in the ordering -- giving a matched first-vs-last positional comparison."
+    }
+   }
   },
   "D3__hyp": {
    "id": "D3__hyp",
@@ -545,7 +1013,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "计划思路：对每道题额外做一次完全相同提示词的重复调用，用来估计即使把温度(temperature)设为0，后端模型本身的输出不稳定性有多大。",
+     "en": "Plan: for each problem, make one additional call with the exact same prompt repeated, to estimate how much the backend's output varies even with temperature set to zero (which should normally be deterministic)."
+    }
+   }
   },
   "V1__hyp": {
    "id": "V1__hyp",
@@ -556,7 +1030,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "计划思路：用一个穷举所有'单元谓词类型'（unary type）组合的裁判程序（oracle），来验证每道题目标注的有效/无效标签是否正确。",
+     "en": "Plan: use an oracle program that exhaustively enumerates all possible unary-predicate \"type\" combinations to verify that every item's valid/invalid label is correctly assigned."
+    }
+   }
   },
   "A1__hyp": {
    "id": "A1__hyp",
@@ -567,7 +1047,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "计划：在 openai/gpt-3.5-turbo 模型上测量它的整体正确率，以及它对前提顺序变化的敏感程度。",
+     "en": "Plan: measure accuracy and premise-order sensitivity for the model openai/gpt-3.5-turbo."
+    }
+   }
   },
   "A1E__hyp": {
    "id": "A1E__hyp",
@@ -578,7 +1064,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "判断：这次 API 调用跑出来的结果都被完整保存下来了。",
+     "en": "Finding: this API run's responses were all successfully saved and preserved."
+    }
+   }
   },
   "L1F__hyp": {
    "id": "L1F__hyp",
@@ -589,7 +1081,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "判断：想要的 Llama 2 模型实际上是访问不到的。",
+     "en": "Finding: the requested Llama 2 model turned out to be inaccessible."
+    }
+   }
   },
   "RES0__hyp": {
    "id": "RES0__hyp",
@@ -600,7 +1098,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "结果：测量了 openai/gpt-3.5-turbo 模型的前提顺序敏感度。",
+     "en": "Finding: measured the premise-order sensitivity of the openai/gpt-3.5-turbo model."
+    }
+   }
   },
   "AN2__hyp": {
    "id": "AN2__hyp",
@@ -611,7 +1115,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "分析思路：在每道题内部计算'目标前提放最前'减去'放最后'的正确率差值，然后对所有题目取简单平均。",
+     "en": "Analysis approach: within each problem, compute the difference between accuracy when the target premise is first versus last, then average this difference equally across problems."
+    }
+   }
   },
   "AN3__hyp": {
    "id": "AN3__hyp",
@@ -622,7 +1132,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "分析思路：用完全相同提示词重复调用后答案不一致的次数，来量化一个（样本有限的）输出不稳定性基线水平。",
+     "en": "Analysis approach: use the rate of disagreement between repeated calls on the exact same prompt to quantify a (limited-sample) baseline level of output instability."
+    }
+   }
   },
   "U1__hyp": {
    "id": "U1__hyp",
@@ -633,7 +1149,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "判断：只跑一次（single-pass）观察到的顺序相关的正确率变化，可能部分原因其实是后端模型本身回答不稳定，而不全是顺序效应。",
+     "en": "Finding: the order-related accuracy variation observed from a single pass per ordering may partly reflect the backend's inherent response instability, rather than being purely an order effect."
+    }
+   }
   },
   "FU2__hyp": {
    "id": "FU2__hyp",
@@ -644,7 +1166,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "判断：针对每个被选中的排列顺序，已经执行了3次独立的重复调用。",
+     "en": "Finding: three independent repeat calls were executed for each selected ordering."
+    }
+   }
   },
   "FU3__hyp": {
    "id": "FU3__hyp",
@@ -655,7 +1183,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "分析思路：通过同一顺序内部的回答不一致程度，以及不同顺序之间独立重复测量后的对比，来量化顺序效应是否真的持续存在。",
+     "en": "Analysis approach: quantify whether the order effect genuinely persists by looking at disagreement rates within the same ordering and by comparing contrasts between orderings across independent repeated measurements."
+    }
+   }
   },
   "V2__hyp": {
    "id": "V2__hyp",
@@ -666,7 +1200,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "判断：用独立的裁判程序(oracle)和产出文件做检查后，结果支持之前测量得到的结论。",
+     "en": "Finding: independent checks using the oracle program and the output artifacts support the measured results."
+    }
+   }
   },
   "SY1__hyp": {
    "id": "SY1__hyp",
@@ -677,7 +1217,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "综合结论：在本研究中，即使逻辑内容完全不变，仅改变前提的呈现顺序，也会改变模型推理的正确率。",
+     "en": "Synthesis: in this study, changing only the order in which premises are presented -- with the logical content held fixed -- can change the model's reasoning accuracy."
+    }
+   }
   },
   "SY2__hyp": {
    "id": "SY2__hyp",
@@ -688,7 +1234,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "综合结论：没能确立一个一致的'前提放最前面'相对'放最后面'的优势。",
+     "en": "Synthesis: no consistent advantage of placing the target premise first versus last was established."
+    }
+   }
   },
   "EX1__hyp": {
    "id": "EX1__hyp",
@@ -699,7 +1251,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "证据性发现：找到了一个具体的'无效全称推理'例子，在 GPT-3.5 上，仅改变前提顺序就能稳定地改变它的判断结果。",
+     "en": "Evidence finding: a concrete example of an invalid universal deduction was found where, under GPT-3.5, simply changing the premise order reliably flips the model's verdict."
+    }
+   }
   },
   "hf_1503382_L1E__hyp": {
    "id": "hf_1503382_L1E__hyp",
@@ -710,7 +1268,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "判断：本地加载的这个目标模型完成了评测。",
+     "en": "Finding: the locally loaded target model completed the evaluation."
+    }
+   }
   },
   "hf_1503382_RES0__hyp": {
    "id": "hf_1503382_RES0__hyp",
@@ -721,7 +1285,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "结果：测量了 meta-llama/Llama-2-13b-chat-hf 模型的前提顺序敏感度。",
+     "en": "Finding: measured the premise-order sensitivity of the meta-llama/Llama-2-13b-chat-hf model."
+    }
+   }
   }
  }
 }
