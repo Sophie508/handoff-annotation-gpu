@@ -45,6 +45,7 @@ const UI = {
     reason_h:'为什么这么判？勾选适用的（可多选）', reason_other:'其他（补充说明）',
     f_hyp:'这一步的假设 / claim', f_ev:'关键证据', f_risk:'主要风险',
     f_tools:'这一步做了什么（工具 / 命令）', f_lessons:'从这一步学到 / 得出的结论', f_status:'状态',
+    raw_toggle:'查看原始记录',
     sum_id:'标注者 ID', sum_papers:'发表论文篇数', sum_nodes:'已标节点数',
     sum_audio:'录音段数', sum_text:'文字说明数',
     exporting:'打包中…', exported:f=>`已下载 ${f}`,
@@ -108,6 +109,7 @@ const UI = {
     reason_h:'Why this call? Check all that apply', reason_other:'Other (specify)',
     f_hyp:'Hypothesis / claim of this step', f_ev:'Key evidence', f_risk:'Main risk',
     f_tools:'What this step did (tools / commands)', f_lessons:'What it learned / concluded', f_status:'Status',
+    raw_toggle:'Show raw record',
     sum_id:'Annotator ID', sum_papers:'Accepted papers', sum_nodes:'Nodes labeled',
     sum_audio:'Recordings', sum_text:'Typed notes',
     exporting:'packing…', exported:f=>`downloaded ${f}`,
@@ -762,22 +764,34 @@ function prettyValue(v) {
   return s;
 }
 
-function fieldBlock(k, v) {
-  const text = v === null || v === undefined ? '' : prettyValue(v);
-  if (!text || /^none recorded\.?$/i.test(text)) return null;
-  const body = text.includes('\n')
-    ? el('pre', { class: 'v', style: 'white-space:pre-wrap;font-family:var(--mono);font-size:12.5px;margin:0' }, text)
-    : el('div', { class: 'v' }, text);
-  return el('div', { class: 'field' }, el('div', { class: 'k' }, k), body);
+// `plain` (optional) is the {zh,en} plain-language gloss for this field, stored
+// per-node under n.plain.<key>. When present, the plain text is shown as the
+// primary value and the original raw text moves into a collapsed toggle so a
+// power annotator can still check the exact original wording. When absent
+// (field not yet glossed, or this call site — e.g. the preference-quiz pair
+// comparison — never passes one), fall back to showing the raw text directly,
+// exactly as before.
+function fieldBlock(k, v, plain) {
+  const raw = v === null || v === undefined ? '' : prettyValue(v);
+  if (!raw || /^none recorded\.?$/i.test(raw)) return null;
+  const mkBody = cls => raw.includes('\n')
+    ? el('pre', { class: cls, style: 'white-space:pre-wrap;font-family:var(--mono);font-size:12.5px;margin:0' }, raw)
+    : el('div', { class: cls }, raw);
+  const plainText = plain ? t(plain) : '';
+  if (!plainText) return el('div', { class: 'field' }, el('div', { class: 'k' }, k), mkBody('v'));
+  return el('div', { class: 'field' },
+    el('div', { class: 'k' }, k),
+    el('div', { class: 'v' }, plainText),
+    el('details', {}, el('summary', {}, T('raw_toggle')), mkBody('raw')));
 }
 
 function fieldsFor(n) {
   return [
-    fieldBlock(T('f_hyp'), n.current_hypothesis),
-    fieldBlock(T('f_tools'), n.tools_called),
-    fieldBlock(T('f_ev'), n.key_evidence),
-    fieldBlock(T('f_lessons'), n.lessons),
-    fieldBlock(T('f_risk'), n.main_risk),
+    fieldBlock(T('f_hyp'), n.current_hypothesis, n.plain?.hyp),
+    fieldBlock(T('f_tools'), n.tools_called, n.plain?.tools),
+    fieldBlock(T('f_ev'), n.key_evidence, n.plain?.evidence),
+    fieldBlock(T('f_lessons'), n.lessons, n.plain?.lessons),
+    fieldBlock(T('f_risk'), n.main_risk, n.plain?.risk),
     fieldBlock(T('f_status'), n.status)];
 }
 

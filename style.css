@@ -140,6 +140,9 @@ textarea{min-height:74px; resize:vertical; line-height:1.55}
   color:var(--struct); font-weight:600;
 }
 .field .v{font-size:14.5px; line-height:1.55}
+.field details{margin-top:6px}
+.field details summary{font-size:11.5px; color:var(--ink2); cursor:pointer}
+.field details .raw{margin-top:5px; font-size:12.5px; line-height:1.5; color:var(--ink2)}
 .candidate{background:#EEF3F7; border:1px solid var(--struct); border-radius:6px; padding:11px 13px; margin:13px 0}
 .labelrow{display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin:13px 0 0}
 .lbtn{padding:13px 8px; font-weight:700; font-size:15px; border-width:1.5px}
