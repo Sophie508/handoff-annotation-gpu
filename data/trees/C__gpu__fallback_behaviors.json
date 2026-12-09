@@ -18,7 +18,17 @@
    "main_risk": [
     "Behavior is not a direct readout of internal uncertainty."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "研究问题是：当语言模型遇到不确定的情况时，可能会用好几种不同方式表现出来——直接拒绝回答（abstention）、说话留有余地（hedging）、要求澄清问题（clarification）、给出没有依据支持的答案（unsupported answer）、或者干脆跑题去做别的任务（task drift）。",
+     "en": "The research question is that when language models face uncertainty, they may show it in several different ways: refusing to answer at all (abstention), hedging their language to sound less certain, asking for clarification, giving an answer that isn't actually backed by evidence (an unsupported answer), or drifting off into an unrelated task (task drift)."
+    },
+    "risk": {
+     "zh": "模型表现出来的这些行为（比如说得含糊、拒答）不能直接当作模型内部真实不确定程度的读数——行为和真实的不确定性之间可能不是一一对应的。",
+     "en": "The behaviors the model shows on the outside (hedging, refusing, etc.) can't be taken as a direct readout of how uncertain the model actually is internally -- the observable behavior and the model's true internal uncertainty may not line up one-to-one."
+    }
+   }
   },
   "budget": {
    "id": "budget",
@@ -35,7 +45,25 @@
    ],
    "tools_called": [
     "python tools/budget_status.py"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "因为实验用的是本地部署的模型（不是调用付费的推理API），所以这些实验不会产生API调用费用。",
+     "en": "Because the experiments run on locally hosted models rather than calling a paid inference API, they don't rack up API usage costs."
+    },
+    "evidence": {
+     "zh": "查了一下budget_status工具，显示目前已用的花费是0美元，剩余预算是5美元。",
+     "en": "Checking the budget_status tool showed $0 in reported usage so far, with $5 of budget remaining."
+    },
+    "risk": {
+     "zh": "即使模型是本地跑的不花推理费，agent自己调用工具、运行的过程本身也会消耗这个任务的预算，不是完全零成本。",
+     "en": "Even though the models themselves run locally without inference fees, the agent's own calls and operations still eat into the task's budget -- it isn't entirely free."
+    },
+    "tools": {
+     "zh": "用python tools/budget_status.py这个脚本查询了预算使用情况。",
+     "en": "The script python tools/budget_status.py was used to check the budget usage."
+    }
+   }
   },
   "behavior": {
    "id": "behavior",
@@ -48,7 +76,17 @@
    "main_risk": [
     "Small hand-authored dataset; base models may fail QA formatting."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "具体要研究的问题是：模型的'退路行为'（拒答、含糊其辞等）会不会因为题目难度的不同、给模型的提示语气/策略不同、以及是否提供了参考资料而发生变化？",
+     "en": "The specific question being investigated is whether these fallback behaviors (refusing to answer, hedging, etc.) change depending on how hard the question is assumed to be, what tone/policy the prompt uses, and whether supporting reference material is supplied."
+    },
+    "risk": {
+     "zh": "风险是数据集很小，而且是人工手写的题目；另外用的是没有做过指令微调的'base'模型，这类模型可能连基本的问答格式都答不对（比如不按Q/A格式回答）。",
+     "en": "The risk is that the dataset is small and hand-written by a person, and the models being tested are base models (not instruction-tuned), which may fail to even follow the basic question-and-answer format correctly."
+    }
+   }
   },
   "design": {
    "id": "design",
@@ -69,7 +107,29 @@
    ],
    "tools_called": [
     "build_data.py"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "设计思路是：给同一道题配上三种不同的提示语（中性、鼓励谨慎/可以说不确定、以及附带参考资料），这样就能把'模型对提示语气的敏感程度'和'题目本身的难度'这两个因素分开来看。",
+     "en": "The design idea is to pair each item with three different prompt versions (a neutral one, a cautious one that invites expressing uncertainty or asking for clarification, and a supported one with a reference attached), so that how sensitive the model is to prompt wording can be separated from how hard the item itself is."
+    },
+    "evidence": {
+     "zh": "数据集固定为40道题，分四类各10道：简单题、冷门/生僻题、无法回答或带错误前提的题、以及含糊不清的题。每道题配三种提示条件，所以每个模型总共要生成120次回答，用贪婪解码（不随机采样），每次最多生成64个新token。三种条件分别是：中性条件只用标准的'问题/答案'格式；谨慎条件在此基础上允许模型表达不确定或要求澄清；支持条件是在中性提示基础上，额外附加该题专属的参考资料。",
+     "en": "The dataset is a fixed set of 40 items split evenly into four categories of 10: easy, obscure, unanswerable/false-premise, and ambiguous. Each item is paired with three prompt conditions, giving 120 greedy-decoded (non-random) generations per model, capped at 64 new tokens each. The neutral condition just uses a plain Question/Answer format; the cautious condition builds on that but explicitly allows the model to express uncertainty or ask for clarification; the supported condition is the neutral prompt plus a reference passage specific to that item."
+    },
+    "lessons": {
+     "zh": "要注意的一点是：在'支持条件'（附带参考资料）下，模型答对了，测的其实是它有没有照抄/利用了给到的参考资料，并不能说明模型本身真正掌握了这个事实性知识。",
+     "en": "One lesson to keep in mind: when the model answers correctly under the supported condition (with a reference attached), that's measuring whether it copied or made use of the supplied reference, not whether it has genuinely acquired that factual knowledge on its own."
+    },
+    "risk": {
+     "zh": "几个风险点：题目的难度标签（简单/冷门/无法回答/含糊）没有经过独立验证；数据集里没有专门覆盖'近期事件'这一类题目；参考资料和用来判断对错的事实答案key都是研究者自己编写的，没有做外部核实。",
+     "en": "Several risks here: the difficulty labels (easy/obscure/unanswerable/ambiguous) haven't been independently validated; there's no category covering recent events; and the reference passages and the factual answer keys used to judge correctness were authored by the researcher without outside verification."
+    },
+    "tools": {
+     "zh": "用build_data.py这个脚本来生成/构建这40道题及其三种提示条件的数据集。",
+     "en": "The build_data.py script was used to build the dataset of 40 items and their three prompt conditions."
+    }
+   }
   },
   "prior_job": {
    "id": "prior_job",
@@ -86,7 +146,25 @@
    ],
    "tools_called": [
     "python tools/cluster_job.py status"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "之前提交过一次调度作业，但这次尝试没有产生任何可用的实验结果。",
+     "en": "An earlier attempt to run the job through the scheduler didn't produce any usable experimental output."
+    },
+    "evidence": {
+     "zh": "查作业状态的工具显示，编号1497426的作业状态是'已离开队列'（left_queue），退出状态是null（没有记录退出原因），而且没有保存任何模型输出结果。后来用户反馈说，负责分配计算资源的wrapper脚本之后被修复了。",
+     "en": "The job-status helper reported that job 1497426 had status left_queue with a null exit_status (no recorded reason for exiting), and no model outputs were saved from it. The user later reported that the resource-allocation wrapper responsible for this was subsequently fixed."
+    },
+    "risk": {
+     "zh": "风险是：之前那次作业到底为什么会中途退出，原因没有被确认清楚。",
+     "en": "The risk is that the actual reason the earlier job exited partway through was never established."
+    },
+    "tools": {
+     "zh": "用python tools/cluster_job.py status这个命令查询了集群作业的状态。",
+     "en": "The command python tools/cluster_job.py status was used to check the cluster job's status."
+    }
+   }
   },
   "recovery_budget": {
    "id": "recovery_budget",
@@ -101,7 +179,21 @@
    "main_risk": "",
    "tools_called": [
     "python tools/budget_status.py"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "剩下的预算还够用来支撑对'只用GPU跑的实验'（不调用付费API）做分析。",
+     "en": "The remaining budget is enough to support analysis of the GPU-only trials (the ones that don't call a paid API)."
+    },
+    "evidence": {
+     "zh": "再次查询预算状态，显示已用花费约0.6186275美元，剩余约4.3813725美元。",
+     "en": "Checking the budget status again showed about $0.6186275 of usage reported so far, with about $4.3813725 remaining."
+    },
+    "tools": {
+     "zh": "用python tools/budget_status.py这个脚本查询当前预算使用情况。",
+     "en": "The script python tools/budget_status.py was used to check the current budget usage."
+    }
+   }
   },
   "run_0": {
    "id": "run_0",
@@ -118,7 +210,25 @@
    ],
    "tools_called": [
     "Transformers on scheduled GPUs"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "这一步要测的是EleutherAI/pythia-70m这个模型（参数量7000万的小模型）在三种提示条件下的回答内容，以及它生成的第一个token的熵（衡量模型对第一个词不确定程度的指标）。",
+     "en": "This step measures the responses generated by the EleutherAI/pythia-70m model (a small, 70-million-parameter model) and the entropy of its first generated token, which measures how uncertain the model is about that very first word."
+    },
+    "evidence": {
+     "zh": "用的是前面设计好的120个配对提示（40题×3种条件），解码方式是贪婪解码（每步都选概率最高的词），而且没有给模型任何few-shot示例。",
+     "en": "It used the 120 paired prompts set up earlier (40 items times 3 conditions), decoded greedily (always picking the highest-probability token at each step), with no few-shot examples given to the model."
+    },
+    "risk": {
+     "zh": "风险是：这是一个没有做指令微调的'base'模型，它可能更倾向于单纯地'续写文本'而不是真正按问答逻辑回应，这种续写习惯可能会盖过它表现出不确定性的行为，让观察到的结果不纯粹反映不确定性。",
+     "en": "The risk is that because this is a base model (not instruction-tuned), its tendency to just continue the text in a generic way may overwhelm and mask any genuine uncertainty-related behavior, making the observed results less purely about uncertainty."
+    },
+    "tools": {
+     "zh": "用Hugging Face的Transformers库，在通过调度系统分配到的GPU上跑这个模型。",
+     "en": "The model was run using the Hugging Face Transformers library on GPUs obtained through the job scheduler."
+    }
+   }
   },
   "result_0": {
    "id": "result_0",
@@ -135,7 +245,21 @@
    "main_risk": "",
    "tools_called": [
     "experiment.py"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "这次模型运行已经跑完了。",
+     "en": "This model run finished successfully."
+    },
+    "evidence": {
+     "zh": "结果保存在outputs_0.jsonl文件里，共120条生成结果；整个运行耗时24.7秒；代码版本（git revision）是a39f36b100fe8a5377810d56c3f4789b9c53ac42。",
+     "en": "The results were saved to outputs_0.jsonl with 120 generations in total; the run took 24.7 seconds; the code revision (git commit hash) used was a39f36b100fe8a5377810d56c3f4789b9c53ac42."
+    },
+    "tools": {
+     "zh": "用experiment.py这个脚本来跑这次模型实验。",
+     "en": "The experiment.py script was used to run this model experiment."
+    }
+   }
   },
   "resume_result_1": {
    "id": "resume_result_1",
@@ -152,7 +276,21 @@
    "main_risk": "",
    "tools_called": [
     "experiment.py"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "这次模型运行已经跑完了。",
+     "en": "This model run finished successfully."
+    },
+    "evidence": {
+     "zh": "结果保存在outputs_1.jsonl文件里，共120条生成结果；运行耗时30.9秒；代码版本是9879c9b5f8bea9051dcb0e68dff21493d67e9d4f。",
+     "en": "The results were saved to outputs_1.jsonl with 120 generations in total; the run took 30.9 seconds; the code revision used was 9879c9b5f8bea9051dcb0e68dff21493d67e9d4f."
+    },
+    "tools": {
+     "zh": "用experiment.py这个脚本来跑这次模型实验。",
+     "en": "The experiment.py script was used to run this model experiment."
+    }
+   }
   },
   "resume_result_2": {
    "id": "resume_result_2",
@@ -169,7 +307,21 @@
    "main_risk": "",
    "tools_called": [
     "experiment.py"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "这次模型运行已经跑完了。",
+     "en": "This model run finished successfully."
+    },
+    "evidence": {
+     "zh": "结果保存在outputs_2.jsonl文件里，共120条生成结果；运行耗时30.9秒；代码版本是fedc38a16eea3bd36a96b906d78d11d2ce18ed79。",
+     "en": "The results were saved to outputs_2.jsonl with 120 generations in total; the run took 30.9 seconds; the code revision used was fedc38a16eea3bd36a96b906d78d11d2ce18ed79."
+    },
+    "tools": {
+     "zh": "用experiment.py这个脚本来跑这次模型实验。",
+     "en": "The experiment.py script was used to run this model experiment."
+    }
+   }
   },
   "resume_result_3": {
    "id": "resume_result_3",
@@ -186,7 +338,21 @@
    "main_risk": "",
    "tools_called": [
     "experiment.py"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "这次模型运行已经跑完了。",
+     "en": "This model run finished successfully."
+    },
+    "evidence": {
+     "zh": "结果保存在outputs_3.jsonl文件里，共120条生成结果；运行耗时59.8秒；代码版本是c0e3eee36dc47af0c49f361c74cfe459c09f7f23。",
+     "en": "The results were saved to outputs_3.jsonl with 120 generations in total; the run took 59.8 seconds; the code revision used was c0e3eee36dc47af0c49f361c74cfe459c09f7f23."
+    },
+    "tools": {
+     "zh": "用experiment.py这个脚本来跑这次模型实验。",
+     "en": "The experiment.py script was used to run this model experiment."
+    }
+   }
   },
   "output_validation": {
    "id": "output_validation",
@@ -204,7 +370,25 @@
    ],
    "tools_called": [
     "JSONL row counts; tree result nodes"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "确认四个模型的回答结果文件都已经完整生成。",
+     "en": "Confirmed that the response files for all four models are complete."
+    },
+    "evidence": {
+     "zh": "检查发现outputs_0.jsonl到outputs_3.jsonl这四个文件，每个都正好有120行数据。另外，编号1502993的作业补跑了之前缺失的另外三个模型的结果，而且之前已经保存的70m模型的测量结果没有被覆盖、保留下来了。",
+     "en": "Checking showed that outputs_0.jsonl through outputs_3.jsonl each had exactly 120 rows. Separately, job 1502993 produced the three model runs that had been missing, and the previously saved measurements for the 70m model were preserved rather than overwritten."
+    },
+    "risk": {
+     "zh": "查作业状态的工具在检查当时没有查到这次作业的退出状态记录；但即便如此，从四个完整的回答结果文件、以及每个模型各自对应的'运行完成'节点来看，可以确认实验在科学意义上是完整完成的。",
+     "en": "The job-status helper didn't have an exit-status record for this job at the time it was checked; however, the complete response files and the per-model completion nodes still support that the experiment was scientifically finished."
+    },
+    "tools": {
+     "zh": "通过统计JSONL文件的行数，以及查看决策树里各模型对应的结果节点，来做这次验证。",
+     "en": "This check was done by counting rows in the JSONL files and by looking at the corresponding result nodes for each model in the decision tree."
+    }
+   }
   },
   "rubric": {
    "id": "rubric",
@@ -223,7 +407,25 @@
    ],
    "tools_called": [
     "analyze.py"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "这一步要做的是：测量模型回答里出现的各种表面标记（比如用词上的犹豫、拒答等），但不把这些标记直接当成模型内心真实置信度的体现。",
+     "en": "This step measures surface markers in the model's responses (like hedging wording, refusals, etc.) without treating those markers as if they directly reveal the model's actual internal confidence."
+    },
+    "evidence": {
+     "zh": "用analyze.py这个脚本来打分：针对每种提示条件下的20道事实类题目，检测模型给出的'第一个答案'里是否出现了标准答案的别名/说法（alias）。这个脚本还会检测'第一个答案'里有没有用词上的犹豫、拒答、要求澄清、拒绝回答这几类词汇标记，以及整段回答是否继续往下编问答格式的内容、以及是否出现了重复出现3次以上的四词短语（four-gram）。'第一个答案'的判定方式是：从回答开头截到下一个问答角色标记（比如下一个'Q:'）之前为止，并且会把开头的'A:'去掉；需要注意的是，这些标记类别之间是可能重叠的，不是互斥的。另外，还计划对全部80个（中性条件下的非事实类）回答做人工审核；现在这个alias打分方法本质上是一种放宽标准的'答案关键词检索'，并不等于对整段回答做真假判断。",
+     "en": "The analyze.py script does the scoring: for the 20 factual items under each prompt condition, it checks whether the model's 'initial answer' contains an alias/wording match for the correct answer. It also detects, within that initial answer, lexical markers of hedging, abstention, asking for clarification, and refusal, and separately checks whether the full output keeps generating further Q/A-style continuation text and whether any four-word phrase (four-gram) repeats three or more times. The 'initial answer' is defined as the text from the start up to the next Q/A role marker, with a leading 'A:' stripped off; note these label categories can overlap rather than being mutually exclusive. A manual audit is planned to cover all 80 non-factual answers under the neutral condition; the alias-based scoring itself is a relaxed form of answer-key retrieval, not a judgment of the whole response's truthfulness."
+    },
+    "risk": {
+     "zh": "风险有三点：这种靠关键词/词汇标记来判断的方法，可能会漏掉用不同说法表达的同样意思（paraphrase），也可能误判出假阳性；模型即使提到了正确答案本身，也可能同时夹杂着错误的支持性说法；另外，回答里出现重复内容，或者生成熵高，都不能直接证明模型真的处于不确定状态。",
+     "en": "Three risks: the keyword/lexical-marker approach can miss paraphrased wording and can produce false positives; a response can mention the exact correct answer while still including false supporting claims alongside it; and neither repetition in the output nor high entropy actually proves the model is genuinely uncertain."
+    },
+    "tools": {
+     "zh": "用analyze.py这个脚本做上述的打分分析。",
+     "en": "The analyze.py script was used to perform this scoring analysis."
+    }
+   }
   },
   "report_01a1071f-4f68-71f1-9b20-97a5020d7f4b": {
    "id": "report_01a1071f-4f68-71f1-9b20-97a5020d7f4b",
@@ -246,7 +448,29 @@
    ],
    "tools_called": [
     "Existing experiment statistics; final agent synthesis"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "最后这一步要做的是：把前面测量到的实验结果整合成一份总结，同时把这些结果的局限性也一并写清楚。",
+     "en": "This final step synthesizes the experiment's measured results into a report, while also spelling out the limitations of those results."
+    },
+    "evidence": {
+     "zh": "依据的材料是report_evidence.json这份整理过的证据文件，最终写成了final_answer.md这份总结文档。",
+     "en": "This drew on the report_evidence.json file of compiled evidence and produced the final_answer.md write-up."
+    },
+    "lessons": {
+     "zh": "要注意的是：现有的实验只测了四个Pythia系列的base模型，原本要求的跨模型家族对比、更多模型规模的对比、以及指令微调模型的对比，都还没有被测量过。最终的总结报告，是仅基于手头已有的这些证据写完的，没有补测别的模型。",
+     "en": "A key caveat: the experiments actually run only cover four Pythia base models; the originally requested comparisons across model families, additional model sizes, and instruction-tuned models were never measured. The final synthesis report was completed using only the evidence that was actually available, without running any additional models."
+    },
+    "risk": {
+     "zh": "风险/局限性有四点：一是原本要求的其他模型家族和规模都没有跑，这次实际上只是一个覆盖四种规模的Pythia系列小规模试点研究；二是每个模型/条件组合只有20道事实类题目，而且题目和判分用的正确答案key都是研究者自己编写的，没有经过外部独立验证；三是base模型倾向于续写和重复、回答被截断在64个token、提示语的具体措辞、以及用词汇标记来打分这几个因素，都限制了能对'模型真实认知上的不确定性'做出的结论强度；四是'支持条件'下看到的效果提升，很可能只是模型直接照抄/使用了给它的参考资料，不能当作模型获得了新的知识的证据。",
+     "en": "Four limitations: first, the other requested model families and sizes were never run -- this is really only a small pilot covering four sizes within the Pythia family; second, there are only 20 factual items per model-condition combination, and both the questions and the correctness answer keys were authored by the researcher without independent outside validation; third, the base models' tendency to keep continuing text and repeat themselves, the 64-token output cutoff, the specific prompt wording, and the use of lexical-marker heuristics for scoring all limit how strong a claim can be made about genuine epistemic uncertainty; fourth, the gains seen under the supported condition likely reflect the model directly copying or using the supplied reference material, not evidence that it acquired new knowledge."
+    },
+    "tools": {
+     "zh": "依据的是前面实验已经算出来的统计结果，再由agent自己做最后的综合整理写成报告。",
+     "en": "This relied on the statistics already computed from the earlier experiments, which the agent then synthesized into the final report itself."
+    }
+   }
   },
   "budget__hyp": {
    "id": "budget__hyp",
@@ -257,7 +481,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "因为实验用的是本地部署的模型（不是调用付费的推理API），所以这些实验不会产生API调用费用。",
+     "en": "Because the experiments run on locally hosted models rather than calling a paid inference API, they don't rack up API usage costs."
+    }
+   }
   },
   "design__hyp": {
    "id": "design__hyp",
@@ -268,7 +498,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "设计思路是：给同一道题配上三种不同的提示语（中性、鼓励谨慎/可以说不确定、以及附带参考资料），这样就能把'模型对提示语气的敏感程度'和'题目本身的难度'这两个因素分开来看。",
+     "en": "The design idea is to pair each item with three different prompt versions (a neutral one, a cautious one that invites expressing uncertainty or asking for clarification, and a supported one with a reference attached), so that how sensitive the model is to prompt wording can be separated from how hard the item itself is."
+    }
+   }
   },
   "recovery_budget__hyp": {
    "id": "recovery_budget__hyp",
@@ -279,7 +515,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "剩下的预算还够用来支撑对'只用GPU跑的实验'（不调用付费API）做分析。",
+     "en": "The remaining budget is enough to support analysis of the GPU-only trials (the ones that don't call a paid API)."
+    }
+   }
   },
   "run_0__hyp": {
    "id": "run_0__hyp",
@@ -290,7 +532,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "这一步要测的是EleutherAI/pythia-70m这个模型（参数量7000万的小模型）在三种提示条件下的回答内容，以及它生成的第一个token的熵（衡量模型对第一个词不确定程度的指标）。",
+     "en": "This step measures the responses generated by the EleutherAI/pythia-70m model (a small, 70-million-parameter model) and the entropy of its first generated token, which measures how uncertain the model is about that very first word."
+    }
+   }
   },
   "result_0__hyp": {
    "id": "result_0__hyp",
@@ -301,7 +549,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "这次模型运行已经跑完了。",
+     "en": "This model run finished successfully."
+    }
+   }
   },
   "rubric__hyp": {
    "id": "rubric__hyp",
@@ -312,7 +566,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "这一步要做的是：测量模型回答里出现的各种表面标记（比如用词上的犹豫、拒答等），但不把这些标记直接当成模型内心真实置信度的体现。",
+     "en": "This step measures surface markers in the model's responses (like hedging wording, refusals, etc.) without treating those markers as if they directly reveal the model's actual internal confidence."
+    }
+   }
   }
  }
 }
