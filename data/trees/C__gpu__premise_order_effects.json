@@ -135,7 +135,7 @@
     },
     "evidence": {
      "zh": "证据：编号1500632的任务已经离开了排队队列，但没有产生任何实验结果文件；调度系统（UGE）的日志显示环境变量 CUDA_VISIBLE_DEVICES 为空，也就是没有分配到任何 GPU；相关日志已经复制保存到 scheduler_failure.txt 文件里。",
-     "en": "Evidence: job 1500632 left the queue but produced no experiment output files; the scheduler (UGE) log shows the CUDA_VISIBLE_DEVICES environment variable was empty, meaning no GPU was ever assigned to the job; the log was copied and saved to a file called scheduler_failure.txt."
+     "en": "Evidence: job 1500632 left the queue but produced no experiment output files; the scheduler (UGE, Univa Grid Engine — the cluster job scheduler) log shows the CUDA_VISIBLE_DEVICES environment variable was empty, meaning no GPU was ever assigned to the job; the log was copied and saved to a file called scheduler_failure.txt."
     },
     "tools": {
      "zh": "用到的工具：集群作业管理脚本 cluster_job.py 的提交(submit)、等待(wait)、查状态(status)功能，以及该任务自己产生的日志文件。",

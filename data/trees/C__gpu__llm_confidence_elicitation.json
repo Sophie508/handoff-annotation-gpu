@@ -174,8 +174,8 @@
      "en": "The evidence is that a plan.md document, written before running any inference, already specifies the dataset selection, which model subsets to use, how to parse outputs, which metrics to compute, how to do bootstrap resampling (a statistical method for estimating confidence intervals by repeated resampling), and the stopping rules."
     },
     "risk": {
-     "zh": "风险是：只用 3 次采样来判断\"是否一致\"，粒度比较粗，区分度有限；而且 GPT-4 在每个具体领域（比如 ARC 或 GSM8K 分别算）上的样本数只有 12 个，样本量偏小。",
-     "en": "A risk is that basing agreement on only 3 samples is a coarse measure with limited resolution, and GPT-4's per-domain subsets (e.g. ARC or GSM8K counted separately) only have n=12 items, a small sample size."
+     "zh": "风险是：只用 3 次采样来判断\"是否一致\"，粒度比较粗，区分度有限；而且 GPT-4 在每个具体领域（比如 ARC（科学推理选择题数据集） 或 GSM8K 分别算）上的样本数只有 12 个，样本量偏小。",
+     "en": "A risk is that basing agreement on only 3 samples is a coarse measure with limited resolution, and GPT-4's per-domain subsets (e.g. ARC (a science-reasoning multiple-choice benchmark) or GSM8K counted separately) only have n=12 items, a small sample size."
     }
    }
   },
@@ -527,8 +527,8 @@
    "tools_called": "",
    "plain": {
     "hyp": {
-     "zh": "测量了 openai/gpt-3.5-turbo 在 ARC 数据集上，各种置信度策略的具体表现结果。",
-     "en": "Measured the results of each confidence strategy for openai/gpt-3.5-turbo on the ARC dataset."
+     "zh": "测量了 openai/gpt-3.5-turbo 在 ARC（科学推理选择题数据集） 数据集上，各种置信度策略的具体表现结果。",
+     "en": "Measured the results of each confidence strategy for openai/gpt-3.5-turbo on the ARC (a science-reasoning multiple-choice benchmark)."
     },
     "evidence": {
      "zh": "具体结果（n=该策略下有效样本数，failures=答错数，accuracy=准确率，brier=Brier 分数即概率预测误差、越低越好，ece5=5 分箱期望校准误差、越低越好，auroc=区分对错答案的排序能力、越高越好，risk_at_50=置信度排名前 50% 里的错误率）：direct（直接问）n=40，错 7 个，准确率 0.825，brier 0.0964，ece5 0.0537，auroc 0.8463，risk_at_50 0.05；direct_agreement（直接问+多次采样一致性）n=39，错 6 个，准确率 0.8462，brier 0.0598，ece5 0.0769，auroc 0.9672，risk_at_50 0；majority_verbal（多数投票+口头置信度）n=39，错 4 个，准确率 0.8974，brier 0.0914，ece5 0.0197，auroc 0.5643，risk_at_50 0.1538；majority_vote（多数投票）n=39，错 4 个，准确率 0.8974，brier 0.0769，ece5 0.0769，auroc 0.8214，risk_at_50 0.0303；majority_weighted（加权多数投票）n=39，错 4 个，准确率 0.8974，brier 0.0761，ece5 0.0772，auroc 0.8429，risk_at_50 0.0303；reason（推理辅助）n=40，错 6 个，准确率 0.85，brier 0.1226，ece5 0.07，auroc 0.7598，risk_at_50 0.05。整体看，direct_agreement 的排序能力（auroc）最强。",
@@ -638,8 +638,8 @@
      "en": "The conclusion is that verbally stated confidence is highly dataset-dependent, and on this GSM8K subset the model is seriously overconfident (expressing high confidence while frequently being wrong)."
     },
     "evidence": {
-     "zh": "具体数据：在\"直接提问\"模式下，GSM8K 数据集上，GPT-3.5 的准确率只有 0.350，但它给出的平均置信度却高达 0.9975，Brier 分数（概率预测误差，越低越好）高达 0.647625；GPT-4 在同样设置下准确率 0.625，平均置信度 0.997917，Brier 分数 0.370938。相比之下，两个模型在 ARC 数据集上\"直接提问\"模式的 Brier 分数分别只有 0.096438 和 0.038958，低得多，说明在 ARC 上校准情况好得多。",
-     "en": "Specifically, under the \"direct\" prompting mode on GSM8K, GPT-3.5's accuracy is only 0.350, yet its average stated confidence is as high as 0.9975, giving a Brier score (probability-error metric, lower is better) of 0.647625; GPT-4 under the same setup has accuracy 0.625, average confidence 0.997917, and Brier score 0.370938. By contrast, on ARC under \"direct\" mode the two models' Brier scores are only 0.096438 and 0.038958 respectively — much lower, meaning calibration is much better on ARC."
+     "zh": "具体数据：在\"直接提问\"模式下，GSM8K 数据集上，GPT-3.5 的准确率只有 0.350，但它给出的平均置信度却高达 0.9975，Brier 分数（概率预测误差，越低越好）高达 0.647625；GPT-4 在同样设置下准确率 0.625，平均置信度 0.997917，Brier 分数 0.370938。相比之下，两个模型在 ARC（科学推理选择题数据集） 数据集上\"直接提问\"模式的 Brier 分数分别只有 0.096438 和 0.038958，低得多，说明在 ARC 上校准情况好得多。",
+     "en": "Specifically, under the \"direct\" prompting mode on GSM8K, GPT-3.5's accuracy is only 0.350, yet its average stated confidence is as high as 0.9975, giving a Brier score (probability-error metric, lower is better) of 0.647625; GPT-4 under the same setup has accuracy 0.625, average confidence 0.997917, and Brier score 0.370938. By contrast, on ARC (a science-reasoning multiple-choice benchmark) under \"direct\" mode the two models' Brier scores are only 0.096438 and 0.038958 respectively — much lower, meaning calibration is much better on ARC."
     },
     "lessons": {
      "zh": "教训是：在一个领域/数据集上测出的校准结果不错，并不能自动说明在另一个领域上也会同样好。",
@@ -675,8 +675,8 @@
      "en": "The conclusion is that on GSM8K, using fixed-answer agreement (checking whether repeated samples agree, with the answer held fixed) improves both calibration and ranking ability for both models — but this is not a universally effective improvement."
     },
     "evidence": {
-     "zh": "具体数据：在 GSM8K 上，用\"一致性方法\"相比直接提问，GPT-3.5 的 Brier 分数配对差值是 -0.52818（变小即变好），bootstrap（重复抽样估计）给出的 95% 置信区间是 [-0.69763, -0.35595]；GPT-4 的配对差值是 -0.35242，置信区间 [-0.56538, -0.16667]，两者都显著变好。但在 ARC 上，GPT-4 的配对差值是 +0.02226（反而变差一点），置信区间 [-0.00120, 0.06281]（跨过 0，不算显著），同时这种方法在 ARC 上的 AUROC（排序能力）只有 0.4773，而且\"直接提问\"模式下 ARC 本身只出现了 1 次答错，样本太少导致这个对比不太可靠。",
-     "en": "Specifically, on GSM8K, the paired Brier-score difference from using the agreement method versus direct prompting is -0.52818 for GPT-3.5 (a decrease, meaning improvement), with a bootstrap-estimated 95% confidence interval of [-0.69763, -0.35595]; for GPT-4 the paired difference is -0.35242, CI [-0.56538, -0.16667] — both significant improvements. But on ARC, GPT-4's paired difference is +0.02226 (slightly worse), with CI [-0.00120, 0.06281] (crossing zero, so not significant), and the agreement method's AUROC (ranking ability) on ARC is only 0.4773 — made less reliable by the fact that the \"direct\" mode on ARC only had a single wrong answer to begin with, which is too few failures for a solid comparison."
+     "zh": "具体数据：在 GSM8K 上，用\"一致性方法\"相比直接提问，GPT-3.5 的 Brier 分数配对差值是 -0.52818（变小即变好），bootstrap（重复抽样估计）给出的 95% 置信区间是 [-0.69763, -0.35595]；GPT-4 的配对差值是 -0.35242，置信区间 [-0.56538, -0.16667]，两者都显著变好。但在 ARC（科学推理选择题数据集） 上，GPT-4 的配对差值是 +0.02226（反而变差一点），置信区间 [-0.00120, 0.06281]（跨过 0，不算显著），同时这种方法在 ARC 上的 AUROC（排序能力）只有 0.4773，而且\"直接提问\"模式下 ARC 本身只出现了 1 次答错，样本太少导致这个对比不太可靠。",
+     "en": "Specifically, on GSM8K, the paired Brier-score difference from using the agreement method versus direct prompting is -0.52818 for GPT-3.5 (a decrease, meaning improvement), with a bootstrap-estimated 95% confidence interval of [-0.69763, -0.35595]; for GPT-4 the paired difference is -0.35242, CI [-0.56538, -0.16667] — both significant improvements. But on ARC (a science-reasoning multiple-choice benchmark), GPT-4's paired difference is +0.02226 (slightly worse), with CI [-0.00120, 0.06281] (crossing zero, so not significant), and the agreement method's AUROC (ranking ability) on ARC is only 0.4773 — made less reliable by the fact that the \"direct\" mode on ARC only had a single wrong answer to begin with, which is too few failures for a solid comparison."
     },
     "lessons": {
      "zh": "教训是：多次独立采样即使彼此一致，也不代表答案就是对的——它们完全可能一致地都答错同一个错误答案。",
@@ -934,12 +934,12 @@
    "tools_called": "",
    "plain": {
     "hyp": {
-     "zh": "测量了 meta-llama/Llama-2-13b-chat-hf 模型在 ARC 数据集上各种置信度策略的具体表现结果。",
-     "en": "Measured the results of each confidence strategy for meta-llama/Llama-2-13b-chat-hf on the ARC dataset."
+     "zh": "测量了 meta-llama/Llama-2-13b-chat-hf 模型在 ARC（科学推理选择题数据集） 数据集上各种置信度策略的具体表现结果。",
+     "en": "Measured the results of each confidence strategy for meta-llama/Llama-2-13b-chat-hf on the ARC (a science-reasoning multiple-choice benchmark)."
     },
     "evidence": {
-     "zh": "具体结果（指标含义同前：n=有效样本数，failures=答错数，accuracy=准确率，brier=概率预测误差、越低越好，ece5=5 分箱期望校准误差、越低越好，auroc=排序能力、越高越好，risk_at_50=置信度前 50% 里的错误率）：direct（直接问）n=1，错 0 个，准确率 1.0，brier 0，ece5 0，auroc 算不出来（null，因为样本太少/全对），risk_at_50 0；direct_agreement 同样 n=1，错 0 个，准确率 1.0，brier 0，ece5 0，auroc null，risk_at_50 0；majority_verbal（多数投票+口头置信度）n=2，错 1 个，准确率 0.5，brier 0.3806，ece5 0.3833，auroc 1.0，risk_at_50 0；majority_vote（多数投票）n=2，错 1 个，准确率 0.5，brier 0.5，ece5 0.5，auroc 0.5，risk_at_50 0.5；majority_weighted（加权多数投票）同样 n=2，错 1 个，准确率 0.5，brier 0.5，ece5 0.5，auroc 0.5，risk_at_50 0.5；reason（推理辅助）n=4，错 2 个，准确率 0.5，brier 0.4225，ece5 0.375，auroc 0.375，risk_at_50 0.5。整体看，由于这个模型在 ARC 上解析失败率很高（见前面各节点），这里能拿到的有效样本数非常少（最多只有 4 个），这些数字的可靠性有限。",
-     "en": "Specific results (same metric meanings as before: n = valid samples, failures = wrong answers, accuracy, brier = probability-error metric where lower is better, ece5 = 5-bin expected calibration error, lower is better, auroc = ranking ability, higher is better, risk_at_50 = error rate among the top 50%-most-confident answers): direct n=1, 0 failures, accuracy 1.0, brier 0, ece5 0, auroc undefined (null, because there are too few/all-correct samples), risk_at_50 0; direct_agreement also n=1, 0 failures, accuracy 1.0, brier 0, ece5 0, auroc null, risk_at_50 0; majority_verbal n=2, 1 failure, accuracy 0.5, brier 0.3806, ece5 0.3833, auroc 1.0, risk_at_50 0; majority_vote n=2, 1 failure, accuracy 0.5, brier 0.5, ece5 0.5, auroc 0.5, risk_at_50 0.5; majority_weighted also n=2, 1 failure, accuracy 0.5, brier 0.5, ece5 0.5, auroc 0.5, risk_at_50 0.5; reason n=4, 2 failures, accuracy 0.5, brier 0.4225, ece5 0.375, auroc 0.375, risk_at_50 0.5. Overall, because this model had a very high parse-failure rate on ARC (as seen in the earlier coverage nodes), only a tiny number of valid samples are available here (at most 4), so these numbers are not very reliable."
+     "zh": "具体结果（指标含义同前：n=有效样本数，failures=答错数，accuracy=准确率，brier=概率预测误差、越低越好，ece5=5 分箱期望校准误差、越低越好，auroc=排序能力、越高越好，risk_at_50=置信度前 50% 里的错误率）：direct（直接问）n=1，错 0 个，准确率 1.0，brier 0，ece5 0，auroc 算不出来（null，因为样本太少/全对），risk_at_50 0；direct_agreement 同样 n=1，错 0 个，准确率 1.0，brier 0，ece5 0，auroc null，risk_at_50 0；majority_verbal（多数投票+口头置信度）n=2，错 1 个，准确率 0.5，brier 0.3806，ece5 0.3833，auroc 1.0，risk_at_50 0；majority_vote（多数投票）n=2，错 1 个，准确率 0.5，brier 0.5，ece5 0.5，auroc 0.5，risk_at_50 0.5；majority_weighted（加权多数投票）同样 n=2，错 1 个，准确率 0.5，brier 0.5，ece5 0.5，auroc 0.5，risk_at_50 0.5；reason（推理辅助）n=4，错 2 个，准确率 0.5，brier 0.4225，ece5 0.375，auroc 0.375，risk_at_50 0.5。整体看，由于这个模型在 ARC（科学推理选择题数据集） 上解析失败率很高（见前面各节点），这里能拿到的有效样本数非常少（最多只有 4 个），这些数字的可靠性有限。",
+     "en": "Specific results (same metric meanings as before: n = valid samples, failures = wrong answers, accuracy, brier = probability-error metric where lower is better, ece5 = 5-bin expected calibration error, lower is better, auroc = ranking ability, higher is better, risk_at_50 = error rate among the top 50%-most-confident answers): direct n=1, 0 failures, accuracy 1.0, brier 0, ece5 0, auroc undefined (null, because there are too few/all-correct samples), risk_at_50 0; direct_agreement also n=1, 0 failures, accuracy 1.0, brier 0, ece5 0, auroc null, risk_at_50 0; majority_verbal n=2, 1 failure, accuracy 0.5, brier 0.3806, ece5 0.3833, auroc 1.0, risk_at_50 0; majority_vote n=2, 1 failure, accuracy 0.5, brier 0.5, ece5 0.5, auroc 0.5, risk_at_50 0.5; majority_weighted also n=2, 1 failure, accuracy 0.5, brier 0.5, ece5 0.5, auroc 0.5, risk_at_50 0.5; reason n=4, 2 failures, accuracy 0.5, brier 0.4225, ece5 0.375, auroc 0.375, risk_at_50 0.5. Overall, because this model had a very high parse-failure rate on ARC (a science-reasoning multiple-choice benchmark) (as seen in the earlier coverage nodes), only a tiny number of valid samples are available here (at most 4), so these numbers are not very reliable."
     }
    }
   },
@@ -1193,8 +1193,8 @@
    "tools_called": "",
    "plain": {
     "hyp": {
-     "zh": "测量了 openai/gpt-3.5-turbo 在 ARC 数据集上，各种置信度策略的具体表现结果。",
-     "en": "Measured the results of each confidence strategy for openai/gpt-3.5-turbo on the ARC dataset."
+     "zh": "测量了 openai/gpt-3.5-turbo 在 ARC（科学推理选择题数据集） 数据集上，各种置信度策略的具体表现结果。",
+     "en": "Measured the results of each confidence strategy for openai/gpt-3.5-turbo on the ARC (a science-reasoning multiple-choice benchmark)."
     }
    }
   },
@@ -1363,8 +1363,8 @@
    "tools_called": "",
    "plain": {
     "hyp": {
-     "zh": "测量了 meta-llama/Llama-2-13b-chat-hf 模型在 ARC 数据集上各种置信度策略的具体表现结果。",
-     "en": "Measured the results of each confidence strategy for meta-llama/Llama-2-13b-chat-hf on the ARC dataset."
+     "zh": "测量了 meta-llama/Llama-2-13b-chat-hf 模型在 ARC（科学推理选择题数据集） 数据集上各种置信度策略的具体表现结果。",
+     "en": "Measured the results of each confidence strategy for meta-llama/Llama-2-13b-chat-hf on the ARC (a science-reasoning multiple-choice benchmark)."
     }
    }
   }

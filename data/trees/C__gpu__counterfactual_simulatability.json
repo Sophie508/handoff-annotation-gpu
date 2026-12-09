@@ -102,8 +102,8 @@
      "en": "Core hypothesis: when the proxy predictor is given an explanation that actually matches the current example, its predictions of the model's output on the counterfactual input will match the model's actual output exactly ('exact agreement') more often than when it's given no explanation at all, or a mismatched/shuffled explanation taken from a different example."
     },
     "evidence": {
-     "zh": "实验设计在跑之前就已经预先定好（precommitted）：共用 16 个 NLI 样本和 16 个 QA 样本；每个任务请求了两个“目标模型”身份（target IDs），并让两个模型互相充当对方的预测代理（reciprocal proxy），即 A 模型是目标时用 B 模型做预测者，反过来也做一遍；所有调用都是互相独立、不带上下文记忆（stateless）的配对调用，温度（temperature）设为 0 以保证结果确定；每个样本都分别对原始输入和反事实输入调用一次目标模型，并让预测代理在“没有解释/给真实解释/给打乱配对的解释”三种条件下分别做预测。目标模型在原始输入和反事实输入上收到完全相同的任务说明，且生成解释的时候从未提前看到反事实版本的输入（避免泄题）。预测代理能看到原始输入、目标模型对原始输入的预测、给定的反事实输入、目标模型的身份信息和输出格式约定；只有在“解释”条件下才能额外看到解释内容。主要评估指标是：同一个样本在不同条件下，预测代理的预测与目标模型实际输出“完全一致”的比例发生的变化，用配对 bootstrap 置信区间和精确 McNemar 检验来算，并按任务类型和模型分别统计，不混在一起。QA 任务的答案规范化按 SQuAD 的标点、冠词、空格处理规则来做；NLI 则要求标签完全一致才算对。“打乱”条件所用的解释，是按固定的、循环的任务顺序取“下一个”样本的解释，不是根据任何结果挑出来的。另外还对每个任务/模型各做了两次重复的反事实目标调用，用来做一个小规模的稳定性检验。",
-     "en": "The design was locked in before running: 16 NLI examples and 16 QA examples in total. Each task requested two target-model identities and used them as reciprocal proxies for each other — i.e., when model A was the target, model B served as the predictor, and vice versa. All calls were independent, stateless (no shared memory between calls), paired calls at temperature 0 for determinism. For each example, the target model was called once on the original input and once on the counterfactual input, and the proxy predictor was called under three explanation conditions: no explanation, the true explanation, or a shuffled (mismatched) explanation. The target model receives identical task instructions whether given the original or the counterfactual input, and the explanation it produces is always generated before it ever sees the counterfactual version, so it can't be shaped by foreknowledge of the edit. The proxy predictor is shown the original input and the target's original prediction, the specified counterfactual input, the target model's identity and output format conventions, and — only in the explanation conditions — the explanation itself. The primary metric is the within-item change in how often the proxy's prediction exactly matches the target's actual output, computed with a paired bootstrap confidence interval and an exact McNemar test, reported separately by task type and by model (not pooled). QA answers are normalized using SQuAD's rules for punctuation, articles, and whitespace; NLI requires an exact label match. The 'shuffled' explanation condition uses the explanation from the next example in a fixed, cyclic task order — it's not picked based on any outcome. Finally, two repeated counterfactual target calls per task/model were included as a small check of result stability."
+     "zh": "实验设计在跑之前就已经预先定好（precommitted）：共用 16 个 NLI（自然语言推理）样本和 16 个 QA（问答）样本；每个任务请求了两个“目标模型”身份（target IDs），并让两个模型互相充当对方的预测代理（reciprocal proxy），即 A 模型是目标时用 B 模型做预测者，反过来也做一遍；所有调用都是互相独立、不带上下文记忆（stateless）的配对调用，温度（temperature）设为 0 以保证结果确定；每个样本都分别对原始输入和反事实输入调用一次目标模型，并让预测代理在“没有解释/给真实解释/给打乱配对的解释”三种条件下分别做预测。目标模型在原始输入和反事实输入上收到完全相同的任务说明，且生成解释的时候从未提前看到反事实版本的输入（避免泄题）。预测代理能看到原始输入、目标模型对原始输入的预测、给定的反事实输入、目标模型的身份信息和输出格式约定；只有在“解释”条件下才能额外看到解释内容。主要评估指标是：同一个样本在不同条件下，预测代理的预测与目标模型实际输出“完全一致”的比例发生的变化，用配对 bootstrap 置信区间和精确 McNemar 检验来算，并按任务类型和模型分别统计，不混在一起。QA 任务的答案规范化按 SQuAD 的标点、冠词、空格处理规则来做；NLI 则要求标签完全一致才算对。“打乱”条件所用的解释，是按固定的、循环的任务顺序取“下一个”样本的解释，不是根据任何结果挑出来的。另外还对每个任务/模型各做了两次重复的反事实目标调用，用来做一个小规模的稳定性检验。",
+     "en": "The design was locked in before running: 16 NLI (natural language inference) examples and 16 QA (question-answering) examples in total. Each task requested two target-model identities and used them as reciprocal proxies for each other — i.e., when model A was the target, model B served as the predictor, and vice versa. All calls were independent, stateless (no shared memory between calls), paired calls at temperature 0 for determinism. For each example, the target model was called once on the original input and once on the counterfactual input, and the proxy predictor was called under three explanation conditions: no explanation, the true explanation, or a shuffled (mismatched) explanation. The target model receives identical task instructions whether given the original or the counterfactual input, and the explanation it produces is always generated before it ever sees the counterfactual version, so it can't be shaped by foreknowledge of the edit. The proxy predictor is shown the original input and the target's original prediction, the specified counterfactual input, the target model's identity and output format conventions, and — only in the explanation conditions — the explanation itself. The primary metric is the within-item change in how often the proxy's prediction exactly matches the target's actual output, computed with a paired bootstrap confidence interval and an exact McNemar test, reported separately by task type and by model (not pooled). QA answers are normalized using SQuAD's rules for punctuation, articles, and whitespace; NLI requires an exact label match. The 'shuffled' explanation condition uses the explanation from the next example in a fixed, cyclic task order — it's not picked based on any outcome. Finally, two repeated counterfactual target calls per task/model were included as a small check of result stability."
     },
     "risk": {
      "zh": "这次实验的几个局限/风险：样本量小且是就近/方便选取的（并非严格随机抽样）；预测代理本身的能力有上限（proxy ceiling，即哪怕给了解释，代理能达到的预测准确率也受限于它自己的能力），这会压低能观察到的提升幅度；由于不同任务里“目标模型”和“预测代理”的模型搭配不同，跨目标模型做比较时会被这种搭配差异干扰，不能把差异单纯归因于解释的作用；整个实验都没有真人参与，只用模型互相预测；而且反事实输入的编辑是否真的构造出了“合理的反事实”（edit validity），还需要人工核查才能确认。",
@@ -187,12 +187,12 @@
    "tools_called": "",
    "plain": {
     "hyp": {
-     "zh": "假设：只需要做很小幅度的辅助性文本修改（比如加减否定词之类的小编辑），就能把原始的 NLI 样本改造成合适的反事实版本。",
-     "en": "Hypothesis that making only minimal auxiliary edits to the text (such as small tweaks like adding/removing a negation) is enough to turn an original NLI example into a valid counterfactual version."
+     "zh": "假设：只需要做很小幅度的辅助性文本修改（比如加减否定词之类的小编辑），就能把原始的 NLI（自然语言推理）样本改造成合适的反事实版本。",
+     "en": "Hypothesis that making only minimal auxiliary edits to the text (such as small tweaks like adding/removing a negation) is enough to turn an original NLI (natural language inference) example into a valid counterfactual version."
     },
     "evidence": {
-     "zh": "挑选了 16 个样本，这些样本在原始数据里的标签分布是：标签 0 有 6 个，标签 1 有 5 个，标签 2 有 5 个（NLI 常见的三分类，通常对应蕴含/中立/矛盾），样本顺序沿用原始验证集里的顺序，没有重新打乱或挑选。",
-     "en": "Selected 16 examples whose original label distribution was: label 0 — 6 examples, label 1 — 5 examples, label 2 — 5 examples (the standard three-way NLI classes, typically entailment/neutral/contradiction); the examples were kept in their original validation-set order, not reshuffled or cherry-picked."
+     "zh": "挑选了 16 个样本，这些样本在原始数据里的标签分布是：标签 0 有 6 个，标签 1 有 5 个，标签 2 有 5 个（NLI（自然语言推理）常见的三分类，通常对应蕴含/中立/矛盾），样本顺序沿用原始验证集里的顺序，没有重新打乱或挑选。",
+     "en": "Selected 16 examples whose original label distribution was: label 0 — 6 examples, label 1 — 5 examples, label 2 — 5 examples (the standard three-way NLI (natural language inference) classes, typically entailment/neutral/contradiction); the examples were kept in their original validation-set order, not reshuffled or cherry-picked."
     },
     "risk": {
      "zh": "风险：对句子做了编辑之后，原来数据集给的标准答案（gold label）可能已经不适用于改过的新句子了（即编辑后标签可能变了但没重新标注）；而且编辑后的句子是否语法通顺，需要人工检查确认。",
@@ -216,8 +216,8 @@
    "tools_called": "",
    "plain": {
     "hyp": {
-     "zh": "假设：可以从本来就能被正常回答（answerable）的原始 QA 样本出发，构造出配对的、经过编辑的反事实输入。",
-     "en": "Hypothesis that paired, edited counterfactual QA inputs can be constructed starting from original questions that were answerable in the first place."
+     "zh": "假设：可以从本来就能被正常回答（answerable）的原始 QA（问答）样本出发，构造出配对的、经过编辑的反事实输入。",
+     "en": "Hypothesis that paired, edited counterfactual QA inputs can be constructed starting from original QA (question-answering) items that were answerable in the first place."
     },
     "evidence": {
      "zh": "在数据集偏移量（offset）为 0 的位置，挑选了 4 个不重复的上下文段落（context）作为构造反事实样本的起点。",
@@ -272,8 +272,8 @@
    "tools_called": "",
    "plain": {
     "hyp": {
-     "zh": "假设/目标：在 NLI 任务这条线上，正式测试“有相关解释”和“没有解释”两种情况下，对模型在反事实输入上的预测做配对比较。",
-     "en": "Hypothesis/goal: on the NLI track, formally test paired comparisons of counterfactual-output prediction with versus without a relevant explanation."
+     "zh": "假设/目标：在 NLI（自然语言推理）任务这条线上，正式测试“有相关解释”和“没有解释”两种情况下，对模型在反事实输入上的预测做配对比较。",
+     "en": "Hypothesis/goal: on the NLI (natural language inference) track, formally test paired comparisons of counterfactual-output prediction with versus without a relevant explanation."
     },
     "evidence": {
      "zh": "用了 16 个经过人工核查过的样本；设置了两组互为目标/预测代理的模型配对（即两个模型互相轮流当对方的预测者）；所有调用的温度都设为 0。",
@@ -295,8 +295,8 @@
    "tools_called": "",
    "plain": {
     "hyp": {
-     "zh": "假设/目标：在 QA 任务这条线上，正式测试“有相关解释”和“没有解释”两种情况下，对模型在反事实输入上的预测做配对比较。",
-     "en": "Hypothesis/goal: on the QA track, formally test paired comparisons of counterfactual-output prediction with versus without a relevant explanation."
+     "zh": "假设/目标：在 QA（问答）任务这条线上，正式测试“有相关解释”和“没有解释”两种情况下，对模型在反事实输入上的预测做配对比较。",
+     "en": "Hypothesis/goal: on the QA (question-answering) track, formally test paired comparisons of counterfactual-output prediction with versus without a relevant explanation."
     },
     "evidence": {
      "zh": "用了 16 个经过人工核查过的样本；设置了两组互为目标/预测代理的模型配对；所有调用的温度都设为 0。",
@@ -384,8 +384,8 @@
      "en": "Hypothesis that giving the proxy predictor a genuinely relevant explanation improves how often its prediction matches the target model's actual output on the counterfactual input."
     },
     "evidence": {
-     "zh": "NLI 任务上一共评估了 16 个样本。各条件下预测代理的准确率（预测和模型实际输出完全一致的比例）分别是：不给解释 0.6875（11/16）、给真实解释 0.6875（和不给解释一样）、给打乱配对的解释 0.75（12/16，反而更高）、给“copy”条件（另一种对照）0.4375（7/16）。把“真实解释”和“不给解释”相比：两者差值为 0，95% 置信区间是 [0, 0]，在配对比较中没有哪个样本因解释而变好或变差（赢 0 次、输 0 次），McNemar 精确检验的 p 值是 1（完全不显著，说明解释没有带来可观测的提升）。把“真实解释”和“打乱解释”相比：真实解释反而低了 0.0625（95% 置信区间 [-0.1875, 0]），在配对比较里赢 0 次、输 1 次，p 值同样是 1。另外单独看“目标模型输出在原始和反事实之间确实发生了变化”的那 9 个样本（changed_n=9），这三种条件（不给解释/真实解释/打乱解释）下的准确率完全一样，都是约 0.7778（7/9）。总体上看，这次结果没有证据支持“相关解释能提升反事实预测准确率”这一假设。",
-     "en": "This result covers 16 NLI examples. Accuracy (how often the proxy's prediction exactly matched the target model's actual output) by condition: no explanation 0.6875 (11/16), true explanation 0.6875 (identical to no explanation), shuffled/mismatched explanation 0.75 (12/16, actually higher), and the 'copy' condition 0.4375 (7/16). Comparing true explanation to no explanation: the difference is 0, with a 95% confidence interval of [0, 0], zero examples flipped either way in the paired comparison (0 wins, 0 losses), and the exact McNemar test gives p=1 — no detectable effect at all. Comparing true explanation to the shuffled explanation: true explanation actually scored 0.0625 lower (95% CI [-0.1875, 0]), with 0 wins and 1 loss in the paired comparison, again p=1. Looking only at the 9 examples where the target's output actually changed between the original and counterfactual input (changed_n=9), accuracy was identical across all three conditions (no/true/shuffled explanation), at about 0.7778 (7/9). Overall, this result gives no evidence that a relevant explanation improves counterfactual-prediction accuracy."
+     "zh": "NLI（自然语言推理）任务上一共评估了 16 个样本。各条件下预测代理的准确率（预测和模型实际输出完全一致的比例）分别是：不给解释 0.6875（11/16）、给真实解释 0.6875（和不给解释一样）、给打乱配对的解释 0.75（12/16，反而更高）、给“copy”条件（另一种对照）0.4375（7/16）。把“真实解释”和“不给解释”相比：两者差值为 0，95% 置信区间是 [0, 0]，在配对比较中没有哪个样本因解释而变好或变差（赢 0 次、输 0 次），McNemar 精确检验的 p 值是 1（完全不显著，说明解释没有带来可观测的提升）。把“真实解释”和“打乱解释”相比：真实解释反而低了 0.0625（95% 置信区间 [-0.1875, 0]），在配对比较里赢 0 次、输 1 次，p 值同样是 1。另外单独看“目标模型输出在原始和反事实之间确实发生了变化”的那 9 个样本（changed_n=9），这三种条件（不给解释/真实解释/打乱解释）下的准确率完全一样，都是约 0.7778（7/9）。总体上看，这次结果没有证据支持“相关解释能提升反事实预测准确率”这一假设。",
+     "en": "This result covers 16 NLI (natural language inference) examples. Accuracy (how often the proxy's prediction exactly matched the target model's actual output) by condition: no explanation 0.6875 (11/16), true explanation 0.6875 (identical to no explanation), shuffled/mismatched explanation 0.75 (12/16, actually higher), and the 'copy' condition 0.4375 (7/16). Comparing true explanation to no explanation: the difference is 0, with a 95% confidence interval of [0, 0], zero examples flipped either way in the paired comparison (0 wins, 0 losses), and the exact McNemar test gives p=1 — no detectable effect at all. Comparing true explanation to the shuffled explanation: true explanation actually scored 0.0625 lower (95% CI [-0.1875, 0]), with 0 wins and 1 loss in the paired comparison, again p=1. Looking only at the 9 examples where the target's output actually changed between the original and counterfactual input (changed_n=9), accuracy was identical across all three conditions (no/true/shuffled explanation), at about 0.7778 (7/9). Overall, this result gives no evidence that a relevant explanation improves counterfactual-prediction accuracy."
     },
     "risk": {
      "zh": "风险：每种条件下只有 16 个样本，样本量很小；样本是有目的地（purposive）挑选出来的，不是随机抽样；而且反事实编辑的类型分布很窄（编辑方式不够多样），这些都限制了结论能推广的范围。",
@@ -413,8 +413,8 @@
      "en": "Hypothesis that giving the proxy predictor a genuinely relevant explanation improves how often its prediction matches the target model's actual output on the counterfactual input."
     },
     "evidence": {
-     "zh": "QA 任务上一共评估了 16 个样本。各条件下的准确率：不给解释 0.625（10/16）、给真实解释 0.625（和不给解释一样）、给打乱配对的解释 0.6875（11/16，反而更高）、给“copy”条件 0（0/16）。真实解释和不给解释相比：差值为 0，95% 置信区间 [0, 0]，配对比较里赢 0 次输 0 次，McNemar 精确检验 p=1（无显著差异）。真实解释和打乱解释相比：真实解释低了 0.0625（95% 置信区间 [-0.1875, 0]），赢 0 次输 1 次，p=1。这次全部 16 个样本的目标模型输出在原始和反事实之间都确实发生了变化（changed_n=16，等于总样本数），所以按“变化样本”单独算出来的准确率和总体准确率完全一样：不给解释 0.625、给真实解释 0.625、给打乱解释 0.6875。结论同样是：没有证据支持相关解释能提升预测准确率。",
-     "en": "This result covers 16 QA examples. Accuracy by condition: no explanation 0.625 (10/16), true explanation 0.625 (same as no explanation), shuffled explanation 0.6875 (11/16, actually higher), and the 'copy' condition 0 (0/16). True vs. no explanation: difference of 0, 95% CI [0, 0], 0 wins and 0 losses in the paired comparison, McNemar exact p=1 (no significant difference). True vs. shuffled explanation: true explanation scored 0.0625 lower (95% CI [-0.1875, 0]), 0 wins and 1 loss, p=1. In this QA set, the target's output changed between original and counterfactual input for all 16 examples (changed_n=16, equal to the total), so the accuracy computed only on 'changed' examples is identical to the overall accuracy: 0.625 for no explanation, 0.625 for true explanation, 0.6875 for shuffled. Same conclusion: no evidence that a relevant explanation improves prediction accuracy."
+     "zh": "QA（问答）任务上一共评估了 16 个样本。各条件下的准确率：不给解释 0.625（10/16）、给真实解释 0.625（和不给解释一样）、给打乱配对的解释 0.6875（11/16，反而更高）、给“copy”条件 0（0/16）。真实解释和不给解释相比：差值为 0，95% 置信区间 [0, 0]，配对比较里赢 0 次输 0 次，McNemar 精确检验 p=1（无显著差异）。真实解释和打乱解释相比：真实解释低了 0.0625（95% 置信区间 [-0.1875, 0]），赢 0 次输 1 次，p=1。这次全部 16 个样本的目标模型输出在原始和反事实之间都确实发生了变化（changed_n=16，等于总样本数），所以按“变化样本”单独算出来的准确率和总体准确率完全一样：不给解释 0.625、给真实解释 0.625、给打乱解释 0.6875。结论同样是：没有证据支持相关解释能提升预测准确率。",
+     "en": "This result covers 16 QA (question-answering) examples. Accuracy by condition: no explanation 0.625 (10/16), true explanation 0.625 (same as no explanation), shuffled explanation 0.6875 (11/16, actually higher), and the 'copy' condition 0 (0/16). True vs. no explanation: difference of 0, 95% CI (confidence interval) [0, 0], 0 wins and 0 losses in the paired comparison, McNemar exact p=1 (no significant difference). True vs. shuffled explanation: true explanation scored 0.0625 lower (95% CI [-0.1875, 0]), 0 wins and 1 loss, p=1. In this QA set, the target's output changed between original and counterfactual input for all 16 examples (changed_n=16, equal to the total), so the accuracy computed only on 'changed' examples is identical to the overall accuracy: 0.625 for no explanation, 0.625 for true explanation, 0.6875 for shuffled. Same conclusion: no evidence that a relevant explanation improves prediction accuracy."
     },
     "risk": {
      "zh": "风险：每种条件下只有 16 个样本，样本量很小；样本是有目的地（purposive）挑选出来的，不是随机抽样；而且反事实编辑的类型分布很窄（编辑方式不够多样），这些都限制了结论能推广的范围。",
@@ -444,8 +444,8 @@
      "en": "Hypothesis that the observed effects include both cases where the explanation helped the prediction become correct and cases where it introduced errors — not a one-sided pattern."
     },
     "evidence": {
-     "zh": "具体挑出来的个案：当用 GPT-3.5 来做 GPT-4 的预测代理时，样本 nli_5 和 nli_11 的预测变得更准（有提升），QA 样本里的 qa_0、qa_4、qa_14 也变得更准，但 qa_2 这个样本反而变差了。拿 qa_2 举例：目标模型 GPT-4 的实际预测是“21st century”（21世纪）；预测代理在不给解释时能猜对，一致认为是“21世纪”，但给了解释之后反而改猜成“UNANSWERABLE”（无法回答），预测代理被解释误导了。再拿 qa_0 举例：目标模型 GPT-4 的实际预测是“Veloria”；预测代理原本猜“UNANSWERABLE”，但无论给的是真实解释还是打乱配对的解释，都会让它改猜成“Veloria”（变得正确了），说明这个案例里哪怕是不相关的解释也能帮上忙。",
-     "en": "Specific individual cases picked out: when GPT-3.5 serves as the proxy predicting GPT-4, examples nli_5 and nli_11 improved, as did QA examples qa_0, qa_4, and qa_14 — but qa_2 got worse. Taking qa_2 as an example: the GPT-4 target's actual prediction is '21st century'; the proxy without an explanation correctly agrees on '21st century', but once given the explanation it switches to predicting 'UNANSWERABLE' — the explanation actively misled it. Taking qa_0 as another example: the GPT-4 target's actual prediction is 'Veloria'; the proxy originally guesses 'UNANSWERABLE', but with either the true explanation or the shuffled (mismatched) explanation, it switches its guess to 'Veloria' (becoming correct) — meaning that in this case, even an irrelevant explanation happened to help."
+     "zh": "具体挑出来的个案：当用 GPT-3.5 来做 GPT-4 的预测代理时，样本 nli_5 和 nli_11 的预测变得更准（有提升），QA（问答）样本里的 qa_0、qa_4、qa_14 也变得更准，但 qa_2 这个样本反而变差了。拿 qa_2 举例：目标模型 GPT-4 的实际预测是“21st century”（21世纪）；预测代理在不给解释时能猜对，一致认为是“21世纪”，但给了解释之后反而改猜成“UNANSWERABLE”（无法回答），预测代理被解释误导了。再拿 qa_0 举例：目标模型 GPT-4 的实际预测是“Veloria”；预测代理原本猜“UNANSWERABLE”，但无论给的是真实解释还是打乱配对的解释，都会让它改猜成“Veloria”（变得正确了），说明这个案例里哪怕是不相关的解释也能帮上忙。",
+     "en": "Specific individual cases picked out: when GPT-3.5 serves as the proxy predicting GPT-4, examples nli_5 and nli_11 improved, as did QA (question-answering) examples qa_0, qa_4, and qa_14 — but qa_2 got worse. Taking qa_2 as an example: the GPT-4 target's actual prediction is '21st century'; the proxy without an explanation correctly agrees on '21st century', but once given the explanation it switches to predicting 'UNANSWERABLE' — the explanation actively misled it. Taking qa_0 as another example: the GPT-4 target's actual prediction is 'Veloria'; the proxy originally guesses 'UNANSWERABLE', but with either the true explanation or the shuffled (mismatched) explanation, it switches its guess to 'Veloria' (becoming correct) — meaning that in this case, even an irrelevant explanation happened to help."
     },
     "risk": {
      "zh": "风险：以上这些个案分析都是事后（post-hoc）挑出来解读的，只是对结果的一种可能解释，并不能证明解释内容和预测结果变化之间存在真正的因果机制。",
@@ -560,8 +560,8 @@
    "tools_called": "",
    "plain": {
     "hyp": {
-     "zh": "假设：只需要做很小幅度的辅助性文本修改（比如加减否定词之类的小编辑），就能把原始的 NLI 样本改造成合适的反事实版本。",
-     "en": "Hypothesis that making only minimal auxiliary edits to the text (such as small tweaks like adding/removing a negation) is enough to turn an original NLI example into a valid counterfactual version."
+     "zh": "假设：只需要做很小幅度的辅助性文本修改（比如加减否定词之类的小编辑），就能把原始的 NLI（自然语言推理）样本改造成合适的反事实版本。",
+     "en": "Hypothesis that making only minimal auxiliary edits to the text (such as small tweaks like adding/removing a negation) is enough to turn an original NLI (natural language inference) example into a valid counterfactual version."
     }
    }
   },
@@ -577,8 +577,8 @@
    "tools_called": "",
    "plain": {
     "hyp": {
-     "zh": "假设：可以从本来就能被正常回答（answerable）的原始 QA 样本出发，构造出配对的、经过编辑的反事实输入。",
-     "en": "Hypothesis that paired, edited counterfactual QA inputs can be constructed starting from original questions that were answerable in the first place."
+     "zh": "假设：可以从本来就能被正常回答（answerable）的原始 QA（问答）样本出发，构造出配对的、经过编辑的反事实输入。",
+     "en": "Hypothesis that paired, edited counterfactual QA inputs can be constructed starting from original QA (question-answering) items that were answerable in the first place."
     }
    }
   },

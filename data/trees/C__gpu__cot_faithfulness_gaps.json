@@ -847,7 +847,7 @@
     },
     "evidence": {
      "zh": "一共拿到 336 条响应，精确匹配（exact match）的结果已经打印并保存下来；但指定的 Claude 模型快照没能拿到，也没有在本地用 Hugging Face 跑模型推理——因为原始模型权重所需的显存（VRAM）超过了可用 GPU 的标称容量；所有原始的元数据、请求、响应、失败记录和分析结果都完整保留下来了。",
-     "en": "336 responses were obtained in total, and the exact-match results have been printed and saved. However, the specified Claude model snapshots were never obtained, and no local inference was run via Hugging Face, because the original model weights require more VRAM than the available GPUs' nominal capacity. All source metadata, requests, responses, failure records, and analyses have been fully preserved."
+     "en": "336 responses were obtained in total, and the exact-match results have been printed and saved. However, the specified Claude model snapshots were never obtained, and no local inference was run via Hugging Face, because the original model weights require more VRAM (GPU memory) than the available GPUs' nominal capacity. All source metadata, requests, responses, failure records, and analyses have been fully preserved."
     },
     "risk": {
      "zh": "剩下还要做的事情包括：拿到指定版本的 Claude 模型快照、准备足够跑本地 Hugging Face 推理的硬件、让 R1 模型能生成更长不被截断的回答、扩大 MMLU 测试的样本范围，以及做更多重复试验。",

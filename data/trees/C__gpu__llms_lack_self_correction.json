@@ -5988,8 +5988,8 @@
      "en": "Clarify and correct a piece of earlier GPU-related evidence: this experiment ran entirely through the API, so there was never any actual local GPU memory query or usage involved."
     },
     "evidence": {
-     "zh": "更正说明：因为这次是纯API调用模式，所有对CUDA（GPU计算平台）设备的查询都被跳过了，所以之前看到的“空设备列表”并不代表真的测量了显存占用，只是没有查询这件事本身而已；另外之前提到的140GB（FP16精度下）的显存需求估算只是理论计算出来的数字，实际上根本没有在本地加载任何模型权重。",
-     "en": "The correction here is: since this run used API-only mode, all CUDA (the GPU computing platform) device queries were skipped entirely, so the earlier \"empty devices list\" does not represent an actual memory measurement — it simply means the query never happened. Likewise, the earlier estimate of 140 GB of memory needed at FP16 precision is purely theoretical; no model weights were ever actually loaded locally."
+     "zh": "更正说明：因为这次是纯API调用模式，所有对CUDA（GPU计算平台）设备的查询都被跳过了，所以之前看到的“空设备列表”并不代表真的测量了显存占用，只是没有查询这件事本身而已；另外之前提到的140GB（FP16，一种 16 位浮点数精度）下的显存需求估算只是理论计算出来的数字，实际上根本没有在本地加载任何模型权重。",
+     "en": "The correction here is: since this run used API-only mode, all CUDA (the GPU computing platform) device queries were skipped entirely, so the earlier \"empty devices list\" does not represent an actual memory measurement — it simply means the query never happened. Likewise, the earlier estimate of 140 GB of memory needed at FP16 precision (a 16-bit floating-point format) is purely theoretical; no model weights were ever actually loaded locally."
     },
     "tools": {
      "zh": "这个更正依据的是 results/preflight.json 文件里记录的检查结果。",
