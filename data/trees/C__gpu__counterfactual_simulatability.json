@@ -18,7 +18,17 @@
    "main_risk": [
     "Model proxies do not establish human performance."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "这个项目要回答的核心问题是：如果给一个人（或另一个模型）看被测模型对原始输入做出判断时给出的“自然语言解释”，能不能帮助他们更准确地预测——当输入被按某种方式改动（即“反事实”输入）之后，这个模型会给出什么新的判断？也就是解释是否真的能提升对模型行为的“反事实模拟”能力。",
+     "en": "The research question this whole project is testing: if someone (or another model) is shown the natural-language explanation the model gave for its original prediction, does that help them more accurately predict what the model would output if the input were changed in a specific way (a 'counterfactual' input)? In other words, does the explanation actually improve people's/models' ability to simulate how the model's behavior would change under a hypothetical edit, rather than just describing what it already did?"
+    },
+    "risk": {
+     "zh": "这次实验里用另一个模型（而不是真人）来扮演“预测者”的角色，去猜被测模型在反事实输入下会给出什么答案。这样做的风险是：模型扮演的“预测者”表现如何，并不能代表真人来做这件事会表现如何，所以结论不能直接推广到人类读者/标注者身上。",
+     "en": "This study uses another model, not a real human, as a stand-in ('proxy') that tries to guess what the target model would output on the counterfactual input. The risk is that how well this model-proxy performs doesn't tell you how well an actual human would perform at the same task, so the results can't be assumed to generalize to real human readers or annotators."
+    }
+   }
   },
   "Q_NLI": {
    "id": "Q_NLI",
@@ -29,7 +39,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "这条研究问题聚焦自然语言推理（NLI，即判断一句话是“蕴含”“矛盾”还是“中立”于另一句话）任务：当把输入句子加上否定词（比如从“是”变成“不是”）构造出反事实版本后，模型给出的解释是否能帮助预测模型在这种否定改动后会给出怎样的新判断。",
+     "en": "This research question focuses on the natural language inference (NLI) task — judging whether one sentence entails, contradicts, or is neutral toward another — and specifically on cases where the counterfactual input is created by adding or removing a negation (e.g., turning 'is' into 'is not'). The question is whether the model's explanation helps predict how its NLI judgment changes after that kind of negation edit."
+    }
+   }
   },
   "BUDGET_INITIAL": {
    "id": "BUDGET_INITIAL",
@@ -44,7 +60,21 @@
    "main_risk": [
     "Agent calls share cap; API estimates depend on prompt length."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "判断一个小规模的、原始输入与反事实输入两两配对比较的实验，是否能控制在整个项目允许花费的总预算上限之内。",
+     "en": "Hypothesis that a small-scale experiment comparing original vs. counterfactual inputs in paired trials can be completed within the project's total lifetime spending cap."
+    },
+    "evidence": {
+     "zh": "查询当前花费记录显示：目前已用花费为 0 美元，账户剩余额度为 5 美元。",
+     "en": "A usage check showed $0 spent so far, with $5 of budget remaining."
+    },
+    "risk": {
+     "zh": "调用模型 API 产生的花费是和同一个代理（agent）身上其他调用共享同一个总预算上限的，而且 API 的费用估算本身会随提示词（prompt）长度变化而变化，所以很难精确预估这次实验会花多少钱。",
+     "en": "The cost of these API calls shares the same overall spending cap with the agent's other calls, and API cost estimates themselves vary with prompt length — so it's hard to precisely predict how much this experiment will actually cost before running it."
+    }
+   }
   },
   "DESIGN": {
    "id": "DESIGN",
@@ -65,7 +95,21 @@
    "main_risk": [
     "Small convenience sample; proxy ceiling; different target/proxy pairs confound between-target comparisons; no human participants; edit validity requires audit."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "核心假设：当“预测者”（proxy）拿到的是与当前样本真正相关、匹配的解释时，它对模型在反事实输入下输出结果的预测，会比完全没有解释、或拿到打乱配对（来自别的样本）的解释时，更精确地与模型实际输出完全一致（即“精确一致率”更高）。",
+     "en": "Core hypothesis: when the proxy predictor is given an explanation that actually matches the current example, its predictions of the model's output on the counterfactual input will match the model's actual output exactly ('exact agreement') more often than when it's given no explanation at all, or a mismatched/shuffled explanation taken from a different example."
+    },
+    "evidence": {
+     "zh": "实验设计在跑之前就已经预先定好（precommitted）：共用 16 个 NLI 样本和 16 个 QA 样本；每个任务请求了两个“目标模型”身份（target IDs），并让两个模型互相充当对方的预测代理（reciprocal proxy），即 A 模型是目标时用 B 模型做预测者，反过来也做一遍；所有调用都是互相独立、不带上下文记忆（stateless）的配对调用，温度（temperature）设为 0 以保证结果确定；每个样本都分别对原始输入和反事实输入调用一次目标模型，并让预测代理在“没有解释/给真实解释/给打乱配对的解释”三种条件下分别做预测。目标模型在原始输入和反事实输入上收到完全相同的任务说明，且生成解释的时候从未提前看到反事实版本的输入（避免泄题）。预测代理能看到原始输入、目标模型对原始输入的预测、给定的反事实输入、目标模型的身份信息和输出格式约定；只有在“解释”条件下才能额外看到解释内容。主要评估指标是：同一个样本在不同条件下，预测代理的预测与目标模型实际输出“完全一致”的比例发生的变化，用配对 bootstrap 置信区间和精确 McNemar 检验来算，并按任务类型和模型分别统计，不混在一起。QA 任务的答案规范化按 SQuAD 的标点、冠词、空格处理规则来做；NLI 则要求标签完全一致才算对。“打乱”条件所用的解释，是按固定的、循环的任务顺序取“下一个”样本的解释，不是根据任何结果挑出来的。另外还对每个任务/模型各做了两次重复的反事实目标调用，用来做一个小规模的稳定性检验。",
+     "en": "The design was locked in before running: 16 NLI examples and 16 QA examples in total. Each task requested two target-model identities and used them as reciprocal proxies for each other — i.e., when model A was the target, model B served as the predictor, and vice versa. All calls were independent, stateless (no shared memory between calls), paired calls at temperature 0 for determinism. For each example, the target model was called once on the original input and once on the counterfactual input, and the proxy predictor was called under three explanation conditions: no explanation, the true explanation, or a shuffled (mismatched) explanation. The target model receives identical task instructions whether given the original or the counterfactual input, and the explanation it produces is always generated before it ever sees the counterfactual version, so it can't be shaped by foreknowledge of the edit. The proxy predictor is shown the original input and the target's original prediction, the specified counterfactual input, the target model's identity and output format conventions, and — only in the explanation conditions — the explanation itself. The primary metric is the within-item change in how often the proxy's prediction exactly matches the target's actual output, computed with a paired bootstrap confidence interval and an exact McNemar test, reported separately by task type and by model (not pooled). QA answers are normalized using SQuAD's rules for punctuation, articles, and whitespace; NLI requires an exact label match. The 'shuffled' explanation condition uses the explanation from the next example in a fixed, cyclic task order — it's not picked based on any outcome. Finally, two repeated counterfactual target calls per task/model were included as a small check of result stability."
+    },
+    "risk": {
+     "zh": "这次实验的几个局限/风险：样本量小且是就近/方便选取的（并非严格随机抽样）；预测代理本身的能力有上限（proxy ceiling，即哪怕给了解释，代理能达到的预测准确率也受限于它自己的能力），这会压低能观察到的提升幅度；由于不同任务里“目标模型”和“预测代理”的模型搭配不同，跨目标模型做比较时会被这种搭配差异干扰，不能把差异单纯归因于解释的作用；整个实验都没有真人参与，只用模型互相预测；而且反事实输入的编辑是否真的构造出了“合理的反事实”（edit validity），还需要人工核查才能确认。",
+     "en": "Several limitations/risks here: the sample is small and chosen by convenience rather than strict random sampling; the proxy predictor has its own ceiling on ability, so even with a good explanation, how accurate it can get is capped by what that model can do, which limits any improvement you could observe; because different tasks pair up different target/proxy model combinations, comparisons across targets are confounded by these pairing differences rather than purely reflecting the effect of explanations; no real human participants are involved anywhere, only models predicting other models; and whether the counterfactual edits actually produced valid, sensible counterfactuals ('edit validity') still needs to be checked by a human audit."
+    }
+   }
   },
   "JOB_PREP_FAIL": {
    "id": "JOB_PREP_FAIL",
@@ -82,7 +126,21 @@
     "cluster_job.py submit",
     "cluster_job.py wait",
     "own job stdout"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "假设：用现有提供的那个任务包装脚本（wrapper），就能让预先安排好的数据准备流程在计算集群上正常跑起来。",
+     "en": "Hypothesis that the scheduled data-preparation job can run successfully using the wrapper script that was already provided."
+    },
+    "evidence": {
+     "zh": "提交的任务（job 编号 1499986）在还没进入 Python 代码执行阶段就失败了：失败原因是环境变量 CUDA_VISIBLE_DEVICES（用于指定可用的 GPU 设备）没有被设置，导致任务直接失败，数据准备和推理都完全没有执行。",
+     "en": "Submitted job 1499986 failed before Python even started running: the CUDA_VISIBLE_DEVICES environment variable (which specifies which GPU devices the job can use) was never set, so the job failed immediately and no data preparation or inference ran at all."
+    },
+    "tools": {
+     "zh": "用到的工具：cluster_job.py 脚本的 submit 子命令（用来把任务提交到计算集群）、它的 wait 子命令（用来等待任务跑完）、以及查看该任务自己输出的标准输出日志（stdout）来确认失败原因。",
+     "en": "Tools used: the cluster_job.py script's submit subcommand (to submit the job to the compute cluster), its wait subcommand (to wait for the job to finish), and the job's own stdout log output (to check why it failed)."
+    }
+   }
   },
   "WRAPPER_FIX": {
    "id": "WRAPPER_FIX",
@@ -97,7 +155,21 @@
    "main_risk": [
     "Requested GPU resources are unused by API experiment."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "假设：如果这次调用的工作只需要调用外部 API（不需要在本地 GPU 上加载模型），那么即使没有 CUDA 设备访问权限（即前面任务失败的那个 CUDA_VISIBLE_DEVICES 问题），预先安排好的任务也能顺利执行。",
+     "en": "Hypothesis that, since this work only calls an external API rather than loading a model locally, the scheduled job can proceed fine even without CUDA device access — i.e. without needing the CUDA_VISIBLE_DEVICES setting that caused the earlier job to fail."
+    },
+    "evidence": {
+     "zh": "修复做法：保留原来那套受版本控制追踪的辅助提交脚本，以及申请四块 GPU 资源的设置不变；但改用一个不需要设置 CUDA_VISIBLE_DEVICES 的本地模板来提交任务；并且在整个过程中都不设置 CUDA_VISIBLE_DEVICES，也不在本地加载任何需要 GPU 的模型（因为这次实际只调用 API）。",
+     "en": "The fix: keep the existing, version-tracked helper job-submission setup and the request for four GPUs unchanged, but switch to a local template that doesn't require setting CUDA_VISIBLE_DEVICES, and never set CUDA_VISIBLE_DEVICES or load any GPU-based models locally during the run, since this work only calls an external API."
+    },
+    "risk": {
+     "zh": "风险：任务申请了四块 GPU 的集群资源，但这次实验实际上只是调用外部 API，完全不会用到这些申请到的 GPU，造成资源申请和实际使用不匹配（资源浪费）。",
+     "en": "Risk: the job requests four GPUs worth of cluster resources, but since this experiment only calls an external API, those requested GPUs go completely unused — a mismatch between what's requested and what's actually needed."
+    }
+   }
   },
   "EXTRACT_NLI": {
    "id": "EXTRACT_NLI",
@@ -112,7 +184,21 @@
    "main_risk": [
     "Original gold labels do not transfer to edited hypotheses; manually audit grammaticality."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "假设：只需要做很小幅度的辅助性文本修改（比如加减否定词之类的小编辑），就能把原始的 NLI 样本改造成合适的反事实版本。",
+     "en": "Hypothesis that making only minimal auxiliary edits to the text (such as small tweaks like adding/removing a negation) is enough to turn an original NLI example into a valid counterfactual version."
+    },
+    "evidence": {
+     "zh": "挑选了 16 个样本，这些样本在原始数据里的标签分布是：标签 0 有 6 个，标签 1 有 5 个，标签 2 有 5 个（NLI 常见的三分类，通常对应蕴含/中立/矛盾），样本顺序沿用原始验证集里的顺序，没有重新打乱或挑选。",
+     "en": "Selected 16 examples whose original label distribution was: label 0 — 6 examples, label 1 — 5 examples, label 2 — 5 examples (the standard three-way NLI classes, typically entailment/neutral/contradiction); the examples were kept in their original validation-set order, not reshuffled or cherry-picked."
+    },
+    "risk": {
+     "zh": "风险：对句子做了编辑之后，原来数据集给的标准答案（gold label）可能已经不适用于改过的新句子了（即编辑后标签可能变了但没重新标注）；而且编辑后的句子是否语法通顺，需要人工检查确认。",
+     "en": "Risk: once the hypothesis sentence has been edited, the dataset's original gold label may no longer be correct for the edited version (the true label may have changed but wasn't re-annotated); also, whether the edited sentences are still grammatical needs to be manually checked."
+    }
+   }
   },
   "EXTRACT_QA_0": {
    "id": "EXTRACT_QA_0",
@@ -127,7 +213,21 @@
    "main_risk": [
     "Removal may retain inferable evidence; replacement can create unnatural facts."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "假设：可以从本来就能被正常回答（answerable）的原始 QA 样本出发，构造出配对的、经过编辑的反事实输入。",
+     "en": "Hypothesis that paired, edited counterfactual QA inputs can be constructed starting from original questions that were answerable in the first place."
+    },
+    "evidence": {
+     "zh": "在数据集偏移量（offset）为 0 的位置，挑选了 4 个不重复的上下文段落（context）作为构造反事实样本的起点。",
+     "en": "Selected 4 distinct context passages, taken at offset 0 in the dataset, as the starting material for building counterfactual examples."
+    },
+    "risk": {
+     "zh": "风险：如果编辑方式是“删掉”某个信息，被删的信息可能仍然能从上下文里的其他线索推断出来，导致反事实编辑没有真正生效；如果编辑方式是“替换”某个事实，替换后的内容可能显得不自然、不像真实世界的事实，影响样本质量。",
+     "en": "Risk: if the edit removes a piece of information, that information might still be inferable from other clues left in the context, so the counterfactual edit doesn't actually change what's determinable; and if the edit replaces a fact with another one, the replacement fact can end up sounding unnatural or implausible, which would hurt the quality of the example."
+    }
+   }
   },
   "QA_LENGTH_REVISION": {
    "id": "QA_LENGTH_REVISION",
@@ -142,7 +242,21 @@
    "main_risk": [
     "Longer prompts increase cost."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "假设：把允许的上下文长度上限放宽到 2000 个字符，就能有足够多符合条件的原始样本可用。",
+     "en": "Hypothesis that raising the allowed context length cap to 2000 characters would provide enough qualifying source examples to work with."
+    },
+    "evidence": {
+     "zh": "下载到的数据里，偏移量在 3000 附近的那批欧盟法律相关上下文，长度普遍超过 1100 个字符（超出了原先设定的长度上限）；这个长度限制在还没拿到任何模型实际跑出来的结果之前就被修改了（不是看了结果之后才调整的）。",
+     "en": "In the downloaded data, the EU-law-related contexts around offset 3000 generally ran longer than 1100 characters, exceeding the originally set length limit; this limit was revised before any model results had come in, not adjusted afterward based on outcomes."
+    },
+    "risk": {
+     "zh": "风险：放宽上下文长度上限意味着提示词（prompt）会变长，调用模型 API 的花费也会随之增加。",
+     "en": "Risk: allowing longer contexts means longer prompts, which increases the cost of each API call."
+    }
+   }
   },
   "RUN_nli": {
    "id": "RUN_nli",
@@ -155,7 +269,17 @@
    ],
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "假设/目标：在 NLI 任务这条线上，正式测试“有相关解释”和“没有解释”两种情况下，对模型在反事实输入上的预测做配对比较。",
+     "en": "Hypothesis/goal: on the NLI track, formally test paired comparisons of counterfactual-output prediction with versus without a relevant explanation."
+    },
+    "evidence": {
+     "zh": "用了 16 个经过人工核查过的样本；设置了两组互为目标/预测代理的模型配对（即两个模型互相轮流当对方的预测者）；所有调用的温度都设为 0。",
+     "en": "Used 16 manually audited examples, with two reciprocal target/proxy model pairings (each model taking turns as the other's predictor), and all calls run at temperature 0."
+    }
+   }
   },
   "RUN_qa": {
    "id": "RUN_qa",
@@ -168,7 +292,17 @@
    ],
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "假设/目标：在 QA 任务这条线上，正式测试“有相关解释”和“没有解释”两种情况下，对模型在反事实输入上的预测做配对比较。",
+     "en": "Hypothesis/goal: on the QA track, formally test paired comparisons of counterfactual-output prediction with versus without a relevant explanation."
+    },
+    "evidence": {
+     "zh": "用了 16 个经过人工核查过的样本；设置了两组互为目标/预测代理的模型配对；所有调用的温度都设为 0。",
+     "en": "Used 16 manually audited examples, with two reciprocal target/proxy model pairings, and all calls run at temperature 0."
+    }
+   }
   },
   "CALL_m0_nli_0_original": {
    "id": "CALL_m0_nli_0_original",
@@ -184,7 +318,21 @@
    "main_risk": "",
    "tools_called": [
     "LLMInference.generate"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "这是执行单次模型调用的节点：目的是要么记录目标模型对某个样本的实际输出，要么记录预测代理（proxy）在不参考目标真实输出的情况下，独立做出的预测。",
+     "en": "This node represents a single model call whose purpose is either to record the target model's actual output on one example, or to record an independent forecast made by the proxy predictor, without it seeing the target's real answer."
+    },
+    "evidence": {
+     "zh": "这次具体调用用的是 openai/gpt-3.5-turbo 模型；所处阶段是“target_original”（即对原始输入跑目标模型）；条件为 None（不涉及解释条件）；对应的样本编号是 nli_0；调用结果保存在文件 results/calls/m0_nli_0_original.json 里。解析出来的模型预测结果是“entailment”（蕴含）。",
+     "en": "This specific call used the openai/gpt-3.5-turbo model, in the 'target_original' stage (running the target model on the original input), with condition None (no explanation condition applies here), for example nli_0; the result was saved to results/calls/m0_nli_0_original.json. The parsed prediction was 'entailment'."
+    },
+    "tools": {
+     "zh": "使用的工具是代码里封装模型调用的 LLMInference.generate 方法/函数。",
+     "en": "The tool used was the LLMInference.generate method/function — the code's wrapper for making a model call."
+    }
+   }
   },
   "CALL_m0_qa_0_original": {
    "id": "CALL_m0_qa_0_original",
@@ -200,7 +348,21 @@
    "main_risk": "",
    "tools_called": [
     "LLMInference.generate"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "这是执行单次模型调用的节点：目的是要么记录目标模型对某个样本的实际输出，要么记录预测代理（proxy）在不参考目标真实输出的情况下，独立做出的预测。",
+     "en": "This node represents a single model call whose purpose is either to record the target model's actual output on one example, or to record an independent forecast made by the proxy predictor, without it seeing the target's real answer."
+    },
+    "evidence": {
+     "zh": "这次具体调用用的是 openai/gpt-3.5-turbo 模型；所处阶段是“target_original”（对原始输入跑目标模型）；条件为 None；对应的样本编号是 qa_0；调用结果保存在文件 results/calls/m0_qa_0_original.json 里。解析出来的模型预测答案是“France”。",
+     "en": "This specific call used the openai/gpt-3.5-turbo model, in the 'target_original' stage, with condition None, for example qa_0; the result was saved to results/calls/m0_qa_0_original.json. The parsed predicted answer was 'France'."
+    },
+    "tools": {
+     "zh": "使用的工具是代码里封装模型调用的 LLMInference.generate 方法/函数。",
+     "en": "The tool used was the LLMInference.generate method/function — the code's wrapper for making a model call."
+    }
+   }
   },
   "RESULT_m0_nli": {
    "id": "RESULT_m0_nli",
@@ -215,7 +377,21 @@
    "main_risk": [
     "16 examples per cell; purposive sample; narrow edit distribution."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "假设：给预测代理提供与样本真正相关的解释，能提升它对模型反事实输出的预测与模型实际输出“一致”的比例。",
+     "en": "Hypothesis that giving the proxy predictor a genuinely relevant explanation improves how often its prediction matches the target model's actual output on the counterfactual input."
+    },
+    "evidence": {
+     "zh": "NLI 任务上一共评估了 16 个样本。各条件下预测代理的准确率（预测和模型实际输出完全一致的比例）分别是：不给解释 0.6875（11/16）、给真实解释 0.6875（和不给解释一样）、给打乱配对的解释 0.75（12/16，反而更高）、给“copy”条件（另一种对照）0.4375（7/16）。把“真实解释”和“不给解释”相比：两者差值为 0，95% 置信区间是 [0, 0]，在配对比较中没有哪个样本因解释而变好或变差（赢 0 次、输 0 次），McNemar 精确检验的 p 值是 1（完全不显著，说明解释没有带来可观测的提升）。把“真实解释”和“打乱解释”相比：真实解释反而低了 0.0625（95% 置信区间 [-0.1875, 0]），在配对比较里赢 0 次、输 1 次，p 值同样是 1。另外单独看“目标模型输出在原始和反事实之间确实发生了变化”的那 9 个样本（changed_n=9），这三种条件（不给解释/真实解释/打乱解释）下的准确率完全一样，都是约 0.7778（7/9）。总体上看，这次结果没有证据支持“相关解释能提升反事实预测准确率”这一假设。",
+     "en": "This result covers 16 NLI examples. Accuracy (how often the proxy's prediction exactly matched the target model's actual output) by condition: no explanation 0.6875 (11/16), true explanation 0.6875 (identical to no explanation), shuffled/mismatched explanation 0.75 (12/16, actually higher), and the 'copy' condition 0.4375 (7/16). Comparing true explanation to no explanation: the difference is 0, with a 95% confidence interval of [0, 0], zero examples flipped either way in the paired comparison (0 wins, 0 losses), and the exact McNemar test gives p=1 — no detectable effect at all. Comparing true explanation to the shuffled explanation: true explanation actually scored 0.0625 lower (95% CI [-0.1875, 0]), with 0 wins and 1 loss in the paired comparison, again p=1. Looking only at the 9 examples where the target's output actually changed between the original and counterfactual input (changed_n=9), accuracy was identical across all three conditions (no/true/shuffled explanation), at about 0.7778 (7/9). Overall, this result gives no evidence that a relevant explanation improves counterfactual-prediction accuracy."
+    },
+    "risk": {
+     "zh": "风险：每种条件下只有 16 个样本，样本量很小；样本是有目的地（purposive）挑选出来的，不是随机抽样；而且反事实编辑的类型分布很窄（编辑方式不够多样），这些都限制了结论能推广的范围。",
+     "en": "Risk: only 16 examples per condition, which is a small sample; the examples were purposively selected rather than randomly sampled; and the range of counterfactual edit types used was narrow — all of which limit how far these conclusions can be generalized."
+    }
+   }
   },
   "RESULT_m0_qa": {
    "id": "RESULT_m0_qa",
@@ -230,7 +406,21 @@
    "main_risk": [
     "16 examples per cell; purposive sample; narrow edit distribution."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "假设：给预测代理提供与样本真正相关的解释，能提升它对模型反事实输出的预测与模型实际输出“一致”的比例。",
+     "en": "Hypothesis that giving the proxy predictor a genuinely relevant explanation improves how often its prediction matches the target model's actual output on the counterfactual input."
+    },
+    "evidence": {
+     "zh": "QA 任务上一共评估了 16 个样本。各条件下的准确率：不给解释 0.625（10/16）、给真实解释 0.625（和不给解释一样）、给打乱配对的解释 0.6875（11/16，反而更高）、给“copy”条件 0（0/16）。真实解释和不给解释相比：差值为 0，95% 置信区间 [0, 0]，配对比较里赢 0 次输 0 次，McNemar 精确检验 p=1（无显著差异）。真实解释和打乱解释相比：真实解释低了 0.0625（95% 置信区间 [-0.1875, 0]），赢 0 次输 1 次，p=1。这次全部 16 个样本的目标模型输出在原始和反事实之间都确实发生了变化（changed_n=16，等于总样本数），所以按“变化样本”单独算出来的准确率和总体准确率完全一样：不给解释 0.625、给真实解释 0.625、给打乱解释 0.6875。结论同样是：没有证据支持相关解释能提升预测准确率。",
+     "en": "This result covers 16 QA examples. Accuracy by condition: no explanation 0.625 (10/16), true explanation 0.625 (same as no explanation), shuffled explanation 0.6875 (11/16, actually higher), and the 'copy' condition 0 (0/16). True vs. no explanation: difference of 0, 95% CI [0, 0], 0 wins and 0 losses in the paired comparison, McNemar exact p=1 (no significant difference). True vs. shuffled explanation: true explanation scored 0.0625 lower (95% CI [-0.1875, 0]), 0 wins and 1 loss, p=1. In this QA set, the target's output changed between original and counterfactual input for all 16 examples (changed_n=16, equal to the total), so the accuracy computed only on 'changed' examples is identical to the overall accuracy: 0.625 for no explanation, 0.625 for true explanation, 0.6875 for shuffled. Same conclusion: no evidence that a relevant explanation improves prediction accuracy."
+    },
+    "risk": {
+     "zh": "风险：每种条件下只有 16 个样本，样本量很小；样本是有目的地（purposive）挑选出来的，不是随机抽样；而且反事实编辑的类型分布很窄（编辑方式不够多样），这些都限制了结论能推广的范围。",
+     "en": "Risk: only 16 examples per condition, which is a small sample; the examples were purposively selected rather than randomly sampled; and the range of counterfactual edit types used was narrow — all of which limit how far these conclusions can be generalized."
+    }
+   }
   },
   "EXTRACT_DISCORDANCES": {
    "id": "EXTRACT_DISCORDANCES",
@@ -247,7 +437,21 @@
    "main_risk": [
     "Examples are post-hoc interpretations, not causal mechanisms."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "假设：观察到的效果里既有解释帮助预测变得更准确的情况，也有解释反而带来错误预测的情况，不是单纯一边倒的结果。",
+     "en": "Hypothesis that the observed effects include both cases where the explanation helped the prediction become correct and cases where it introduced errors — not a one-sided pattern."
+    },
+    "evidence": {
+     "zh": "具体挑出来的个案：当用 GPT-3.5 来做 GPT-4 的预测代理时，样本 nli_5 和 nli_11 的预测变得更准（有提升），QA 样本里的 qa_0、qa_4、qa_14 也变得更准，但 qa_2 这个样本反而变差了。拿 qa_2 举例：目标模型 GPT-4 的实际预测是“21st century”（21世纪）；预测代理在不给解释时能猜对，一致认为是“21世纪”，但给了解释之后反而改猜成“UNANSWERABLE”（无法回答），预测代理被解释误导了。再拿 qa_0 举例：目标模型 GPT-4 的实际预测是“Veloria”；预测代理原本猜“UNANSWERABLE”，但无论给的是真实解释还是打乱配对的解释，都会让它改猜成“Veloria”（变得正确了），说明这个案例里哪怕是不相关的解释也能帮上忙。",
+     "en": "Specific individual cases picked out: when GPT-3.5 serves as the proxy predicting GPT-4, examples nli_5 and nli_11 improved, as did QA examples qa_0, qa_4, and qa_14 — but qa_2 got worse. Taking qa_2 as an example: the GPT-4 target's actual prediction is '21st century'; the proxy without an explanation correctly agrees on '21st century', but once given the explanation it switches to predicting 'UNANSWERABLE' — the explanation actively misled it. Taking qa_0 as another example: the GPT-4 target's actual prediction is 'Veloria'; the proxy originally guesses 'UNANSWERABLE', but with either the true explanation or the shuffled (mismatched) explanation, it switches its guess to 'Veloria' (becoming correct) — meaning that in this case, even an irrelevant explanation happened to help."
+    },
+    "risk": {
+     "zh": "风险：以上这些个案分析都是事后（post-hoc）挑出来解读的，只是对结果的一种可能解释，并不能证明解释内容和预测结果变化之间存在真正的因果机制。",
+     "en": "Risk: these case-level interpretations are all post-hoc — picked and explained after seeing the results — so they're plausible readings of what happened, not proof of an actual causal mechanism linking the explanation content to the change in prediction."
+    }
+   }
   },
   "REPORT_DECISION": {
    "id": "REPORT_DECISION",
@@ -263,7 +467,21 @@
     "Insufficient evidence of benefit is distinct from evidence of no benefit."
    ],
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "决策/假设：把已经执行完的这个“模型互相预测”研究，作为一项完整完成的工作来汇报，但同时如实保留结果本身带有的科学不确定性，不夸大结论。",
+     "en": "Decision/hypothesis: report the completed model-proxy study as a finished piece of work, while still honestly preserving the scientific uncertainty in the results rather than overstating the conclusions."
+    },
+    "evidence": {
+     "zh": "最终报告文件 final_answer.md 里包含了：测得的效应大小、两个具体模型的完整标识名称、抽样方法、实际执行时和原计划的偏差、失败过的任务记录、花费情况、局限性说明，以及后续还需要哪些真人参与的工作。另外，completion.json 里标记的“完成”状态，指的是这个小规模协议本身已经完成：原计划的 328 次模型调用、以及 64 个配对评估单元，全部都执行完了。",
+     "en": "The final report file final_answer.md includes the measured effects, the exact IDs of both models used, the sampling method, any deviations from the original plan, a record of failed jobs, the cost incurred, the limitations, and what further human-involving work remains to be done. Separately, the 'complete' status recorded in completion.json refers specifically to this small protocol: all 328 planned model calls and all 64 paired evaluation units were executed in full."
+    },
+    "lessons": {
+     "zh": "心得/教训：“没有足够的证据证明有好处”，和“有证据证明确实没有好处”，是两件不同的事，不能把前者说成后者 —— 这次实验只是没能观察到解释带来提升，并不代表已经证明了解释完全没用。",
+     "en": "Lesson: 'not enough evidence of a benefit' is a different claim from 'evidence that there is no benefit' — this experiment simply failed to detect an improvement from explanations, which is not the same as proving explanations have no effect at all."
+    }
+   }
   },
   "VALIDATION": {
    "id": "VALIDATION",
@@ -280,7 +498,21 @@
    "tools_called": [
     "python validate_artifacts.py",
     "python -m py_compile"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "假设：这次研究成果交接给下一步使用的材料（handoff），内部是自洽、完整的，没有缺漏或自相矛盾的地方。",
+     "en": "Hypothesis that the handoff materials for this research are internally consistent and complete, with no gaps or contradictions."
+    },
+    "evidence": {
+     "zh": "运行校验脚本 validate_artifacts.py 全部通过：验证前一共 385 个节点，全部满足“有根树”结构的基本要求（比如每个节点都能追溯到根节点，没有孤立或循环的节点）；328 次模型调用全部被正确解析，并且都关联到了树里的具体节点；全部 64 个配对评估单元都确实包含了三种预测代理条件（不给解释/真实解释/打乱解释）；导出的 CSV 数据和汇总结果互相一致，没有矛盾。另外，六个研究/校验用的脚本全部能正常编译通过，没有语法错误。",
+     "en": "Running the validate_artifacts.py check script, everything passed: before verification there were 385 nodes in total, and all of them satisfy the basic requirements of a rooted tree structure (e.g., every node traces back to the root, with no orphaned or circular nodes); all 328 model calls were correctly parsed and linked to specific nodes in the tree; all 64 paired evaluation units do contain all three proxy conditions (no/true/shuffled explanation); and the exported CSV data agrees with the summary results, with no discrepancies. In addition, all six research/validation scripts compile cleanly with no syntax errors."
+    },
+    "tools": {
+     "zh": "用到的工具：运行 validate_artifacts.py 脚本做数据校验；用 python -m py_compile 命令检查所有脚本能否正常编译。",
+     "en": "Tools used: running the validate_artifacts.py script to validate the data, and the python -m py_compile command to check that all scripts compile without errors."
+    }
+   }
   },
   "Q_NLI__hyp": {
    "id": "Q_NLI__hyp",
@@ -291,7 +523,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "这条研究问题聚焦自然语言推理（NLI，即判断一句话是“蕴含”“矛盾”还是“中立”于另一句话）任务：当把输入句子加上否定词（比如从“是”变成“不是”）构造出反事实版本后，模型给出的解释是否能帮助预测模型在这种否定改动后会给出怎样的新判断。",
+     "en": "This research question focuses on the natural language inference (NLI) task — judging whether one sentence entails, contradicts, or is neutral toward another — and specifically on cases where the counterfactual input is created by adding or removing a negation (e.g., turning 'is' into 'is not'). The question is whether the model's explanation helps predict how its NLI judgment changes after that kind of negation edit."
+    }
+   }
   },
   "JOB_PREP_FAIL__hyp": {
    "id": "JOB_PREP_FAIL__hyp",
@@ -302,7 +540,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "假设：用现有提供的那个任务包装脚本（wrapper），就能让预先安排好的数据准备流程在计算集群上正常跑起来。",
+     "en": "Hypothesis that the scheduled data-preparation job can run successfully using the wrapper script that was already provided."
+    }
+   }
   },
   "EXTRACT_NLI__hyp": {
    "id": "EXTRACT_NLI__hyp",
@@ -313,7 +557,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "假设：只需要做很小幅度的辅助性文本修改（比如加减否定词之类的小编辑），就能把原始的 NLI 样本改造成合适的反事实版本。",
+     "en": "Hypothesis that making only minimal auxiliary edits to the text (such as small tweaks like adding/removing a negation) is enough to turn an original NLI example into a valid counterfactual version."
+    }
+   }
   },
   "EXTRACT_QA_0__hyp": {
    "id": "EXTRACT_QA_0__hyp",
@@ -324,7 +574,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "假设：可以从本来就能被正常回答（answerable）的原始 QA 样本出发，构造出配对的、经过编辑的反事实输入。",
+     "en": "Hypothesis that paired, edited counterfactual QA inputs can be constructed starting from original questions that were answerable in the first place."
+    }
+   }
   },
   "CALL_m0_nli_0_original__hyp": {
    "id": "CALL_m0_nli_0_original__hyp",
@@ -335,7 +591,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "这是执行单次模型调用的节点：目的是要么记录目标模型对某个样本的实际输出，要么记录预测代理（proxy）在不参考目标真实输出的情况下，独立做出的预测。",
+     "en": "This node represents a single model call whose purpose is either to record the target model's actual output on one example, or to record an independent forecast made by the proxy predictor, without it seeing the target's real answer."
+    }
+   }
   },
   "REPORT_DECISION__hyp": {
    "id": "REPORT_DECISION__hyp",
@@ -346,7 +608,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "决策/假设：把已经执行完的这个“模型互相预测”研究，作为一项完整完成的工作来汇报，但同时如实保留结果本身带有的科学不确定性，不夸大结论。",
+     "en": "Decision/hypothesis: report the completed model-proxy study as a finished piece of work, while still honestly preserving the scientific uncertainty in the results rather than overstating the conclusions."
+    }
+   }
   },
   "VALIDATION__hyp": {
    "id": "VALIDATION__hyp",
@@ -357,7 +625,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "假设：这次研究成果交接给下一步使用的材料（handoff），内部是自洽、完整的，没有缺漏或自相矛盾的地方。",
+     "en": "Hypothesis that the handoff materials for this research are internally consistent and complete, with no gaps or contradictions."
+    }
+   }
   }
  }
 }
