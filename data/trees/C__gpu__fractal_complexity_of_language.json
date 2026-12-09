@@ -20,7 +20,21 @@
    "main_risk": [
     "Model availability, short signals, and estimator sensitivity may constrain conclusions."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "改变生成时的温度（随机性程度）、提示词的写法，或换成不同的模型，都可能改变『token级别的惊讶度（surprisal，即每个词被模型认为有多意外）』随位置变化的规律（时间尺度上的标度行为），这种变化是相对于配对的人类撰写文本而言的。",
+     "en": "Changing the generation temperature, the prompt wording, or which model produces the text may change how token-level surprisal scales over time, compared with the matching human-written text."
+    },
+    "evidence": {
+     "zh": "任务要求对一批固定不变（已事先选定/锚定）的 GAGLE 数据集文本节选，完整跑一遍从生成到分析的实验流程。",
+     "en": "The task calls for running a full experiment, from generation through analysis, on a fixed, pre-selected set of text excerpts from the GAGLE dataset."
+    },
+    "risk": {
+     "zh": "能否拿到所需的模型、用于分析的惊讶度序列本身较短，以及标度指数估计方法对这种短序列的敏感程度，这些因素都可能限制最终结论的可靠程度。",
+     "en": "Whether the needed models are actually accessible, the fact that the surprisal sequences being analyzed are short, and how sensitive the scaling-exponent estimators are to that shortness could all limit how strong the conclusions can be."
+    }
+   }
   },
   "n005": {
    "id": "n005",
@@ -31,7 +45,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "换用不同的模型、调整采样温度，或改变提示词的写法，是否会使两个标度指标 S 和 H（相对于配对的人类续写文本）发生偏移？",
+     "en": "Do changes in which model is used, the sampling temperature, or the prompt wording shift the two scaling measures S and H, relative to the paired human-written continuations?"
+    }
+   }
   },
   "n008": {
    "id": "n008",
@@ -44,7 +64,17 @@
    ],
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "在把模型生成的续写内容与对应的人类续写内容进行比对之前，必须先把提示词外层包裹的额外文字（wrapper）去掉。",
+     "en": "Any wrapper text added around the prompt has to be stripped out before the model's continuation can be matched up against the corresponding human continuation."
+    },
+    "evidence": {
+     "zh": "检查的第一条前缀文本里，在文章本身真正的开头文字之前，附带了一条关于文章长度的指令，而且这条指令里有一个拼写错误。",
+     "en": "The first prefix text that was inspected contained an instruction about the target article length (which had a spelling mistake in it) tacked on before the article's actual literal opening text."
+    }
+   }
   },
   "n010": {
    "id": "n010",
@@ -57,7 +87,17 @@
    ],
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "目前缺失的 GPU 分配环境，可能只是暂时性的问题，而不是永久性的故障。",
+     "en": "The fact that the GPU allocation environment is unavailable right now might just be a temporary (transient) problem rather than a permanent one."
+    },
+    "evidence": {
+     "zh": "第一个被追踪的集群作业，在还没进入到执行 experiment.py 脚本这一步之前就已经失败了。",
+     "en": "The first cluster job that was being tracked failed before it even got to the point of running the experiment.py script."
+    }
+   }
   },
   "n012": {
    "id": "n012",
@@ -74,7 +114,25 @@
    ],
    "tools_called": [
     "validate_small.py"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "即便目前没有可用的 GPU 分配资源来跑正式实验，一个小规模的人工合成信号测试也能暴露出标度指数估计方法在实现上的问题（bug）。",
+     "en": "A small-scale synthetic test can reveal bugs in how the scaling estimator is implemented, even when there's no GPU allocation available to run the real experiment."
+    },
+    "evidence": {
+     "zh": "只用 CPU 跑了一次合理性检查：生成了 8 条独立的高斯噪声信号和 8 条随机游走信号，每条长度为 512 步，随机种子为 20261003。",
+     "en": "A sanity check run entirely on CPU, using 8 independent Gaussian-noise signals and 8 random-walk signals, each 512 steps long, generated with random seed 20261003."
+    },
+    "risk": {
+     "zh": "这个检查用的是人工合成信号，不是真实的自然语言文本，也不构成对估计方法的完整校准。",
+     "en": "This check uses artificial signals, not real natural-language text, and it is not a complete calibration of the estimator."
+    },
+    "tools": {
+     "zh": "运行了脚本 validate_small.py 来做这项检查。",
+     "en": "Ran the script validate_small.py to perform this check."
+    }
+   }
   },
   "n013": {
    "id": "n013",
@@ -90,7 +148,21 @@
    "main_risk": [
     "Eight replicates only; wavelet S is a global integrated-profile proxy, not a validated pointwise Holder exponent."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "这次合成信号的测试结果，用来检验标度指数估计方法在只有短而有限的尺度范围可用时，能否正确恢复出信号本来的标度规律。",
+     "en": "The synthetic test results check whether the scaling-exponent estimator can correctly recover known scaling behavior when only a short, finite range of scales is available."
+    },
+    "evidence": {
+     "zh": "对于 8 条白噪声合成信号，基于小波的标度估计量 S 的平均值为 0.430984415994294（标准差 0.10074826457747788），另一个标度估计量 H 的平均值为 0.5190714623796951（标准差 0.049229006988742496）——接近纯白噪声理论上应有的 0.5。两者所依赖的对数-对数回归拟合优度（R²）分别为：S_r2 平均 0.9861059348125335（标准差 0.01050118489656962），H_r2 平均 0.9923648686416673（标准差 0.0035547558333687414），说明拟合都很好，尽管 S 的数值本身偏离了理论预期。对于 8 条随机游走合成信号，S 平均值为 1.4250496603010023（标准差 0.23011701080628802），H 平均值为 1.492192028565418（标准差 0.12698681188454086）——接近该估计方法下随机游走理论应有的 1.5。对应的拟合优度为 S_r2 平均 0.9977831294164695（标准差 0.003830751606658468），H_r2 平均 0.9956131341335778（标准差 0.002229450471307229）。",
+     "en": "For the 8 white-noise synthetic signals, the wavelet-based scaling estimator S averaged 0.430984415994294 (SD 0.10074826457747788), while the second scaling estimator H averaged 0.5190714623796951 (SD 0.049229006988742496) — close to the 0.5 value expected for pure white noise. The goodness-of-fit (R-squared) of the underlying log-log regressions averaged 0.9861059348125335 (SD 0.01050118489656962) for S and 0.9923648686416673 (SD 0.0035547558333687414) for H, so both fits were tight even though S was somewhat off from the expected value. For the 8 random-walk synthetic signals, S averaged 1.4250496603010023 (SD 0.23011701080628802) and H averaged 1.492192028565418 (SD 0.12698681188454086) — close to the 1.5 value expected for a random walk under this estimator. The fit quality there was S_r2 mean 0.9977831294164695 (SD 0.003830751606658468) and H_r2 mean 0.9956131341335778 (SD 0.002229450471307229)."
+    },
+    "risk": {
+     "zh": "这里只做了 8 次重复；而且基于小波的 S 指标只是从信号整体的积分轮廓（integrated profile）算出来的一个替代量，并没有被验证为真正意义上逐点的 Hölder 指数（衡量信号在每一点局部粗糙/平滑程度的指标）。",
+     "en": "Only 8 replicate runs were done, and the wavelet-based S measure is only a proxy computed from the signal's overall integrated profile — it has not been validated as a true pointwise Holder exponent (a local measure of how rough or smooth the signal is at each point)."
+    }
+   }
   },
   "n014": {
    "id": "n014",
@@ -106,7 +178,21 @@
    "main_risk": "",
    "tools_called": [
     "validate_small.py"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "预先指定好的这批文章子集，其生成用的前缀文本与人类续写内容的开头在字面上是完全精确对齐的。",
+     "en": "The pre-specified subset of articles has an exact, literal match between the generation prefix and the start of the human continuation."
+    },
+    "evidence": {
+     "zh": "在 100 条候选记录（即全部 100 篇互不相同的原始文章）中，选出了 12 篇用于实验，另有 26 篇在筛选过程中被剔除；为确保可复现性，记录了源数据的校验值 data_sha256 为 bfe73b4fb6e1bd00e9ec514a0bcd67438dda4acc4d3b21a6898340fe41a0e853。选定结果已保存到 results/selected.json，但此时无论是人类文本还是模型文本的惊讶度，都还没有被实际计算出来。",
+     "en": "Out of 100 candidate records (all 100 unique original articles), 12 were selected for the experiment and 26 were excluded during the selection process; the source data's checksum was recorded as data_sha256 bfe73b4fb6e1bd00e9ec514a0bcd67438dda4acc4d3b21a6898340fe41a0e853 for reproducibility. The selected set was saved to results/selected.json, but at this point no surprisal values — neither for the human text nor for any model — had actually been measured yet."
+    },
+    "tools": {
+     "zh": "这一步使用了脚本 validate_small.py。",
+     "en": "Used the script validate_small.py for this step."
+    }
+   }
   },
   "n015": {
    "id": "n015",
@@ -126,7 +212,25 @@
    "tools_called": [
     "python -m py_compile",
     "local code construction"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "已经搭建好了一套可复现的因子设计实验，以及与之配套的匹配打分分析代码。",
+     "en": "A reproducible factorial-design experiment, plus the matched-score analysis code for it, have been built."
+    },
+    "evidence": {
+     "zh": "设计文档 plan.md 规定了一个因子设计：12 个文章前缀 × 2 种采样温度 × 2 种提示词写法，针对每个实际能用上的模型都要跑一遍。脚本 experiment.py 负责保存生成的文本及其逐 token 的惊讶度数值，analysis_experiment.py 则负责计算各条件下的均值/标准差、配对对比（匹配条件之间的差异）、相关性、因子之间的互信息、打乱（shuffle）对照以及绘图。目前只运行过基本的语法检查和 validate_small.py 的小规模合理性检查——真正的模型实验和完整分析流程还没有被执行过。",
+     "en": "The design document plan.md lays out a factorial design of 12 article prefixes crossed with 2 sampling temperatures and 2 prompt wordings, for each requested model that turns out to be accessible. The script experiment.py saves both the generated texts and their token-by-token surprisal values, while analysis_experiment.py computes per-condition means and standard deviations, paired contrasts (differences between matched conditions), correlations, mutual information between factors, shuffle/permutation controls, and plots. So far only basic syntax checks and the small validate_small.py sanity check have actually been run — the real model experiment and the full analysis pipeline have not been executed yet."
+    },
+    "risk": {
+     "zh": "GPU 流程能否真正跑通、以及所需模型是否真的能访问得到，这两点目前都还没有经过实际测试。",
+     "en": "Whether the GPU pipeline actually works end-to-end, and whether the required models can actually be accessed, are both still untested."
+    },
+    "tools": {
+     "zh": "运行了 `python -m py_compile` 对代码做语法检查，并在本地编写搭建了这些代码。",
+     "en": "Ran `python -m py_compile` to syntax-check the code, and wrote/assembled the code locally."
+    }
+   }
   },
   "n022": {
    "id": "n022",
@@ -145,7 +249,21 @@
     "cluster_job.py status",
     "budget_status.py",
     "results directory listing"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "存储问题修复之后，应该可以用已经准备好的那套实验设置，再跑一次有追踪记录的作业。",
+     "en": "Now that storage has been fixed, it should be possible to run another tracked job using the same experimental settings that were already prepared."
+    },
+    "evidence": {
+     "zh": "此前登记的三个集群作业（编号 1499967、1499981、1502953）已经不在队列里了，但期望产出的 texts.jsonl 或 signals.jsonl 文件都不存在——说明这几次作业实际上没有产出结果。目前已花费预算 2.3991175 美元，剩余 2.6008825 美元。用户认为之前失败的原因是集群磁盘空间耗尽（属于基础设施问题，不是代码本身的 bug），并表示已经修复了提交用的 wrapper 脚本。",
+     "en": "The three previously registered cluster jobs (IDs 1499967, 1499981, and 1502953) are no longer in the job queue, but neither of the expected output files, texts.jsonl or signals.jsonl, exists — meaning they didn't actually produce results. Budget spent so far is USD 2.3991175, leaving USD 2.6008825 remaining. The user attributed the earlier failures to the cluster's disk having run out of space (an infrastructure problem, not a code bug) and reported that the submission wrapper script has since been fixed."
+    },
+    "tools": {
+     "zh": "用 cluster_job.py status 查看作业状态，用 budget_status.py 查看预算余额，并列出了 results 目录的内容。",
+     "en": "Checked job status with cluster_job.py status, checked remaining budget with budget_status.py, and listed the results directory."
+    }
+   }
   },
   "n025": {
    "id": "n025",
@@ -160,7 +278,21 @@
    "main_risk": "",
    "tools_called": [
     "cluster_job.py submit"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "基础设施问题修好之后，补跑之前一直缺失的那次端到端语言实验。",
+     "en": "Now that the infrastructure problem is fixed, run the end-to-end language experiment that was still missing."
+    },
+    "evidence": {
+     "zh": "用登记好的作业提交辅助工具，重新提交了保持不变的 experiment.py 脚本。",
+     "en": "Re-submitted the same, unmodified experiment.py script, using the registered job-submission helper tool."
+    },
+    "tools": {
+     "zh": "使用 cluster_job.py submit 提交了这个作业。",
+     "en": "Used cluster_job.py submit to submit the job."
+    }
+   }
   },
   "n027": {
    "id": "n027",
@@ -176,7 +308,21 @@
    "main_risk": "",
    "tools_called": [
     "experiment.py scheduled job"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "人类撰写的续写内容，与用作生成前缀的文本在字面上完全对得上。",
+     "en": "The human-written continuations line up exactly with the text used as the generation prefix."
+    },
+    "evidence": {
+     "zh": "为实验挑选了 12 篇不重复的文章，并把用作提示词的那段前缀文字，从人类续写的目标文本里原样剔除，避免两者重叠。在挑选过程中，另有 26 篇候选文章被排除。",
+     "en": "12 distinct articles were selected for the experiment, and the exact literal prefix text (the part given to the model as the prompt) was removed from the human continuation target so there's no overlap. 26 candidate articles were excluded during this selection process."
+    },
+    "tools": {
+     "zh": "这一步是通过运行 experiment.py 脚本的排期作业完成的。",
+     "en": "This step was carried out as a scheduled job running the experiment.py script."
+    }
+   }
   },
   "n028": {
    "id": "n028",
@@ -189,7 +335,17 @@
    "main_risk": "",
    "tools_called": [
     "experiment.py scheduled job"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "改变 GPT-3.5 的采样温度和提示词写法，可能会改变其惊讶度信号的标度行为。",
+     "en": "Changing GPT-3.5's sampling temperature and the prompt wording may alter the scaling behavior of its surprisal signal."
+    },
+    "tools": {
+     "zh": "这一步是通过运行 experiment.py 脚本的排期作业完成的。",
+     "en": "This step was carried out as a scheduled job running the experiment.py script."
+    }
+   }
   },
   "n029": {
    "id": "n029",
@@ -205,7 +361,21 @@
    "main_risk": "",
    "tools_called": [
     "experiment.py scheduled job"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "调用 API 确实生成出了真实的续写文本。",
+     "en": "Calling the API actually produced real generated continuations."
+    },
+    "evidence": {
+     "zh": "原计划要生成的 48 个输出全部顺利完成（对应 12 个前缀 × 2 种温度 × 2 种提示词的因子设计）。这次调用 API 的花费为 0.049880499999999994 美元。",
+     "en": "All 48 of the planned 48 outputs were completed successfully (consistent with the 12 prefixes x 2 temperatures x 2 prompts factorial design). The API calls for this cost USD 0.049880499999999994."
+    },
+    "tools": {
+     "zh": "这一步是通过运行 experiment.py 脚本的排期作业完成的。",
+     "en": "This step was carried out as a scheduled job running the experiment.py script."
+    }
+   }
   },
   "n031": {
    "id": "n031",
@@ -220,7 +390,21 @@
    "main_risk": "",
    "tools_called": [
     "experiment.py scheduled job"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "本地运行的模型生成出了因子设计所需的全部续写文本。",
+     "en": "The locally-run model generated all the continuation texts needed for the factorial design."
+    },
+    "evidence": {
+     "zh": "本地运行的 mistralai/Mistral-7B-Instruct-v0.3 模型，产出了原计划的全部 48 个输出。",
+     "en": "The locally-run model mistralai/Mistral-7B-Instruct-v0.3 produced all 48 planned outputs."
+    },
+    "tools": {
+     "zh": "这一步是通过运行 experiment.py 脚本的排期作业完成的。",
+     "en": "This step was carried out as a scheduled job running the experiment.py script."
+    }
+   }
   },
   "n032": {
    "id": "n032",
@@ -235,7 +419,21 @@
    "main_risk": "",
    "tools_called": [
     "experiment.py scheduled job"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "用同一个固定的评分模型，把人类续写和模型生成的续写都转换成可以放在同一尺度上比较的惊讶度信号。",
+     "en": "A single, fixed scoring model converts both the human and the model-generated continuations into surprisal signals that can be compared on the same scale."
+    },
+    "evidence": {
+     "zh": "用作评分的模型是 mistralai/Mistral-7B-Instruct-v0.3，输入的是未加包裹文字的原始前缀作为上下文；评分本身使用温度 1，并且只对每段目标续写文本的前至多 768 个 token 进行打分。",
+     "en": "The scoring model used is mistralai/Mistral-7B-Instruct-v0.3, given the raw (un-wrapped) prefix as its context; the scorer itself runs at temperature 1, and it scores only the first up to 768 tokens of each target continuation."
+    },
+    "tools": {
+     "zh": "这一步是通过运行 experiment.py 脚本的排期作业完成的。",
+     "en": "This step was carried out as a scheduled job running the experiment.py script."
+    }
+   }
   },
   "n033": {
    "id": "n033",
@@ -250,7 +448,21 @@
    "main_risk": "",
    "tools_called": [
     "experiment.py scheduled job"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "教师强制（teacher-forced，即按真实文本逐词打分而非让模型自己采样生成）得到的惊讶度信号已经保存下来。",
+     "en": "Teacher-forced surprisal signals (scored against the real text token by token, rather than the model's own sampled output) have been preserved."
+    },
+    "evidence": {
+     "zh": "用 mistralai/Mistral-7B-Instruct-v0.3 作为评分模型，总共产出了 108 条惊讶度信号序列。",
+     "en": "Using mistralai/Mistral-7B-Instruct-v0.3 as the scorer produced a total of 108 surprisal signal sequences."
+    },
+    "tools": {
+     "zh": "这一步是通过运行 experiment.py 脚本的排期作业完成的。",
+     "en": "This step was carried out as a scheduled job running the experiment.py script."
+    }
+   }
   },
   "n037": {
    "id": "n037",
@@ -268,7 +480,21 @@
    "main_risk": [
     "Only a short finite scale range is available."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "一次校准步骤，用来量化标度估计方法本身存在多大的偏差和噪声。",
+     "en": "A calibration step quantifies how much bias and noise the scaling estimators have."
+    },
+    "evidence": {
+     "zh": "这次校准针对每种『信号长度 × 信号类型』的组合，都跑了 100 次重复的合成信号（n=100）。在长度 N=256 的白噪声信号上，H 均值为 0.5053050833307848（标准差 0.07487353325745648），S 均值为 0.4739982952873186（标准差 0.2317043267047882）——两者都接近理论预期的 0.5，但 S 的波动明显更大；拟合优度为 H_r2 均值 0.985074066149002（标准差 0.010678218583337734），S_r2 均值 0.9742625123229725（标准差 0.04365756114831053）。在 N=256 的随机游走信号上，H 均值为 1.463710039590703（标准差 0.14824355727979413），S 均值为 1.4583403776172765（标准差 0.16079536312295709）——两者都接近理论预期的 1.5；拟合优度为 H_r2 均值 0.990264783120163（标准差 0.008870840341162959），S_r2 均值 0.9990565493480696（标准差 0.0015791546246853568）。在更长的 N=512 白噪声信号上，H 均值为 0.49678559075666884（标准差 0.04779135264244678），S 均值为 0.4328975504904827（标准差 0.15351316547001476），拟合优度为 H_r2 均值 0.9888272197713799（标准差 0.00720220933475617），S_r2 均值 0.9807984306979419（标准差 0.02494504103157278）——也就是说，即便信号变长，S 的偏差和噪声也没有明显减小。在 N=512 的随机游走信号上，H 均值为 1.4787011815826256（标准差 0.09106545435058194），S 均值为 1.4718265373750778（标准差 0.13084867738100786），拟合优度为 H_r2 均值 0.9951749228211321（标准差 0.0046850337502572035），S_r2 均值 0.9991314698004125（标准差 0.0008949820917812294）。",
+     "en": "This calibration ran 100 replicate synthetic signals (n=100) for each combination of signal length and signal type. At length N=256, white-noise signals gave H mean 0.5053050833307848 (SD 0.07487353325745648) and S mean 0.4739982952873186 (SD 0.2317043267047882) — both near the expected 0.5, though S was noisier; fit quality was H_r2 mean 0.985074066149002 (SD 0.010678218583337734) and S_r2 mean 0.9742625123229725 (SD 0.04365756114831053). At N=256, random-walk signals gave H mean 1.463710039590703 (SD 0.14824355727979413) and S mean 1.4583403776172765 (SD 0.16079536312295709) — both near the expected 1.5; fit quality was H_r2 mean 0.990264783120163 (SD 0.008870840341162959) and S_r2 mean 0.9990565493480696 (SD 0.0015791546246853568). At the longer length N=512, white-noise signals gave H mean 0.49678559075666884 (SD 0.04779135264244678) and S mean 0.4328975504904827 (SD 0.15351316547001476), with fit quality H_r2 mean 0.9888272197713799 (SD 0.00720220933475617) and S_r2 mean 0.9807984306979419 (SD 0.02494504103157278) — so S's bias and noise did not shrink much even with the longer signal. At N=512, random-walk signals gave H mean 1.4787011815826256 (SD 0.09106545435058194) and S mean 1.4718265373750778 (SD 0.13084867738100786), with fit quality H_r2 mean 0.9951749228211321 (SD 0.0046850337502572035) and S_r2 mean 0.9991314698004125 (SD 0.0008949820917812294)."
+    },
+    "risk": {
+     "zh": "用于拟合标度指数的尺度范围较短且有限，这会限制估计结果的可靠程度。",
+     "en": "Only a short, finite range of scales is available for fitting the scaling exponent, which limits how reliable the estimate can be."
+    }
+   }
   },
   "n052": {
    "id": "n052",
@@ -289,7 +515,21 @@
     "results/run_complete.json",
     "results/software.json",
     "budget_status.py"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "恢复后的 GPU 作业顺利完成，并产出了基于真实语言数据的实际测量结果。",
+     "en": "The recovered GPU run completed successfully and produced real measurements on actual language data."
+    },
+    "evidence": {
+     "zh": "集群作业 1503038 以返回码 0（成功）结束，运行耗时 1584.94 秒，使用了四块 NVIDIA A10 GPU。该作业产出了 48 条 GPT-3.5 生成的续写、48 条 Mistral 生成的续写，以及 12 条人类续写，合计打分出 108 条惊讶度信号。加载 Gemma 模型时报出了 OSError，因此这次作业没有生成或打分任何 Gemma 的续写。本次作业结束后，累计花费达到 2.7437215 美元。",
+     "en": "Cluster job 1503038 finished with return code 0 (success), took 1584.94 seconds to run, and used four NVIDIA A10 GPUs. It produced 48 GPT-3.5-generated continuations, 48 Mistral-generated continuations, and the 12 human continuations, giving 108 scored surprisal signals in total. Loading the Gemma model threw an OSError, so no Gemma continuations were generated or scored in this run. After this job, cumulative budget usage stood at USD 2.7437215."
+    },
+    "tools": {
+     "zh": "使用 cluster_job.py wait 等待作业完成，随后查看了 results/run_complete.json 和 results/software.json，并用 budget_status.py 查了预算情况。",
+     "en": "Used cluster_job.py wait to wait for the job, then checked results/run_complete.json and results/software.json, and checked the budget with budget_status.py."
+    }
+   }
   },
   "n054": {
    "id": "n054",
@@ -306,7 +546,21 @@
    "main_risk": [
     "Exploratory unadjusted intervals; a single scorer and 12 articles."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "在续写长度为 512 个 token 时，GPT-3.5 用标准提示词生成的续写，其 H 值低于配对的人类续写。",
+     "en": "At a continuation length of 512 tokens, GPT-3.5's standard-prompt continuations show lower H than the matched human continuations."
+    },
+    "evidence": {
+     "zh": "在采样温度为 0.2 时，GPT-3.5 与配对人类续写之间 H 值的差异（模型减人类）为 -0.05596，bootstrap 置信区间为 [-0.08247, -0.02894]，基于 n=12 对配对文章——该区间不包含零。在温度 1.2 时，同样的对比为 -0.06375，置信区间为 [-0.09794, -0.02759]，n=12——同样不包含零。相对地，对于另一个标度指标 S，所有模型与人类的对比，其置信区间都包含零，说明在 S 上没有发现有统计支持的差异。",
+     "en": "At sampling temperature 0.2, the paired difference in H between GPT-3.5 and the matching human continuation (model minus human) was -0.05596, with a bootstrap confidence interval of [-0.08247, -0.02894] across n=12 matched articles — an interval that excludes zero. At temperature 1.2, the same contrast was -0.06375, with confidence interval [-0.09794, -0.02759], n=12 — also excluding zero. In contrast, for the other scaling measure S, every model-vs-human contrast's confidence interval includes zero, meaning no statistically supported difference was found for S."
+    },
+    "risk": {
+     "zh": "这些置信区间是探索性的，没有做多重比较校正，而且只基于一个评分模型和 12 篇文章。",
+     "en": "These are exploratory confidence intervals with no correction for multiple comparisons, based on just one scoring model and only 12 articles."
+    }
+   }
   },
   "n055": {
    "id": "n055",
@@ -322,7 +576,21 @@
    "main_risk": [
     "S is global profile wavelet scaling, not pointwise Holder exponent."
    ],
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "『人类文本在这些标度指标上落在一个狭窄范围内』这个前提，至少在这批样本里，其实取决于用的是哪种估计方法（S 还是 H）。",
+     "en": "The idea that human texts fall in a narrow range on these scaling measures turns out to depend on which estimator (S vs H) is used, at least in this sample."
+    },
+    "evidence": {
+     "zh": "在 512 个 token 长度下，这 12 条人类续写的 H 值范围很窄，最小 0.469，最大 0.595；而 S 值的范围则宽得多，从 0.001 到 0.762。对 512-token 白噪声信号的校准检查显示（S 均值 0.433，标准差 0.154），S 估计方法本身在这个有限尺度下就存在偏差和相当大的波动，这让人怀疑人类文本 S 值的宽范围到底是真实的语言结构差异，还是估计方法自身的噪声。",
+     "en": "Across the 12 human continuations at 512 tokens, H ranged narrowly from a minimum of 0.469 to a maximum of 0.595, while S ranged much more widely, from 0.001 to 0.762. The calibration check on 512-token white-noise signals (S mean 0.433, SD 0.154) shows that the S estimator itself has both bias and considerable variability at this finite scale, which calls into question whether that wide range in human S values reflects real linguistic structure or just estimator noise."
+    },
+    "risk": {
+     "zh": "S 是基于小波方法、从信号整体（全局）轮廓算出来的标度指标，并不是经过验证的逐点 Hölder 指数。",
+     "en": "S is a wavelet-based scaling measure computed from the signal's overall (global) profile, not a validated pointwise Holder exponent."
+    }
+   }
   },
   "n056": {
    "id": "n056",
@@ -337,7 +605,21 @@
     "Binned distribution dependence and a paired mean effect are different hypotheses."
    ],
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "对 Mistral 而言，温度设置携带了关于续写文本落在哪个 H 分箱（bin）里的信息，尽管 H 的均值是否发生了明确的偏移还没能确定下来。",
+     "en": "For Mistral, the temperature setting carries information about which H bin a continuation falls into, even though there isn't a clearly resolved shift in the mean H value."
+    },
+    "evidence": {
+     "zh": "在 512 个 token 长度下，针对 Mistral，温度条件与分箱后的 H 值之间的互信息为 0.1164 nats，置换检验（permutation test）得到的 p 值为 0.00399——这是一个具有统计显著性的关联。但如果直接看不同温度条件下 H 均值的差异（而不是分箱分布），对比值为 +0.02873，置信区间为 [-0.00630, 0.06479]，该区间包含零。",
+     "en": "At 512 tokens, the mutual information between the temperature condition and the binned H value for Mistral is 0.1164 nats, with a permutation-test p-value of 0.00399 — a statistically significant association. But looking directly at the mean H difference between temperature conditions (rather than the binned distribution), the contrast is +0.02873 with a confidence interval of [-0.00630, 0.06479], which includes zero."
+    },
+    "lessons": {
+     "zh": "通过分箱比较分布得出『两个变量存在统计依赖关系』，和得出『配对均值发生了偏移』，是两种不同的结论——二者可能并不一致，需要分开看待，不能混为一谈。",
+     "en": "Finding that two variables are statistically dependent when you bin and compare their distributions is a different claim from finding a shift in the paired mean — the two can disagree, and need to be kept distinct."
+    }
+   }
   },
   "n061": {
    "id": "n061",
@@ -350,7 +632,17 @@
    "main_risk": "",
    "tools_called": [
     "experiment.py scheduled job"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "改变 GPT-3.5 的采样温度和提示词写法，可能会改变其惊讶度信号的标度行为。",
+     "en": "Changing GPT-3.5's sampling temperature and the prompt wording may alter the scaling behavior of its surprisal signal."
+    },
+    "tools": {
+     "zh": "这一步是通过运行 experiment.py 脚本的排期作业完成的。",
+     "en": "This step was carried out as a scheduled job running the experiment.py script."
+    }
+   }
   },
   "n062": {
    "id": "n062",
@@ -366,7 +658,21 @@
    "main_risk": "",
    "tools_called": [
     "experiment.py scheduled job"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "调用 API 确实生成出了真实的续写文本。",
+     "en": "Calling the API actually produced real generated continuations."
+    },
+    "evidence": {
+     "zh": "原计划的 48 个输出全部顺利完成。这一次调用 API 的花费为 0.0 美元。",
+     "en": "All 48 of the planned 48 outputs were completed successfully. This time the API calls cost USD 0.0."
+    },
+    "tools": {
+     "zh": "这一步是通过运行 experiment.py 脚本的排期作业完成的。",
+     "en": "This step was carried out as a scheduled job running the experiment.py script."
+    }
+   }
   },
   "n068": {
    "id": "n068",
@@ -381,7 +687,21 @@
    "main_risk": "",
    "tools_called": [
     "experiment.py scheduled job"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "本地运行的模型生成出了因子设计所需的全部续写文本。",
+     "en": "The locally-run model generated all the continuation texts needed for the factorial design."
+    },
+    "evidence": {
+     "zh": "本地运行的 google/gemma-2b 模型，产出了全部 48 个计划输出（这一次成功了，此前 Gemma 曾加载失败）。",
+     "en": "The locally-run model google/gemma-2b produced all 48 planned outputs (succeeding this time, after the earlier Gemma load failure)."
+    },
+    "tools": {
+     "zh": "这一步是通过运行 experiment.py 脚本的排期作业完成的。",
+     "en": "This step was carried out as a scheduled job running the experiment.py script."
+    }
+   }
   },
   "n070": {
    "id": "n070",
@@ -396,7 +716,21 @@
    "main_risk": "",
    "tools_called": [
     "experiment.py scheduled job"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "教师强制（teacher-forced，即按真实文本逐词打分而非让模型自己采样生成）得到的惊讶度信号已经保存下来。",
+     "en": "Teacher-forced surprisal signals (scored against the real text token by token, rather than the model's own sampled output) have been preserved."
+    },
+    "evidence": {
+     "zh": "用 google/gemma-2b 作为评分模型，总共产出了 156 条惊讶度信号序列（这次也包含了 Gemma 自己生成的续写）。",
+     "en": "Using google/gemma-2b as the scorer produced a total of 156 surprisal signal sequences (now including the Gemma-generated continuations as well)."
+    },
+    "tools": {
+     "zh": "这一步是通过运行 experiment.py 脚本的排期作业完成的。",
+     "en": "This step was carried out as a scheduled job running the experiment.py script."
+    }
+   }
   },
   "n072": {
    "id": "n072",
@@ -411,7 +745,21 @@
    "main_risk": "",
    "tools_called": [
     "experiment.py scheduled job"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "教师强制（teacher-forced，即按真实文本逐词打分而非让模型自己采样生成）得到的惊讶度信号已经保存下来。",
+     "en": "Teacher-forced surprisal signals (scored against the real text token by token, rather than the model's own sampled output) have been preserved."
+    },
+    "evidence": {
+     "zh": "再次用 mistralai/Mistral-7B-Instruct-v0.3 作为评分模型，由于现在也纳入了 Gemma 的续写文本，总共产出了 156 条惊讶度信号序列（此前 Gemma 还未成功时是 108 条）。",
+     "en": "Using mistralai/Mistral-7B-Instruct-v0.3 as the scorer again produced a total of 156 surprisal signal sequences, now that Gemma's continuations are included too (up from 108 before Gemma succeeded)."
+    },
+    "tools": {
+     "zh": "这一步是通过运行 experiment.py 脚本的排期作业完成的。",
+     "en": "This step was carried out as a scheduled job running the experiment.py script."
+    }
+   }
   },
   "n005__hyp": {
    "id": "n005__hyp",
@@ -422,7 +770,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "换用不同的模型、调整采样温度，或改变提示词的写法，是否会使两个标度指标 S 和 H（相对于配对的人类续写文本）发生偏移？",
+     "en": "Do changes in which model is used, the sampling temperature, or the prompt wording shift the two scaling measures S and H, relative to the paired human-written continuations?"
+    }
+   }
   },
   "n012__hyp": {
    "id": "n012__hyp",
@@ -433,7 +787,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "即便目前没有可用的 GPU 分配资源来跑正式实验，一个小规模的人工合成信号测试也能暴露出标度指数估计方法在实现上的问题（bug）。",
+     "en": "A small-scale synthetic test can reveal bugs in how the scaling estimator is implemented, even when there's no GPU allocation available to run the real experiment."
+    }
+   }
   },
   "n013__hyp": {
    "id": "n013__hyp",
@@ -444,7 +804,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "这次合成信号的测试结果，用来检验标度指数估计方法在只有短而有限的尺度范围可用时，能否正确恢复出信号本来的标度规律。",
+     "en": "The synthetic test results check whether the scaling-exponent estimator can correctly recover known scaling behavior when only a short, finite range of scales is available."
+    }
+   }
   },
   "n014__hyp": {
    "id": "n014__hyp",
@@ -455,7 +821,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "预先指定好的这批文章子集，其生成用的前缀文本与人类续写内容的开头在字面上是完全精确对齐的。",
+     "en": "The pre-specified subset of articles has an exact, literal match between the generation prefix and the start of the human continuation."
+    }
+   }
   },
   "n015__hyp": {
    "id": "n015__hyp",
@@ -466,7 +838,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "已经搭建好了一套可复现的因子设计实验，以及与之配套的匹配打分分析代码。",
+     "en": "A reproducible factorial-design experiment, plus the matched-score analysis code for it, have been built."
+    }
+   }
   },
   "n022__hyp": {
    "id": "n022__hyp",
@@ -477,7 +855,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "存储问题修复之后，应该可以用已经准备好的那套实验设置，再跑一次有追踪记录的作业。",
+     "en": "Now that storage has been fixed, it should be possible to run another tracked job using the same experimental settings that were already prepared."
+    }
+   }
   },
   "n025__hyp": {
    "id": "n025__hyp",
@@ -488,7 +872,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "基础设施问题修好之后，补跑之前一直缺失的那次端到端语言实验。",
+     "en": "Now that the infrastructure problem is fixed, run the end-to-end language experiment that was still missing."
+    }
+   }
   },
   "n027__hyp": {
    "id": "n027__hyp",
@@ -499,7 +889,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "人类撰写的续写内容，与用作生成前缀的文本在字面上完全对得上。",
+     "en": "The human-written continuations line up exactly with the text used as the generation prefix."
+    }
+   }
   },
   "n029__hyp": {
    "id": "n029__hyp",
@@ -510,7 +906,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "调用 API 确实生成出了真实的续写文本。",
+     "en": "Calling the API actually produced real generated continuations."
+    }
+   }
   },
   "n031__hyp": {
    "id": "n031__hyp",
@@ -521,7 +923,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "本地运行的模型生成出了因子设计所需的全部续写文本。",
+     "en": "The locally-run model generated all the continuation texts needed for the factorial design."
+    }
+   }
   },
   "n033__hyp": {
    "id": "n033__hyp",
@@ -532,7 +940,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "教师强制（teacher-forced，即按真实文本逐词打分而非让模型自己采样生成）得到的惊讶度信号已经保存下来。",
+     "en": "Teacher-forced surprisal signals (scored against the real text token by token, rather than the model's own sampled output) have been preserved."
+    }
+   }
   },
   "n037__hyp": {
    "id": "n037__hyp",
@@ -543,7 +957,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "一次校准步骤，用来量化标度估计方法本身存在多大的偏差和噪声。",
+     "en": "A calibration step quantifies how much bias and noise the scaling estimators have."
+    }
+   }
   },
   "n052__hyp": {
    "id": "n052__hyp",
@@ -554,7 +974,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "恢复后的 GPU 作业顺利完成，并产出了基于真实语言数据的实际测量结果。",
+     "en": "The recovered GPU run completed successfully and produced real measurements on actual language data."
+    }
+   }
   },
   "n054__hyp": {
    "id": "n054__hyp",
@@ -565,7 +991,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "在续写长度为 512 个 token 时，GPT-3.5 用标准提示词生成的续写，其 H 值低于配对的人类续写。",
+     "en": "At a continuation length of 512 tokens, GPT-3.5's standard-prompt continuations show lower H than the matched human continuations."
+    }
+   }
   },
   "n055__hyp": {
    "id": "n055__hyp",
@@ -576,7 +1008,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "『人类文本在这些标度指标上落在一个狭窄范围内』这个前提，至少在这批样本里，其实取决于用的是哪种估计方法（S 还是 H）。",
+     "en": "The idea that human texts fall in a narrow range on these scaling measures turns out to depend on which estimator (S vs H) is used, at least in this sample."
+    }
+   }
   },
   "n056__hyp": {
    "id": "n056__hyp",
@@ -587,7 +1025,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "对 Mistral 而言，温度设置携带了关于续写文本落在哪个 H 分箱（bin）里的信息，尽管 H 的均值是否发生了明确的偏移还没能确定下来。",
+     "en": "For Mistral, the temperature setting carries information about which H bin a continuation falls into, even though there isn't a clearly resolved shift in the mean H value."
+    }
+   }
   }
  }
 }
