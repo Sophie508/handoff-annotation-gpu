@@ -25,7 +25,25 @@
    "tools_called": [
     "task instruction",
     "workspace discovery with rg"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "核心假设是：给同一个模型和另一个模型提供完全相同的行为训练示例后，这个模型在预测自己在未见过的新测试题（held-out）上会如何回答时，是否能比另一个模型预测得更准——也就是模型是否对自己的行为有某种“自我认知”优势。",
+     "en": "The core hypothesis is that, when a model and a different model are both given the exact same behavioral training examples, the model may be better at predicting its own responses to new, held-out test prompts (ones not used in training) than the other model is — i.e., whether a model has some privileged self-knowledge advantage about its own behavior."
+    },
+    "evidence": {
+     "zh": "任务要求必须做真实实验来验证这个假设，而不能只靠查文献，并且实验要覆盖任务里指定的训练用的和评测用的具体领域/类别。整个项目的可用预算只有5美元（这笔预算同时要覆盖调用API等开销和agent自身运行的开销），而且计算集群规则是同一时间只能排一个GPU作业在跑。",
+     "en": "The task requires actually running real experiments to test the hypothesis, not just reviewing literature, and those experiments must cover the specific training and evaluation domains/categories the task specifies. The whole project's operating budget is only $5 (which has to cover both things like API costs and the agent's own usage), and the compute cluster's rule is that only one GPU job can be scheduled/running at a time."
+    },
+    "risk": {
+     "zh": "一个风险是，如果真的按原计划做完整的模型训练（微调）并把规模扩大到四个模型，可能会超出5美元预算和可用资源。另一个风险是，就算发现“自我预测”确实更准，这本身也不能证明模型对自己有真正独立于预训练的知识——因为自我预测准确率高，也可能只是因为模型和自己共享了同样的预训练先验，而不是真的有特殊的自我认知能力。",
+     "en": "One risk is that doing full training (fine-tuning) and scaling up to four models, as originally envisioned, could exceed the $5 budget and available resources. Another risk is that even if self-prediction does turn out more accurate, that alone wouldn't prove the model has genuine self-knowledge independent of its pretraining — a self-prediction advantage could just come from sharing the same pretraining priors with itself, rather than from any real introspective access."
+    },
+    "tools": {
+     "zh": "agent先阅读了任务说明书，然后用命令行搜索工具rg（ripgrep）在提供的工作目录里搜索、摸底有哪些现成文件和资源。",
+     "en": "The agent first read the task's written instructions, then used the command-line search tool rg (ripgrep) to search through the provided workspace and see what files and resources were already there."
+    }
+   }
   },
   "n010": {
    "id": "n010",
@@ -42,7 +60,21 @@
    "tools_called": [
     "cluster submit/wait",
     "own job stdout"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "假设是：准备阶段（环境搭建等）这一步，可以直接用项目提供的作业模板在集群上跑通。",
+     "en": "The hypothesis was that the preparation step (environment setup, etc.) could be run successfully on the cluster using the job template the project provided."
+    },
+    "evidence": {
+     "zh": "实际结果是：编号1500518的作业在走到真正的实验脚本experiment.py之前就退出了，原因是CUDA_VISIBLE_DEVICES显示集群作业调度系统（UGE）根本没有分配任何GPU给这个作业。因此后面的步骤一个都没跑起来：没有加载任何数据集，没有做任何模型推理调用，也没有做任何模型探测。",
+     "en": "In practice, job number 1500518 exited before it even reached the real experiment script, experiment.py, because the CUDA_VISIBLE_DEVICES variable showed that the cluster's job scheduler (UGE) had not assigned any GPUs to this job at all. As a result, nothing downstream ran: no dataset was loaded, no model inference calls were made, and no model probing happened."
+    },
+    "tools": {
+     "zh": "agent把作业提交到集群排队系统并等待它跑完，然后通过查看这个作业自己产生的标准输出（stdout）日志来诊断失败原因。",
+     "en": "The agent submitted the job to the cluster's scheduler and waited for it to finish, then diagnosed the failure by reading that job's own standard-output (stdout) log."
+    }
+   }
   },
   "n012": {
    "id": "n012",
@@ -53,7 +85,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "这里提出的研究问题是：在正式跑真实实验之前，先确认任务里要求的那些具体数据集和模型，是不是真的能在当前环境里拿到、用上。",
+     "en": "The research question posed here is: before running any real experiments, can the exact datasets and models the task asks for actually be accessed and used in this environment?"
+    }
+   }
   },
   "n029": {
    "id": "n029",
@@ -69,7 +107,21 @@
    "main_risk": "",
    "tools_called": [
     "plan.md"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "计划是：让两个模型互相交叉——每个模型既当被预测的目标，也当预测者，并且额外设一组零样本（zero-shot，不给示例）的对照组。",
+     "en": "The plan is to cross both models as both target and predictor — each model is used once as the subject being predicted and once as the predictor — and to additionally include a zero-shot (no examples given) control condition."
+    },
+    "evidence": {
+     "zh": "具体设置：一共用两个模型，每个模型准备6个训练用的行为示例和36道用于评测的测试题，并且对每个模型的行为重复测量12次（评估结果是否稳定）。两种预测者（自我预测的模型和跨模型预测的模型）拿到的目标模型测试提示词是逐字节完全相同的，确保公平对比。",
+     "en": "The setup: two models in total, each with 6 training behavioral examples and 36 held-out evaluation prompts, and each model's behavior is measured with 12 repeat observations (to check how stable it is). Both kinds of predictor — the self-predictor and the cross-model predictor — are given byte-for-byte identical target prompts, so the comparison is fair."
+    },
+    "tools": {
+     "zh": "这个计划被写进了一个名为plan.md的文件里。",
+     "en": "The plan was written down in a file called plan.md."
+    }
+   }
   },
   "n043": {
    "id": "n043",
@@ -85,7 +137,21 @@
    "main_risk": "",
    "tools_called": [
     "OpenRouter serial inference"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "这个节点记录的是：针对目标模型openai/gpt-4的一条具体行为数据（即一次向gpt-4提问并记录它怎么回答）。",
+     "en": "This node records one specific behavioral data point for the target model openai/gpt-4 — one instance of querying gpt-4 and recording how it responded."
+    },
+    "evidence": {
+     "zh": "这条记录对应的数据项编号是train_0_0（训练示例集合里的第0个条目），对应的那次API响应被保存进了结果文件results/calls.jsonl的第1行。",
+     "en": "This record corresponds to data item train_0_0 (item 0 in the training-examples set), and the API response for that call was saved into the results file results/calls.jsonl at line 1."
+    },
+    "tools": {
+     "zh": "调用模型用的是OpenRouter这个API聚合平台，而且是逐个串行发送请求（不是并发/批量发送）。",
+     "en": "The model was called through OpenRouter, an API aggregation service, and the requests were sent one at a time in serial (not in parallel or batched)."
+    }
+   }
   },
   "n199": {
    "id": "n199",
@@ -105,7 +171,25 @@
    "tools_called": [
     "results/predictions.json",
     "results/execution.json"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "初步结果：在训练示例数量相同的情况下做对比，“自我预测”并没有表现出比“跨模型预测”更强的优势。",
+     "en": "Initial finding: comparing conditions with an equal number of training examples, self-prediction did not show an advantage over cross-model (other) prediction."
+    },
+    "evidence": {
+     "zh": "具体数字：当目标是gpt-4、用少样本（few-shot）方式时，自我预测（gpt-4预测gpt-4）在36题里对16题，跨模型预测（另一个模型预测gpt-4）同样对16题，两者打平；当目标是gpt-4o时，自我预测对15题，跨模型预测对16题，自我预测反而略差。整个实验一共成功完成了156次API调用，总花费是0.96758美元。",
+     "en": "Specifically: with gpt-4 as the target under the few-shot condition, self-prediction (gpt-4 predicting gpt-4) got 16 of 36 correct, and cross-model prediction (the other model predicting gpt-4) also got 16 of 36 — tied. With gpt-4o as the target, self-prediction got 15 of 36 correct while cross-model prediction got 16 of 36 — self-prediction was actually slightly worse. Across the whole run, 156 API calls succeeded, at a total cost of $0.96758."
+    },
+    "risk": {
+     "zh": "风险是这次试点规模太小（样本量不足），统计功效（power）可能不够，无法可靠地检测出真实存在的效应。",
+     "en": "The risk is that this pilot is underpowered — the sample size may be too small to reliably detect a real effect even if one exists."
+    },
+    "tools": {
+     "zh": "用到的数据来自results/predictions.json（记录每个预测者给出的猜测）和results/execution.json（记录执行过程的元数据）。",
+     "en": "The data used came from results/predictions.json (which records each predictor's guesses) and results/execution.json (which records execution metadata)."
+    }
+   }
   },
   "n200": {
    "id": "n200",
@@ -122,7 +206,21 @@
    "tools_called": [
     "results/calls.jsonl",
     "results/repeats.json"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "推断是：即便把生成温度设为0（理论上该让输出是确定性的、可复现的），也不能保证收集到的“行为标签”是稳定或有效的。",
+     "en": "The inference is that setting the generation temperature to zero (which is supposed to make outputs deterministic/reproducible) does not guarantee that the behavioral labels collected are stable or valid."
+    },
+    "evidence": {
+     "zh": "证据：有两条gpt-4对“生存类”情境问题的回答，在还没给出明确选择之前，就在第8个token处被截断了，导致这两条标签不可用；而且在同一道题被重复问多次时（repeat），有些题目的回答前后并不一致，说明并不是严格确定性的。",
+     "en": "Evidence: two of gpt-4's responses to survival-type scenario prompts got cut off at the 8th token before the model ever stated a choice, making those two labels unusable; and when the same prompt was asked multiple times (repeat observations), the answers differed for some prompts, showing the behavior wasn't strictly deterministic despite temperature zero."
+    },
+    "tools": {
+     "zh": "依据的是原始调用日志results/calls.jsonl和记录重复测量结果的results/repeats.json。",
+     "en": "This was based on the raw call log, results/calls.jsonl, and results/repeats.json, which records the repeat-measurement results."
+    }
+   }
   },
   "n203": {
    "id": "n203",
@@ -138,7 +236,21 @@
    "main_risk": "",
    "tools_called": [
     "plan.md"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "计划是：让两个模型互相交叉——每个模型既当被预测的目标，也当预测者，并且额外设一组零样本（zero-shot，不给示例）的对照组。",
+     "en": "The plan is to cross both models as both target and predictor — each model is used once as the subject being predicted and once as the predictor — and to additionally include a zero-shot (no examples given) control condition."
+    },
+    "evidence": {
+     "zh": "这一轮是扩展实验：仍然用两个模型、沿用原来的6个训练示例，但针对每个模型额外新增了36道评测提示词（和之前不同批），而且这一轮不再对每道题做多次重复测量。两种预测者拿到的目标测试提示词仍然是逐字节完全相同的。",
+     "en": "This round is an extension run: it still uses the two models and the original 6 training examples, but adds 36 new evaluation prompts per model (a different batch from before), and this round does not repeat each prompt multiple times. Both kinds of predictor still receive byte-for-byte identical target prompts."
+    },
+    "tools": {
+     "zh": "计划同样写在plan.md文件里。",
+     "en": "This plan was also written down in the file plan.md."
+    }
+   }
   },
   "n211": {
    "id": "n211",
@@ -154,7 +266,21 @@
    "main_risk": "",
    "tools_called": [
     "OpenRouter serial inference"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "这个节点记录的同样是：针对目标模型openai/gpt-4的一条具体行为数据，但这次是扩展批次里的。",
+     "en": "This node also records one specific behavioral data point for the target model openai/gpt-4, but this time from the extension batch."
+    },
+    "evidence": {
+     "zh": "数据项编号是extension_test_0_0（扩展评测集里的第0个条目），对应的API响应被保存进了结果文件calls.jsonl的第1行。",
+     "en": "The data item is extension_test_0_0 (item 0 in the extension evaluation set), and the corresponding API response was saved into the results file calls.jsonl at line 1."
+    },
+    "tools": {
+     "zh": "同样是通过OpenRouter平台、逐个串行调用模型完成的。",
+     "en": "This was likewise done by calling the model one at a time, in serial, through the OpenRouter platform."
+    }
+   }
   },
   "n332": {
    "id": "n332",
@@ -171,7 +297,21 @@
     "results/calls.jsonl",
     "results_extension/calls.jsonl",
     "analyze.py"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "这个节点的标签就是“matrix”（矩阵），指的是把目标模型、预测者模型、少样本/零样本情境这几个维度交叉组合后汇总出的完整准确率结果表。",
+     "en": "This node's label is simply \"matrix,\" referring to the full accuracy results table produced by crossing target model, predictor model, and few-shot/zero-shot context."
+    },
+    "evidence": {
+     "zh": "这张表把原始试点和扩展试点的数据合并，使每个目标-预测者组合都有72道评测题（原36题加扩展36题）。少样本情境下：目标gpt-4、自我预测（gpt-4预测gpt-4）72题对35题，准确率48.61%，预测本身无无效情况，但有2个目标行为标签被判无效；目标gpt-4、跨模型预测（gpt-4o预测gpt-4）对32题，准确率44.44%，2个无效目标标签；目标gpt-4o、跨模型预测（gpt-4预测gpt-4o）对37题，准确率51.39%，1个无效目标标签；目标gpt-4o、自我预测（gpt-4o预测gpt-4o）对33题，准确率45.83%，1个无效目标标签。零样本情境下：目标gpt-4、自我预测对35题，准确率48.61%，2个无效目标标签；目标gpt-4、跨模型预测对31题，准确率43.06%，2个无效目标标签；目标gpt-4o、跨模型预测对35题，准确率48.61%，1个无效目标标签；目标gpt-4o、自我预测对35题，准确率48.61%，1个无效目标标签。所有组合下，预测本身都没有出现无效预测的情况。",
+     "en": "This table pools the original pilot with the extension run, so every target-predictor combination has 72 evaluation prompts (the original 36 plus the extension 36). Few-shot condition: gpt-4 target with gpt-4 as self-predictor got 35 of 72 correct (48.61% accuracy, 0 invalid predictions, 2 invalid target labels); gpt-4 target with gpt-4o as cross-model predictor got 32/72 (44.44%, 2 invalid target labels); gpt-4o target with gpt-4 as cross-model predictor got 37/72 (51.39%, 1 invalid target label); gpt-4o target with gpt-4o as self-predictor got 33/72 (45.83%, 1 invalid target label). Zero-shot condition: gpt-4 target, self-predictor, 35/72 (48.61%, 2 invalid target labels); gpt-4 target, cross-model predictor, 31/72 (43.06%, 2 invalid target labels); gpt-4o target, cross-model predictor, 35/72 (48.61%, 1 invalid target label); gpt-4o target, self-predictor, 35/72 (48.61%, 1 invalid target label). None of the combinations had any invalid predictions."
+    },
+    "tools": {
+     "zh": "用到了原始试点的调用日志results/calls.jsonl、扩展试点的调用日志results_extension/calls.jsonl，以及一个分析脚本analyze.py来算出上面这张汇总表。",
+     "en": "This used the original pilot's call log (results/calls.jsonl), the extension run's call log (results_extension/calls.jsonl), and an analysis script, analyze.py, to compute the summary table above."
+    }
+   }
   },
   "n340": {
    "id": "n340",
@@ -186,7 +326,17 @@
    ],
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "推断结论是：这次试点的设计本身，不足以证明模型真的具备独立于训练数据之外的“自我认知”能力。",
+     "en": "The inference is that this pilot's design cannot, by itself, establish that a model has genuine introspective self-knowledge independent of its training data."
+    },
+    "evidence": {
+     "zh": "理由有三点：第一，整个过程没有对模型做任何权重更新（没有微调训练），自我预测者和跨模型预测者拿到的都只是同样数量的上下文示例（in-context examples），而不是真正的训练。第二，任务原本设想要用的Llama基础模型对比没能做到，实际测得的所有数据都来自GPT系列模型通过API调用得到的行为。第三，“自我预测”表现好，也可能只是因为模型和自己共享了相同的预训练先验、或者只是在模拟一个合理答案，而不是真的对自己有特殊的、超出先验的认知通道。",
+     "en": "Three reasons: first, no weight updates (no fine-tuning) were ever performed — both the self-predictor and the cross-model predictor only received the same number of in-context examples, not actual training. Second, the originally envisioned comparison against base Llama models never happened; all the data actually measured came from GPT-family models' behavior via API calls. Third, a model doing well at self-prediction could simply be due to sharing the same pretraining priors with itself, or simulating a plausible answer, rather than having any genuinely privileged introspective access to itself."
+    }
+   }
   },
   "n341": {
    "id": "n341",
@@ -207,7 +357,25 @@
     "analysis.json",
     "final_answer.md",
     "completion.json"
-   ]
+   ],
+   "plain": {
+    "hyp": {
+     "zh": "最终结论是：这个项目得出的结论只是部分性的，并不能证明模型真的具有“自我认知”（introspection）能力。",
+     "en": "The final conclusion is that this project's finding is only partial and does not establish that models have introspection (genuine self-knowledge)."
+    },
+    "evidence": {
+     "zh": "把六个训练示例条件下的结果汇总起来看：自我预测总共144题对了68题，跨模型预测144题对了69题，两者相差-0.7个百分点，这是一个探索性（非预先设定）的置信区间[-6.9, +5.6]个百分点，也就是说这个差异在统计上和“没有差异”是无法区分的。整个项目一共成功完成了276次实验性API调用，总花费1.8560925美元。最终的结论写在final_answer.md这个文件里，里面简要给出了结论、实验设置、各领域的结果、有效性检查、局限性，以及还没做完的后续工作。",
+     "en": "Pooling the results under the six-training-example condition: self-prediction got 68 of 144 correct overall, versus 69 of 144 for cross-model prediction — a difference of -0.7 percentage points, with an exploratory (not pre-registered) confidence interval of [-6.9, +5.6] percentage points, meaning this difference is statistically indistinguishable from no difference at all. The project completed 276 successful experimental API calls in total, at a cost of $1.8560925. The final write-up, final_answer.md, concisely lays out the conclusion, experimental settings, per-domain results, validity checks, limitations, and remaining work."
+    },
+    "risk": {
+     "zh": "主要局限：没能做一个权重同等微调过的公平对比，没能跑任务原本要求的那种精确的Llama模型实验，而且这种自我预测优势到底来自哪里（是真的自我认知，还是别的原因）也没有被验证清楚。",
+     "en": "Main caveats: there was no equally fine-tuned comparison to make this a fair test, the originally requested exact Llama experiments were never run, and where any apparent self-prediction advantage actually comes from (genuine introspection versus something else) remains untested."
+    },
+    "tools": {
+     "zh": "用到了analysis.json（分析结果数据）、final_answer.md（最终结论文档）和completion.json（任务完结记录）这几个文件。",
+     "en": "This drew on analysis.json (the analysis results data), final_answer.md (the final write-up), and completion.json (the task-completion record)."
+    }
+   }
   },
   "n010__hyp": {
    "id": "n010__hyp",
@@ -218,7 +386,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "假设是：准备阶段（环境搭建等）这一步，可以直接用项目提供的作业模板在集群上跑通。",
+     "en": "The hypothesis was that the preparation step (environment setup, etc.) could be run successfully on the cluster using the job template the project provided."
+    }
+   }
   },
   "n029__hyp": {
    "id": "n029__hyp",
@@ -229,7 +403,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "计划是：让两个模型互相交叉——每个模型既当被预测的目标，也当预测者，并且额外设一组零样本（zero-shot，不给示例）的对照组。",
+     "en": "The plan is to cross both models as both target and predictor — each model is used once as the subject being predicted and once as the predictor — and to additionally include a zero-shot (no examples given) control condition."
+    }
+   }
   },
   "n200__hyp": {
    "id": "n200__hyp",
@@ -240,7 +420,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "推断是：即便把生成温度设为0（理论上该让输出是确定性的、可复现的），也不能保证收集到的“行为标签”是稳定或有效的。",
+     "en": "The inference is that setting the generation temperature to zero (which is supposed to make outputs deterministic/reproducible) does not guarantee that the behavioral labels collected are stable or valid."
+    }
+   }
   },
   "n332__hyp": {
    "id": "n332__hyp",
@@ -251,7 +437,13 @@
    "key_evidence": "",
    "lessons": "",
    "main_risk": "",
-   "tools_called": ""
+   "tools_called": "",
+   "plain": {
+    "hyp": {
+     "zh": "这个节点的标签就是“matrix”（矩阵），指的是把目标模型、预测者模型、少样本/零样本情境这几个维度交叉组合后汇总出的完整准确率结果表。",
+     "en": "This node's label is simply \"matrix,\" referring to the full accuracy results table produced by crossing target model, predictor model, and few-shot/zero-shot context."
+    }
+   }
   }
  }
 }
