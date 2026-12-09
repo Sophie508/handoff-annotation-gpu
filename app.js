@@ -806,8 +806,6 @@ function renderNode() {
   }
   host.append(el('div', { class: 'qtitle' }, T('q_research')));
   host.append(el('h2', {}, tree.question || tree.task));
-  host.append(el('div', { class: 'nodemeta' },
-    `${(INDEX.datasets[item.dataset] || {}).name || ('Dataset ' + item.dataset)} · ${tree.subject_model} · ${tree.task} · node ${node.id}`));
 
   // Whole tree up to this frontier; the current node's continuation is masked
   // (ex-ante). Click any node to read that branch's hypothesis / evidence.
