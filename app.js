@@ -37,7 +37,6 @@ const UI = {
     flip_multi:'⚠ 出现了多次来回翻转，导出时会标出来',
     pair_q:'更想先看哪个方向的结果？',
     q_research:'研究问题', q_chain:'从根节点到这里的路径', q_ctx:'路径上前面的节点',
-    q_tree:'整棵探索树（深色实心环标出当前要判断的节点；它之后的分支已隐藏。颜色代表节点类型，见下方图例。点任意节点看该分支内容）',
     q_cur:'当前节点', q_cand:'候选的下一步', q_ask:'你会怎么判断这个节点？',
     q_pick:'你会让它接下来做哪一步？（选一个）',
     l_cont:'继续', l_stop:'停止', l_esc:'交给人',
@@ -100,7 +99,6 @@ const UI = {
     flip_multi:'⚠ multiple switches back and forth; this is flagged in the export',
     pair_q:'Which direction would you rather see results from first?',
     q_research:'Research question', q_chain:'Path from the root to here',
-    q_tree:'Full exploration tree (a solid dark ring marks the node you are judging; its continuation is hidden. Color shows node type — see the legend below. Click any node to read that branch).',
     q_ctx:'Earlier nodes on the path', q_cur:'Current node', q_cand:'Candidate next step',
     q_pick:'Which next step would you take? (pick one)',
     q_ask:'What is your call on this node?',
@@ -823,7 +821,6 @@ function renderNode() {
 
   // Whole tree up to this frontier; the current node's continuation is masked
   // (ex-ante). Click any node to read that branch's hypothesis / evidence.
-  host.append(el('div', { class: 'fieldlabel' }, T('q_tree')));
   const cardLabel = el('div', { class: 'fieldlabel', style: 'margin-top:16px' }, T('q_cur'));
   const card = el('div', { class: 'card' }, ...fieldsFor(node));
   host.append(renderTreeDiagram(tree, node.id, picked => {
