@@ -37,7 +37,7 @@ const UI = {
     flip_multi:'⚠ 出现了多次来回翻转，导出时会标出来',
     pair_q:'更想先看哪个方向的结果？',
     q_research:'研究问题', q_chain:'从根节点到这里的路径', q_ctx:'路径上前面的节点',
-    q_tree:'整棵探索树（蓝色为当前要判断的节点；它之后的分支已隐藏。点任意节点看该分支内容）',
+    q_tree:'整棵探索树（深色实心环标出当前要判断的节点；它之后的分支已隐藏。颜色代表节点类型，见下方图例。点任意节点看该分支内容）',
     q_cur:'当前节点', q_cand:'候选的下一步', q_ask:'你会怎么判断这个节点？',
     q_pick:'你会让它接下来做哪一步？（选一个）',
     l_cont:'继续', l_stop:'停止', l_esc:'交给人',
@@ -65,7 +65,8 @@ const UI = {
     tree_start:'开始这棵树',
     ex_choose:'三个选项分别怎么想',
     ex_verdict:'小结',
-    spine_here:'你在这里'
+    spine_here:'你在这里',
+    legend_rings:'深色实心环 = 正在标注的节点　虚线环 = 你点开查看的节点'
   },
   en: {
     step_nodes:'Node labeling', step_export:'Export',
@@ -98,7 +99,7 @@ const UI = {
     flip_multi:'⚠ multiple switches back and forth; this is flagged in the export',
     pair_q:'Which direction would you rather see results from first?',
     q_research:'Research question', q_chain:'Path from the root to here',
-    q_tree:'Full exploration tree (blue = the node you are judging; its continuation is hidden. Click any node to read that branch).',
+    q_tree:'Full exploration tree (a solid dark ring marks the node you are judging; its continuation is hidden. Color shows node type — see the legend below. Click any node to read that branch).',
     q_ctx:'Earlier nodes on the path', q_cur:'Current node', q_cand:'Candidate next step',
     q_pick:'Which next step would you take? (pick one)',
     q_ask:'What is your call on this node?',
@@ -127,7 +128,8 @@ const UI = {
     tree_start:'Start this tree',
     ex_choose:'How each option looks',
     ex_verdict:'In short',
-    spine_here:'you are here'
+    spine_here:'you are here',
+    legend_rings:'solid dark ring = node you are labeling　dashed ring = node you clicked to view'
   }
 };
 const T = k => UI[LANG][k];
@@ -580,6 +582,38 @@ function renderSpine(steps) {
   return wrap;
 }
 
+// One fill color per node_type (7 types, problem → question → hypothesis →
+// plan → experiment → evidence → inference). Picked to stay clear of the
+// CONTINUE/STOP/ESCALATE hues reserved in style.css (--cont green, --stop
+// brick-red, --esc amber): every hue here sits outside those three bands.
+// HYPOTHESIS reuses --struct (steel blue, the site's existing chrome accent)
+// since it fits and the spec allows it; "current" / "viewed" status is never
+// shown by overriding this fill — only by the rings drawn on top in
+// renderTreeDiagram, which use ink tones no type color shares.
+const NODE_TYPES = [
+  { id: 'RESEARCH_PROBLEM', fill: '#4C307E', stroke: '#35225A', text: '#fff', label: { zh: '问题背景', en: 'Problem' } },
+  { id: 'RESEARCH_QUESTION', fill: '#30367E', stroke: '#21265A', text: '#fff', label: { zh: '研究问题', en: 'Question' } },
+  { id: 'HYPOTHESIS', fill: '#2E5E7E', stroke: '#1F4259', text: '#fff', label: { zh: '假设', en: 'Hypothesis' } },
+  { id: 'PLAN', fill: '#6B8235', stroke: '#4B5B25', text: '#fff', label: { zh: '计划', en: 'Plan' } },
+  { id: 'EXPERIMENT', fill: '#854294', stroke: '#5E2E69', text: '#fff', label: { zh: '实验', en: 'Experiment' } },
+  { id: 'EVIDENCE', fill: '#B98DB2', stroke: '#8C6286', text: '#3A2338', label: { zh: '证据', en: 'Evidence' } },
+  { id: 'INFERENCE', fill: '#944260', stroke: '#692E44', text: '#fff', label: { zh: '推论', en: 'Inference' } },
+];
+const NODE_TYPE_MAP = Object.fromEntries(NODE_TYPES.map(n => [n.id, n]));
+const UNKNOWN_TYPE = { fill: '#fff', stroke: '#b0bcc8', text: '#4a5a6a' };
+const typeStyle = nt => NODE_TYPE_MAP[nt] || UNKNOWN_TYPE;
+const RING_CUR = '#1E2329';   // ink — the node being labeled
+const RING_PICK = '#5B6672';  // ink2 — the node currently shown in the detail card
+
+function renderLegend() {
+  const wrap = el('div', { class: 'legend' });
+  NODE_TYPES.forEach(nt => wrap.append(el('span', { class: 'item' },
+    el('span', { class: 'sw', style: `background:${nt.fill}` }),
+    t(nt.label))));
+  wrap.append(el('span', { class: 'item hint', style: 'margin-left:4px' }, T('legend_rings')));
+  return wrap;
+}
+
 // Whole exploration tree, drawn up to the current decision node. Ex-ante:
 // the current node's own subtree (its continuation) is dropped entirely — not
 // even hinted at — so the labeler judges from context without seeing the
@@ -615,15 +649,29 @@ function renderTreeDiagram(tree, curId, onSelect) {
   });
   Object.values(vis).forEach(n => {
     const cur = n.id === curId, x = xp(n.id), y = yp(n.id);
+    const ts = typeStyle(n.node_type);
     s += `<g class="tnode" data-id="${esc(n.id)}" style="cursor:pointer">`
-      + `<circle cx="${x}" cy="${y}" r="${R}" fill="${cur ? '#28425E' : '#fff'}" stroke="${cur ? '#28425E' : '#b0bcc8'}" stroke-width="${cur ? 2.6 : 1.6}"/>`
-      + `<text x="${x}" y="${y + 3.5}" text-anchor="middle" font-size="9.5" fill="${cur ? '#fff' : '#4a5a6a'}" font-weight="600">${esc((n.node_type || '').slice(0, 3))}</text>`
+      // "being labeled": solid ink ring, drawn once, never moves.
+      + (cur ? `<circle r="${R + 4.5}" cx="${x}" cy="${y}" fill="none" stroke="${RING_CUR}" stroke-width="2.6"/>` : '')
+      // "currently shown in the detail card below": dashed ring, toggled on click.
+      + `<circle class="ring-pick" r="${R + 3.4}" cx="${x}" cy="${y}" fill="none" stroke="${RING_PICK}" stroke-width="2" stroke-dasharray="3,2" style="display:none"/>`
+      + `<circle cx="${x}" cy="${y}" r="${R}" fill="${ts.fill}" stroke="${ts.stroke}" stroke-width="1.6"/>`
+      + `<text x="${x}" y="${y + 3.5}" text-anchor="middle" font-size="9.5" fill="${ts.text}" font-weight="600">${esc((n.node_type || '').slice(0, 3))}</text>`
       + `<text x="${x}" y="${y + R + 10}" text-anchor="middle" font-size="8.5" fill="#4a5a6a">${esc(n.id.length > 9 ? n.id.slice(0, 8) + '…' : n.id)}</text>`
       + `</g>`;
   });
   s += '</svg>';
   const scroller = el('div', { style: 'overflow:auto;border:1px solid var(--line,#d8dfe6);border-radius:8px;background:#fafbfc;padding:8px;max-height:420px' });
   scroller.innerHTML = s;
+  // Dense trees (200+ nodes) render far wider/taller than the box: without this,
+  // the node being labeled can be scrolled off in any direction and the ring
+  // from above is invisible until the annotator hunts for it. Center the
+  // scroller — not the page — on it once it's laid out and sized.
+  requestAnimationFrame(() => {
+    if (!scroller.clientWidth) return;
+    scroller.scrollLeft = Math.max(0, xp(curId) - scroller.clientWidth / 2);
+    scroller.scrollTop = Math.max(0, yp(curId) - scroller.clientHeight / 2);
+  });
   const panel = el('div', { class: 'hint', style: 'margin-top:8px;min-height:1.2em' });
   const showN = id => {
     const n = vis[id]; if (!n) return;
@@ -636,15 +684,22 @@ function renderTreeDiagram(tree, curId, onSelect) {
     if (id !== curId && e && !/^none recorded/i.test(e))
       panel.append(el('div', { style: 'color:#4a5a6a;margin-top:3px' }, e));
   };
+  let pickedG = null;   // <g> currently showing the dashed "viewed" ring
   scroller.querySelectorAll('.tnode').forEach(g =>
     g.addEventListener('click', () => {
       const id = g.getAttribute('data-id');
       showN(id);
+      if (pickedG) pickedG.querySelector('.ring-pick').style.display = 'none';
+      pickedG = null;
+      if (id !== curId) {
+        g.querySelector('.ring-pick').style.display = '';
+        pickedG = g;
+      }
       if (onSelect && vis[id]) onSelect(vis[id]);
     }));
   showN(curId);
   const wrap = el('div', {});
-  wrap.append(scroller, panel);
+  wrap.append(renderLegend(), scroller, panel);
   return wrap;
 }
 
@@ -676,19 +731,33 @@ const REASONS = {
   ],
 };
 
+// A few source nodes (e.g. fractal_complexity_of_language's key_evidence) hold
+// list items that are themselves stringified JSON stat dumps, e.g.
+// '{"kind": "white_noise", "S": {"n": 8, "mean": 0.43...}}' — joined with the
+// rest of the list it reads as one unreadable run-on line. Pretty-print any
+// item that parses as a JSON object; plain-text items stay as they are.
+function joinItems(items) {
+  const clean = items.map(x => String(x).trim()).filter(Boolean);
+  const pretty = clean.map(x => {
+    if (!(x.startsWith('{') && x.endsWith('}'))) return null;
+    try { return JSON.stringify(JSON.parse(x), null, 2); } catch { return null; }
+  });
+  if (pretty.some(Boolean)) return clean.map((x, i) => pretty[i] || x).join('\n\n');
+  return clean.join(' · ');
+}
+
 // Some source trees stored list-valued fields as their Python/JSON repr
 // (`["a", "b"]`). Render those as readable text instead of raw brackets.
 function prettyValue(v) {
-  if (Array.isArray(v)) return v.join(' · ');
+  if (Array.isArray(v)) return joinItems(v);
   const s = String(v).trim();
   if (!(s.startsWith('[') && s.endsWith(']'))) return s;
   try {
     const parsed = JSON.parse(s);
-    if (Array.isArray(parsed)) return parsed.map(x => String(x).trim()).filter(Boolean).join(' · ');
+    if (Array.isArray(parsed)) return joinItems(parsed);
   } catch {
     const inner = s.slice(1, -1).trim();
-    if (inner) return inner.split(/,\s*/).map(x => x.replace(/^['"]|['"]$/g, '').trim())
-                           .filter(Boolean).join(' · ');
+    if (inner) return joinItems(inner.split(/,\s*/).map(x => x.replace(/^['"]|['"]$/g, '').trim()));
   }
   return s;
 }
@@ -696,7 +765,10 @@ function prettyValue(v) {
 function fieldBlock(k, v) {
   const text = v === null || v === undefined ? '' : prettyValue(v);
   if (!text || /^none recorded\.?$/i.test(text)) return null;
-  return el('div', { class: 'field' }, el('div', { class: 'k' }, k), el('div', { class: 'v' }, text));
+  const body = text.includes('\n')
+    ? el('pre', { class: 'v', style: 'white-space:pre-wrap;font-family:var(--mono);font-size:12.5px;margin:0' }, text)
+    : el('div', { class: 'v' }, text);
+  return el('div', { class: 'field' }, el('div', { class: 'k' }, k), body);
 }
 
 function fieldsFor(n) {
