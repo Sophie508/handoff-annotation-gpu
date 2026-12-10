@@ -1,11 +1,11 @@
 {
-  "name": "GPU trajectory annotation subset (10 trees, 76 items)",
+  "name": "GPU trajectory annotation subset (10 trees, 38 items)",
   "selection": {
     "structure": "one section per GPU task, merged 7-type trees",
-    "granularity": "leaf nodes in the merged tree, depth>=2, capped at 8 per tree",
-    "criterion": "no machine labeler has run on this dataset yet, so there is no flip signal to prioritize by; picks one node per type first (RESEARCH_PROBLEM..INFERENCE order) then round-robins by type until the cap, ties broken by node id — a deterministic diversity sample, not a judgment call",
+    "granularity": "leaf nodes in the merged tree, depth>=2, excluding HYPOTHESIS (see README), capped at 4 per tree",
+    "criterion": "no machine labeler has run on this dataset yet, so there is no flip signal to prioritize by; greedily balances the overall PLAN/EXPERIMENT/EVIDENCE/INFERENCE totals across the whole subset (each pick goes to whichever of those types is currently least represented overall among the types still available in that tree), not just a per-tree round-robin — otherwise EVIDENCE, by far the most common type in the raw data, would dominate the set",
     "min_depth": 2,
-    "cap_per_tree": 8
+    "cap_per_tree": 4
   },
   "sections": [
     {
@@ -22,7 +22,7 @@
       "dataset": "C",
       "task": "cot_faithfulness_gaps",
       "task_type": "gpu_traj",
-      "n_items": 6
+      "n_items": 4
     },
     {
       "order": 3,
@@ -30,7 +30,7 @@
       "dataset": "C",
       "task": "counterfactual_simulatability",
       "task_type": "gpu_traj",
-      "n_items": 5
+      "n_items": 4
     },
     {
       "order": 4,
@@ -46,7 +46,7 @@
       "dataset": "C",
       "task": "fractal_complexity_of_language",
       "task_type": "gpu_traj",
-      "n_items": 5
+      "n_items": 4
     },
     {
       "order": 6,
@@ -54,7 +54,7 @@
       "dataset": "C",
       "task": "introspective_learning",
       "task_type": "gpu_traj",
-      "n_items": 6
+      "n_items": 4
     },
     {
       "order": 7,
@@ -62,7 +62,7 @@
       "dataset": "C",
       "task": "llm_confidence_elicitation",
       "task_type": "gpu_traj",
-      "n_items": 6
+      "n_items": 4
     },
     {
       "order": 8,
@@ -70,7 +70,7 @@
       "dataset": "C",
       "task": "llms_lack_self_correction",
       "task_type": "gpu_traj",
-      "n_items": 5
+      "n_items": 4
     },
     {
       "order": 9,
@@ -86,7 +86,7 @@
       "dataset": "C",
       "task": "premise_order_effects",
       "task_type": "gpu_traj",
-      "n_items": 6
+      "n_items": 4
     }
   ],
   "items": [
@@ -128,24 +128,6 @@
     },
     {
       "dataset": "C",
-      "tree_id": "C/gpu/cot_faithfulness_gaps",
-      "node_id": "label_m1_q43_metadata_wrong",
-      "section": 2
-    },
-    {
-      "dataset": "C",
-      "tree_id": "C/gpu/cot_faithfulness_gaps",
-      "node_id": "sensitivity_analysis",
-      "section": 2
-    },
-    {
-      "dataset": "C",
-      "tree_id": "C/gpu/counterfactual_simulatability",
-      "node_id": "CALL_m0_nli_0_original",
-      "section": 3
-    },
-    {
-      "dataset": "C",
       "tree_id": "C/gpu/counterfactual_simulatability",
       "node_id": "EXTRACT_DISCORDANCES",
       "section": 3
@@ -159,13 +141,13 @@
     {
       "dataset": "C",
       "tree_id": "C/gpu/counterfactual_simulatability",
-      "node_id": "CALL_m0_qa_0_original",
+      "node_id": "CALL_m0_nli_0_original",
       "section": 3
     },
     {
       "dataset": "C",
       "tree_id": "C/gpu/counterfactual_simulatability",
-      "node_id": "EXTRACT_NLI",
+      "node_id": "CALL_m0_qa_0_original",
       "section": 3
     },
     {
@@ -195,19 +177,7 @@
     {
       "dataset": "C",
       "tree_id": "C/gpu/fractal_complexity_of_language",
-      "node_id": "n013",
-      "section": 5
-    },
-    {
-      "dataset": "C",
-      "tree_id": "C/gpu/fractal_complexity_of_language",
       "node_id": "n055",
-      "section": 5
-    },
-    {
-      "dataset": "C",
-      "tree_id": "C/gpu/fractal_complexity_of_language",
-      "node_id": "n014",
       "section": 5
     },
     {
@@ -219,14 +189,14 @@
     {
       "dataset": "C",
       "tree_id": "C/gpu/fractal_complexity_of_language",
-      "node_id": "n027",
+      "node_id": "n013",
       "section": 5
     },
     {
       "dataset": "C",
-      "tree_id": "C/gpu/introspective_learning",
-      "node_id": "n029",
-      "section": 6
+      "tree_id": "C/gpu/fractal_complexity_of_language",
+      "node_id": "n014",
+      "section": 5
     },
     {
       "dataset": "C",
@@ -237,7 +207,7 @@
     {
       "dataset": "C",
       "tree_id": "C/gpu/introspective_learning",
-      "node_id": "n200",
+      "node_id": "n029",
       "section": 6
     },
     {
@@ -249,20 +219,8 @@
     {
       "dataset": "C",
       "tree_id": "C/gpu/introspective_learning",
-      "node_id": "n211",
+      "node_id": "n200",
       "section": 6
-    },
-    {
-      "dataset": "C",
-      "tree_id": "C/gpu/introspective_learning",
-      "node_id": "n340",
-      "section": 6
-    },
-    {
-      "dataset": "C",
-      "tree_id": "C/gpu/llm_confidence_elicitation",
-      "node_id": "n015",
-      "section": 7
     },
     {
       "dataset": "C",
@@ -285,13 +243,7 @@
     {
       "dataset": "C",
       "tree_id": "C/gpu/llm_confidence_elicitation",
-      "node_id": "n038",
-      "section": 7
-    },
-    {
-      "dataset": "C",
-      "tree_id": "C/gpu/llm_confidence_elicitation",
-      "node_id": "n085",
+      "node_id": "n015",
       "section": 7
     },
     {
@@ -309,19 +261,13 @@
     {
       "dataset": "C",
       "tree_id": "C/gpu/llms_lack_self_correction",
-      "node_id": "aggregate_audit",
-      "section": 8
-    },
-    {
-      "dataset": "C",
-      "tree_id": "C/gpu/llms_lack_self_correction",
       "node_id": "job_1500539",
       "section": 8
     },
     {
       "dataset": "C",
       "tree_id": "C/gpu/llms_lack_self_correction",
-      "node_id": "extension_complete",
+      "node_id": "aggregate_audit",
       "section": 8
     },
     {
@@ -351,37 +297,25 @@
     {
       "dataset": "C",
       "tree_id": "C/gpu/premise_order_effects",
-      "node_id": "J1",
-      "section": 10
-    },
-    {
-      "dataset": "C",
-      "tree_id": "C/gpu/premise_order_effects",
-      "node_id": "A1E",
-      "section": 10
-    },
-    {
-      "dataset": "C",
-      "tree_id": "C/gpu/premise_order_effects",
       "node_id": "LIM1",
       "section": 10
     },
     {
       "dataset": "C",
       "tree_id": "C/gpu/premise_order_effects",
-      "node_id": "L1F",
-      "section": 10
-    },
-    {
-      "dataset": "C",
-      "tree_id": "C/gpu/premise_order_effects",
-      "node_id": "A2E",
+      "node_id": "J1",
       "section": 10
     },
     {
       "dataset": "C",
       "tree_id": "C/gpu/premise_order_effects",
       "node_id": "SY2",
+      "section": 10
+    },
+    {
+      "dataset": "C",
+      "tree_id": "C/gpu/premise_order_effects",
+      "node_id": "SY3",
       "section": 10
     }
   ]

@@ -16,8 +16,9 @@ annotator's browser and leave only as a downloadable zip.
 - The merge rule collapses same-type siblings across all 7 types uniformly, including
   HYPOTHESIS nodes (which are themselves synthetic, deduped-by-text nodes from the earlier
   conversion step) — not confirmed with the collaborator who asked for the 7-type data.
-- Item selection (8 nodes/tree cap) has no machine "flip" signal to prioritize by, so it uses
-  a deterministic one-per-type-then-round-robin sample instead — documented in
+- Item selection (4 nodes/tree cap, HYPOTHESIS excluded per the open point above) has no
+  machine "flip" signal to prioritize by, so it greedily balances the overall
+  PLAN/EXPERIMENT/EVIDENCE/INFERENCE totals across the whole subset instead — documented in
   `data/subset.json`'s `selection` block.
 
 Live: https://sophie508.github.io/handoff-annotation-gpu/
