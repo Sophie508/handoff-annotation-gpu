@@ -38,6 +38,7 @@ const UI = {
     pair_q:'更想先看哪个方向的结果？',
     q_research:'研究问题', q_chain:'从根节点到这里的路径', q_ctx:'路径上前面的节点',
     q_cur:'当前节点', q_cand:'候选的下一步', q_ask:'你会怎么判断这个节点？',
+    panel_overview:'概述：',
     q_pick:'你会让它接下来做哪一步？（选一个）',
     l_cont:'继续', l_stop:'停止', l_esc:'交给人',
     l_cont_s:'这条线继续跑', l_stop_s:'剪掉这条线', l_esc_s:'停下来问人',
@@ -100,6 +101,7 @@ const UI = {
     pair_q:'Which direction would you rather see results from first?',
     q_research:'Research question', q_chain:'Path from the root to here',
     q_ctx:'Earlier nodes on the path', q_cur:'Current node', q_cand:'Candidate next step',
+    panel_overview:'Overview: ',
     q_pick:'Which next step would you take? (pick one)',
     q_ask:'What is your call on this node?',
     l_cont:'Continue', l_stop:'Stop', l_esc:'Human',
@@ -678,11 +680,15 @@ function renderTreeDiagram(tree, curId, onSelect) {
     panel.innerHTML = '';
     panel.append(el('div', { class: 'sid' },
       n.id + (n.node_type ? ' · ' + n.node_type : '') + (id === curId ? ' · ' + T('spine_here') : '')));
-    const h = prettyValue(n.current_hypothesis || '');
-    if (h) panel.append(el('div', {}, h));
-    const e = prettyValue(n.key_evidence || '');
+    // Prefer the plain-language gloss (same one used in the big card below) over
+    // the raw jargon-heavy source text, so this quick-preview panel reads as
+    // easily as the full card does.
+    const h = t(n.plain?.hyp) || prettyValue(n.current_hypothesis || '');
+    if (h) panel.append(el('div', { style: 'margin-top:4px;line-height:1.55' },
+      el('span', { style: 'color:var(--ink2);font-size:11.5px' }, T('panel_overview')), h));
+    const e = t(n.plain?.evidence) || prettyValue(n.key_evidence || '');
     if (id !== curId && e && !/^none recorded/i.test(e))
-      panel.append(el('div', { style: 'color:#4a5a6a;margin-top:3px' }, e));
+      panel.append(el('div', { style: 'color:#4a5a6a;margin-top:5px;line-height:1.55' }, e));
   };
   let pickedG = null;   // <g> currently showing the dashed "viewed" ring
   scroller.querySelectorAll('.tnode').forEach(g =>
