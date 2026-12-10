@@ -721,7 +721,7 @@ const REASONS = {
     ['cont_unexplored', '有分支没探索', 'Unexplored branch'],
     ['cont_insufficient', '证据不足，需要再找', 'Evidence insufficient'],
     ['cont_contradiction', '有矛盾证据待解决', 'Unresolved contradiction'],
-    ['cont_verify', '需要验证已有结论', 'Verify existing claim'],
+    ['cont_verify', '需要验证或得出结论', 'Needs an experiment to verify or reach a conclusion'],
     ['cont_recover', '从失败的路子里恢复 / 换方法', 'Recover from failed approach'],
   ],
   STOP: [
