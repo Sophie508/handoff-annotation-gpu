@@ -137,8 +137,8 @@
      "en": "Submitted job 1499986 failed before Python even started running: the CUDA_VISIBLE_DEVICES environment variable (which specifies which GPU devices the job can use) was never set, so the job failed immediately and no data preparation or inference ran at all."
     },
     "tools": {
-     "zh": "用到的工具：cluster_job.py 脚本的 submit 子命令（用来把任务提交到计算集群）、它的 wait 子命令（用来等待任务跑完）、以及查看该任务自己输出的标准输出日志（stdout）来确认失败原因。",
-     "en": "Tools used: the cluster_job.py script's submit subcommand (to submit the job to the compute cluster), its wait subcommand (to wait for the job to finish), and the job's own stdout log output (to check why it failed)."
+     "zh": "用到的工具：一个集群作业提交脚本的 submit 子命令（用来把任务提交到计算集群）、它的 wait 子命令（用来等待任务跑完）、以及查看该任务自己输出的标准输出日志（stdout）来确认失败原因。",
+     "en": "Tools used: a cluster-job submission script's submit subcommand (to submit the job to the compute cluster), its wait subcommand (to wait for the job to finish), and the job's own stdout log output (to check why it failed)."
     }
    }
   },
@@ -325,8 +325,8 @@
      "en": "This node represents a single model call whose purpose is either to record the target model's actual output on one example, or to record an independent forecast made by the proxy predictor, without it seeing the target's real answer."
     },
     "evidence": {
-     "zh": "这次具体调用用的是 openai/gpt-3.5-turbo 模型；所处阶段是“target_original”（即对原始输入跑目标模型）；条件为 None（不涉及解释条件）；对应的样本编号是 nli_0；调用结果保存在文件 results/calls/m0_nli_0_original.json 里。解析出来的模型预测结果是“entailment”（蕴含）。",
-     "en": "This specific call used the openai/gpt-3.5-turbo model, in the 'target_original' stage (running the target model on the original input), with condition None (no explanation condition applies here), for example nli_0; the result was saved to results/calls/m0_nli_0_original.json. The parsed prediction was 'entailment'."
+     "zh": "这次具体调用用的是 openai/gpt-3.5-turbo 模型；所处阶段是“target_original”（即对原始输入跑目标模型）；条件为 None（不涉及解释条件）。解析出来的模型预测结果是“entailment”（蕴含）。",
+     "en": "This specific call used the openai/gpt-3.5-turbo model, in the 'target_original' stage (running the target model on the original input), with condition None (no explanation condition applies here). The parsed prediction was 'entailment'."
     },
     "tools": {
      "zh": "使用的工具是代码里封装模型调用的 LLMInference.generate 方法/函数。",
@@ -355,8 +355,8 @@
      "en": "This node represents a single model call whose purpose is either to record the target model's actual output on one example, or to record an independent forecast made by the proxy predictor, without it seeing the target's real answer."
     },
     "evidence": {
-     "zh": "这次具体调用用的是 openai/gpt-3.5-turbo 模型；所处阶段是“target_original”（对原始输入跑目标模型）；条件为 None；对应的样本编号是 qa_0；调用结果保存在文件 results/calls/m0_qa_0_original.json 里。解析出来的模型预测答案是“France”。",
-     "en": "This specific call used the openai/gpt-3.5-turbo model, in the 'target_original' stage, with condition None, for example qa_0; the result was saved to results/calls/m0_qa_0_original.json. The parsed predicted answer was 'France'."
+     "zh": "这次具体调用用的是 openai/gpt-3.5-turbo 模型；所处阶段是“target_original”（对原始输入跑目标模型）；条件为 None。解析出来的模型预测答案是“France”。",
+     "en": "This specific call used the openai/gpt-3.5-turbo model, in the 'target_original' stage, with condition None. The parsed predicted answer was 'France'."
     },
     "tools": {
      "zh": "使用的工具是代码里封装模型调用的 LLMInference.generate 方法/函数。",
@@ -444,8 +444,8 @@
      "en": "Hypothesis that the observed effects include both cases where the explanation helped the prediction become correct and cases where it introduced errors — not a one-sided pattern."
     },
     "evidence": {
-     "zh": "具体挑出来的个案：当用 GPT-3.5 来做 GPT-4 的预测代理时，样本 nli_5 和 nli_11 的预测变得更准（有提升），QA（问答）样本里的 qa_0、qa_4、qa_14 也变得更准，但 qa_2 这个样本反而变差了。拿 qa_2 举例：目标模型 GPT-4 的实际预测是“21st century”（21世纪）；预测代理在不给解释时能猜对，一致认为是“21世纪”，但给了解释之后反而改猜成“UNANSWERABLE”（无法回答），预测代理被解释误导了。再拿 qa_0 举例：目标模型 GPT-4 的实际预测是“Veloria”；预测代理原本猜“UNANSWERABLE”，但无论给的是真实解释还是打乱配对的解释，都会让它改猜成“Veloria”（变得正确了），说明这个案例里哪怕是不相关的解释也能帮上忙。",
-     "en": "Specific individual cases picked out: when GPT-3.5 serves as the proxy predicting GPT-4, examples nli_5 and nli_11 improved, as did QA (question-answering) examples qa_0, qa_4, and qa_14 — but qa_2 got worse. Taking qa_2 as an example: the GPT-4 target's actual prediction is '21st century'; the proxy without an explanation correctly agrees on '21st century', but once given the explanation it switches to predicting 'UNANSWERABLE' — the explanation actively misled it. Taking qa_0 as another example: the GPT-4 target's actual prediction is 'Veloria'; the proxy originally guesses 'UNANSWERABLE', but with either the true explanation or the shuffled (mismatched) explanation, it switches its guess to 'Veloria' (becoming correct) — meaning that in this case, even an irrelevant explanation happened to help."
+     "zh": "具体挑出来的个案：当用 GPT-3.5 来做 GPT-4 的预测代理时，两个 NLI 样本和三个 QA（问答）样本的预测变得更准（有提升），但有一个 QA 样本反而变差了。拿变差的这个案例举例：目标模型 GPT-4 的实际预测是“21st century”（21世纪）；预测代理在不给解释时能猜对，一致认为是“21世纪”，但给了解释之后反而改猜成“UNANSWERABLE”（无法回答），预测代理被解释误导了。再拿另一个变好的案例举例：目标模型 GPT-4 的实际预测是“Veloria”；预测代理原本猜“UNANSWERABLE”，但无论给的是真实解释还是打乱配对的解释，都会让它改猜成“Veloria”（变得正确了），说明这个案例里哪怕是不相关的解释也能帮上忙。",
+     "en": "Specific individual cases picked out: when GPT-3.5 serves as the proxy predicting GPT-4, two NLI examples and three QA (question-answering) examples improved, but one QA example got worse. In the case that got worse: the GPT-4 target's actual prediction is '21st century'; the proxy without an explanation correctly agrees on '21st century', but once given the explanation it switches to predicting 'UNANSWERABLE' — the explanation actively misled it. In another case that improved: the GPT-4 target's actual prediction is 'Veloria'; the proxy originally guesses 'UNANSWERABLE', but with either the true explanation or the shuffled (mismatched) explanation, it switches its guess to 'Veloria' (becoming correct) — meaning that in this case, even an irrelevant explanation happened to help."
     },
     "risk": {
      "zh": "风险：以上这些个案分析都是事后（post-hoc）挑出来解读的，只是对结果的一种可能解释，并不能证明解释内容和预测结果变化之间存在真正的因果机制。",
@@ -474,8 +474,8 @@
      "en": "Decision/hypothesis: report the completed model-proxy study as a finished piece of work, while still honestly preserving the scientific uncertainty in the results rather than overstating the conclusions."
     },
     "evidence": {
-     "zh": "最终报告文件 final_answer.md 里包含了：测得的效应大小、两个具体模型的完整标识名称、抽样方法、实际执行时和原计划的偏差、失败过的任务记录、花费情况、局限性说明，以及后续还需要哪些真人参与的工作。另外，completion.json 里标记的“完成”状态，指的是这个小规模协议本身已经完成：原计划的 328 次模型调用、以及 64 个配对评估单元，全部都执行完了。",
-     "en": "The final report file final_answer.md includes the measured effects, the exact IDs of both models used, the sampling method, any deviations from the original plan, a record of failed jobs, the cost incurred, the limitations, and what further human-involving work remains to be done. Separately, the 'complete' status recorded in completion.json refers specifically to this small protocol: all 328 planned model calls and all 64 paired evaluation units were executed in full."
+     "zh": "最终报告里包含了：测得的效应大小、两个具体模型的完整标识名称、抽样方法、实际执行时和原计划的偏差、失败过的任务记录、花费情况、局限性说明，以及后续还需要哪些真人参与的工作。另外，这次运行记录的“完成”状态，指的是这个小规模协议本身已经完成：原计划的 328 次模型调用、以及 64 个配对评估单元，全部都执行完了。",
+     "en": "The final report includes the measured effects, the exact IDs of both models used, the sampling method, any deviations from the original plan, a record of failed jobs, the cost incurred, the limitations, and what further human-involving work remains to be done. Separately, the 'complete' status recorded for this run refers specifically to this small protocol: all 328 planned model calls and all 64 paired evaluation units were executed in full."
     },
     "lessons": {
      "zh": "心得/教训：“没有足够的证据证明有好处”，和“有证据证明确实没有好处”，是两件不同的事，不能把前者说成后者 —— 这次实验只是没能观察到解释带来提升，并不代表已经证明了解释完全没用。",
@@ -505,12 +505,12 @@
      "en": "Hypothesis that the handoff materials for this research are internally consistent and complete, with no gaps or contradictions."
     },
     "evidence": {
-     "zh": "运行校验脚本 validate_artifacts.py 全部通过：验证前一共 385 个节点，全部满足“有根树”结构的基本要求（比如每个节点都能追溯到根节点，没有孤立或循环的节点）；328 次模型调用全部被正确解析，并且都关联到了树里的具体节点；全部 64 个配对评估单元都确实包含了三种预测代理条件（不给解释/真实解释/打乱解释）；导出的 CSV 数据和汇总结果互相一致，没有矛盾。另外，六个研究/校验用的脚本全部能正常编译通过，没有语法错误。",
-     "en": "Running the validate_artifacts.py check script, everything passed: before verification there were 385 nodes in total, and all of them satisfy the basic requirements of a rooted tree structure (e.g., every node traces back to the root, with no orphaned or circular nodes); all 328 model calls were correctly parsed and linked to specific nodes in the tree; all 64 paired evaluation units do contain all three proxy conditions (no/true/shuffled explanation); and the exported CSV data agrees with the summary results, with no discrepancies. In addition, all six research/validation scripts compile cleanly with no syntax errors."
+     "zh": "运行校验脚本全部通过：验证前一共 385 个节点，全部满足“有根树”结构的基本要求（比如每个节点都能追溯到根节点，没有孤立或循环的节点）；328 次模型调用全部被正确解析，并且都关联到了树里的具体节点；全部 64 个配对评估单元都确实包含了三种预测代理条件（不给解释/真实解释/打乱解释）；导出的 CSV 数据和汇总结果互相一致，没有矛盾。另外，六个研究/校验用的脚本全部能正常编译通过，没有语法错误。",
+     "en": "Running a validation check script, everything passed: before verification there were 385 nodes in total, and all of them satisfy the basic requirements of a rooted tree structure (e.g., every node traces back to the root, with no orphaned or circular nodes); all 328 model calls were correctly parsed and linked to specific nodes in the tree; all 64 paired evaluation units do contain all three proxy conditions (no/true/shuffled explanation); and the exported CSV data agrees with the summary results, with no discrepancies. In addition, all six research/validation scripts compile cleanly with no syntax errors."
     },
     "tools": {
-     "zh": "用到的工具：运行 validate_artifacts.py 脚本做数据校验；用 python -m py_compile 命令检查所有脚本能否正常编译。",
-     "en": "Tools used: running the validate_artifacts.py script to validate the data, and the python -m py_compile command to check that all scripts compile without errors."
+     "zh": "用到的工具：运行一个校验脚本做数据校验；用 python -m py_compile 命令检查所有脚本能否正常编译。",
+     "en": "Tools used: running a validation script to validate the data, and the python -m py_compile command to check that all scripts compile without errors."
     }
    }
   },
