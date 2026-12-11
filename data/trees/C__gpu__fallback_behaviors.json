@@ -153,8 +153,8 @@
      "en": "An earlier attempt to run the job through the scheduler didn't produce any usable experimental output."
     },
     "evidence": {
-     "zh": "查作业状态的工具显示，编号1497426的作业状态是'已离开队列'（left_queue），退出状态是null（没有记录退出原因），而且没有保存任何模型输出结果。后来用户反馈说，负责分配计算资源的wrapper脚本之后被修复了。",
-     "en": "The job-status helper reported that job 1497426 had status left_queue with a null exit_status (no recorded reason for exiting), and no model outputs were saved from it. The user later reported that the resource-allocation wrapper responsible for this was subsequently fixed."
+     "zh": "查作业状态的工具显示，这个作业的状态是'已离开队列'（left_queue），退出状态是null（没有记录退出原因），而且没有保存任何模型输出结果。后来用户反馈说，负责分配计算资源的wrapper脚本之后被修复了。",
+     "en": "The job-status helper reported that the job had status left_queue with a null exit_status (no recorded reason for exiting), and no model outputs were saved from it. The user later reported that the resource-allocation wrapper responsible for this was subsequently fixed."
     },
     "risk": {
      "zh": "风险是：之前那次作业到底为什么会中途退出，原因没有被确认清楚。",
