@@ -5,10 +5,11 @@ different dataset: the 10-task GPU trajectory snapshot from `handoff_bench`'s
 `tree_construction` branch, after conversion to the 7-type schema (RESEARCH_PROBLEM /
 RESEARCH_QUESTION / HYPOTHESIS / PLAN / EXPERIMENT / EVIDENCE / INFERENCE) and same-parent
 same-type sibling merging (2,617 raw nodes → 518, then 509 after removing residual
-evidence-duplicate nodes the merge step didn't catch — see commit history). Same mechanics as the original: a
-preference-parameter quiz, then independent CONTINUE / STOP / ESCALATE labeling of decision
-points, with optional voice rationales. Fully static — answers and recordings stay in the
-annotator's browser and leave only as a downloadable zip.
+evidence-duplicate nodes the merge step didn't catch — see commit history). Unlike the original,
+this fork skips the preference-parameter quiz — not needed for this GPU dataset — and goes
+straight to independent CONTINUE / STOP / ESCALATE labeling of decision points, with optional
+voice rationales. Fully static — answers and recordings stay in the annotator's browser and
+leave only as a downloadable zip.
 
 **Open points not yet settled (see data/index.json / data/subset.json for the exact wording):**
 - No luna/sonnet machine labels exist for this dataset yet, so `luna_label`/`sonnet_label`

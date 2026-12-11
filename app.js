@@ -1171,8 +1171,8 @@ async function doExport() {
   zip.file('README.txt',
     'Node-decision annotation export\n' +
     `annotator: ${State.annotatorId} (papers: ${State.annotatorPapers}, level: ${levelFromPapers(State.annotatorPapers)})\nexported: ${results.exported_at}\n\n` +
-    'results.json  full record incl. machine labels and derived parameters\n' +
-    'results.csv   one row per quiz item / node\n' +
+    'results.json  full record incl. machine labels (blank — none yet for this dataset)\n' +
+    'results.csv   one row per node\n' +
     'audio/        recordings; file names appear in the audio_file column\n');
   // recordings: re-encode and ship an index so a clip's file name is not the
   // only clue to which question it answers
