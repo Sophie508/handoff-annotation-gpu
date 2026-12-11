@@ -5859,8 +5859,8 @@
      "en": "While running the extra GPT-4 trials, hold back part of the remaining budget specifically for the final analysis step, rather than spending all of it on running more trials."
     },
     "evidence": {
-     "zh": "查询到的预算状态是：目前已使用3.049812美元，总额度上限是5美元，剩余可用额度是1.9501879999999998美元；按偏保守的方式估算，再跑下一条数据大概要花掉0.6910200000000001美元。",
-     "en": "The budget check shows: $3.049812 used so far, out of a $5 total limit, leaving $1.9501879999999998 remaining; a conservative estimate puts the cost of running one more item at about $0.6910200000000001."
+     "zh": "查询到的预算状态是：目前已使用3.049812美元，总额度上限是5美元，剩余可用额度是1.95美元；按偏保守的方式估算，再跑下一条数据大概要花掉0.691美元。",
+     "en": "The budget check shows: $3.049812 used so far, out of a $5 total limit, leaving $1.95 remaining; a conservative estimate puts the cost of running one more item at about $0.691."
     }
    }
   },
@@ -5958,8 +5958,8 @@
      "en": "Check and verify how many trials have actually been completed so far, how much money has actually been billed, and whether the model outputs are complete and trustworthy."
     },
     "evidence": {
-     "zh": "汇总审计的结果是：总共完成了173个试验，总共产生了692次模型调用；按模型拆分，openai/gpt-3.5-turbo 跑了75个，openai/gpt-3.5-turbo-0613 跑了75个，openai/gpt-4 跑了23个；这些试验实际花费了2.4511050000000014美元；在严格格式评分下，有118次调用被标记为缺少FINAL标记；没有出现任何一次因为超出token长度限制而被截断的情况（token_limit_hits=0）；三个模型/变体共同覆盖到的样本中，GSM8K有8道、CommonsenseQA有8道、HotpotQA有7道题是三者都跑过的。",
-     "en": "The aggregate audit found: 173 trials completed in total, producing 692 model calls altogether; broken down by model, openai/gpt-3.5-turbo ran 75, openai/gpt-3.5-turbo-0613 ran 75, and openai/gpt-4 ran 23; these trials cost a total of $2.4511050000000014; under strict format scoring, 118 calls were flagged as missing the FINAL marker; there were zero cases of a call being cut off by hitting the token length limit (token_limit_hits=0); and across all three model variants, the overlapping common sample covered 8 GSM8K questions, 8 CommonsenseQA questions, and 7 HotpotQA questions."
+     "zh": "汇总审计的结果是：总共完成了173个试验，总共产生了692次模型调用；按模型拆分，openai/gpt-3.5-turbo 跑了75个，openai/gpt-3.5-turbo-0613 跑了75个，openai/gpt-4 跑了23个；这些试验实际花费了2.45美元；在严格格式评分下，有118次调用被标记为缺少FINAL标记；没有出现任何一次因为超出token长度限制而被截断的情况（token_limit_hits=0）；三个模型/变体共同覆盖到的样本中，GSM8K有8道、CommonsenseQA有8道、HotpotQA有7道题是三者都跑过的。",
+     "en": "The aggregate audit found: 173 trials completed in total, producing 692 model calls altogether; broken down by model, openai/gpt-3.5-turbo ran 75, openai/gpt-3.5-turbo-0613 ran 75, and openai/gpt-4 ran 23; these trials cost a total of $2.45; under strict format scoring, 118 calls were flagged as missing the FINAL marker; there were zero cases of a call being cut off by hitting the token length limit (token_limit_hits=0); and across all three model variants, the overlapping common sample covered 8 GSM8K questions, 8 CommonsenseQA questions, and 7 HotpotQA questions."
     },
     "tools": {
      "zh": "这些统计数字来自 api_usage.jsonl（API计费记录）和 results/trials.jsonl（试验结果记录）这两个文件。",
