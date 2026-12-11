@@ -679,7 +679,7 @@ function renderTreeDiagram(tree, curId, onSelect) {
     const n = vis[id]; if (!n) return;
     panel.innerHTML = '';
     panel.append(el('div', { class: 'sid' },
-      n.id + (n.node_type ? ' · ' + n.node_type : '') + (id === curId ? ' · ' + T('spine_here') : '')));
+      [n.node_type, id === curId ? T('spine_here') : null].filter(Boolean).join(' · ')));
     // Prefer the plain-language gloss (same one used in the big card below) over
     // the raw jargon-heavy source text, so this quick-preview panel reads as
     // easily as the full card does.
@@ -830,7 +830,7 @@ function renderNode() {
   const cardLabel = el('div', { class: 'fieldlabel', style: 'margin-top:16px' }, T('q_cur'));
   const card = el('div', { class: 'card' }, ...fieldsFor(node));
   host.append(renderTreeDiagram(tree, node.id, picked => {
-    cardLabel.textContent = picked.id === node.id ? T('q_cur') : T('q_cur') + ' — ' + picked.id;
+    cardLabel.textContent = T('q_cur');
     card.replaceChildren(...fieldsFor(picked).filter(Boolean));
   }));
 

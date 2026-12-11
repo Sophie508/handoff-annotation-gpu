@@ -40,7 +40,7 @@
    "id": "n005",
    "parent": "n000",
    "node_type": "RESEARCH_QUESTION",
-   "status": "complete · 合并了 2 个同父同类节点，代表节点 id=n005",
+   "status": "complete · 合并了 2 个同父同类节点",
    "current_hypothesis": "Do model, temperature, and prompt changes shift S/H relative to paired human continuations?",
    "key_evidence": "",
    "lessons": "",
@@ -57,7 +57,7 @@
    "id": "n008",
    "parent": "n000",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 2 个同父同类节点，代表节点 id=n008",
+   "status": "complete · 合并了 2 个同父同类节点",
    "current_hypothesis": "Prompt wrappers must be removed before matching human continuation.",
    "key_evidence": [
     "First prefix includes a misspelled article-length instruction before the literal article opening."
@@ -80,7 +80,7 @@
    "id": "n010",
    "parent": "n000",
    "node_type": "INFERENCE",
-   "status": "needs_probe · 合并了 4 个同父同类节点，代表节点 id=n010",
+   "status": "needs_probe · 合并了 4 个同父同类节点",
    "current_hypothesis": "The missing allocation environment may be transient.",
    "key_evidence": [
     "First tracked job failed before entry into experiment.py."
@@ -103,7 +103,7 @@
    "id": "n012",
    "parent": "n005",
    "node_type": "INFERENCE",
-   "status": "complete · 合并了 6 个同父同类节点，代表节点 id=n012",
+   "status": "complete · 合并了 6 个同父同类节点",
    "current_hypothesis": "A small synthetic check can expose estimator implementation failures despite unavailable GPU allocation.",
    "key_evidence": [
     "CPU-only sanity check: eight independent Gaussian signals and eight random walks, length 512, seed 20261003."
@@ -168,7 +168,7 @@
    "id": "n014",
    "parent": "n008",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 2 个同父同类节点，代表节点 id=n014",
+   "status": "complete · 合并了 2 个同父同类节点",
    "current_hypothesis": "The prespecified article subset has exact literal prefix-to-human alignment.",
    "key_evidence": [
     "{\"records\": 100, \"unique_originals\": 100, \"selected\": 12, \"excluded_during_selection\": 26, \"data_sha256\": \"bfe73b4fb6e1bd00e9ec514a0bcd67438dda4acc4d3b21a6898340fe41a0e853\"}",
@@ -198,7 +198,7 @@
    "id": "n015",
    "parent": "n005",
    "node_type": "INFERENCE",
-   "status": "complete · 合并了 46 个同父同类节点，代表节点 id=n015",
+   "status": "complete · 合并了 46 个同父同类节点",
    "current_hypothesis": "A reproducible factorial experiment and matched-score analysis are implemented.",
    "key_evidence": [
     "plan.md specifies 12 prefixes x 2 temperatures x 2 prompts per accessible requested model.",
@@ -298,7 +298,7 @@
    "id": "n027",
    "parent": "n015",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 1 个同父同类节点，代表节点 id=n027",
+   "status": "complete · 合并了 1 个同父同类节点",
    "current_hypothesis": "Human continuations align exactly with the generation prefix.",
    "key_evidence": [
     "Selected 12 unique articles; exact literal prefix stripped from human target.",
@@ -328,7 +328,7 @@
    "id": "n028",
    "parent": "n015",
    "node_type": "EXPERIMENT",
-   "status": "active · 合并了 3 个同父同类节点，代表节点 id=n028",
+   "status": "active · 合并了 3 个同父同类节点",
    "current_hypothesis": "GPT-3.5 temperature and prompting may alter signal scaling.",
    "key_evidence": "",
    "lessons": "",
@@ -410,7 +410,7 @@
    "id": "n032",
    "parent": "n005",
    "node_type": "EXPERIMENT",
-   "status": "active · 合并了 4 个同父同类节点，代表节点 id=n032",
+   "status": "active · 合并了 4 个同父同类节点",
    "current_hypothesis": "A fixed scorer transforms human and generated continuations to comparable surprisal signals.",
    "key_evidence": [
     "mistralai/Mistral-7B-Instruct-v0.3; raw prefix context; scorer temperature 1; first up to 768 target tokens."
@@ -439,7 +439,7 @@
    "id": "n033",
    "parent": "n032",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 1 个同父同类节点，代表节点 id=n033",
+   "status": "complete · 合并了 1 个同父同类节点",
    "current_hypothesis": "Teacher-forced surprisal signals are preserved.",
    "key_evidence": [
     "Scorer mistralai/Mistral-7B-Instruct-v0.3 total signals: 108"
@@ -468,7 +468,7 @@
    "id": "n037",
    "parent": "n012",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 1 个同父同类节点，代表节点 id=n037",
+   "status": "complete · 合并了 1 个同父同类节点",
    "current_hypothesis": "Calibration quantifies estimator bias and noise.",
    "key_evidence": [
     "{\"N\": 256, \"kind\": \"white_noise\", \"H\": {\"n\": 100, \"mean\": 0.5053050833307848, \"sd\": 0.07487353325745648}, \"S\": {\"n\": 100, \"mean\": 0.4739982952873186, \"sd\": 0.2317043267047882}, \"H_r2\": {\"n\": 100, \"mean\": 0.985074066149002, \"sd\": 0.010678218583337734}, \"S_r2\": {\"n\": 100, \"mean\": 0.9742625123229725, \"sd\": 0.04365756114831053}}",
@@ -625,7 +625,7 @@
    "id": "n061",
    "parent": "n015",
    "node_type": "EXPERIMENT",
-   "status": "active · 合并了 3 个同父同类节点，代表节点 id=n061",
+   "status": "active · 合并了 3 个同父同类节点",
    "current_hypothesis": "GPT-3.5 temperature and prompting may alter signal scaling.",
    "key_evidence": "",
    "lessons": "",
@@ -765,7 +765,7 @@
    "id": "n005__hyp",
    "parent": "n000",
    "node_type": "HYPOTHESIS",
-   "status": "complete · 合并了 8 个同父同类节点，代表节点 id=n005__hyp",
+   "status": "complete · 合并了 8 个同父同类节点",
    "current_hypothesis": "Do model, temperature, and prompt changes shift S/H relative to paired human continuations?",
    "key_evidence": "",
    "lessons": "",
@@ -782,7 +782,7 @@
    "id": "n012__hyp",
    "parent": "n005",
    "node_type": "HYPOTHESIS",
-   "status": "complete · 合并了 5 个同父同类节点，代表节点 id=n012__hyp",
+   "status": "complete · 合并了 5 个同父同类节点",
    "current_hypothesis": "A small synthetic check can expose estimator implementation failures despite unavailable GPU allocation.",
    "key_evidence": "",
    "lessons": "",
@@ -816,7 +816,7 @@
    "id": "n014__hyp",
    "parent": "n008",
    "node_type": "HYPOTHESIS",
-   "status": "complete · 合并了 2 个同父同类节点，代表节点 id=n014__hyp",
+   "status": "complete · 合并了 2 个同父同类节点",
    "current_hypothesis": "The prespecified article subset has exact literal prefix-to-human alignment.",
    "key_evidence": "",
    "lessons": "",
@@ -833,7 +833,7 @@
    "id": "n015__hyp",
    "parent": "n005",
    "node_type": "HYPOTHESIS",
-   "status": "complete · 合并了 7 个同父同类节点，代表节点 id=n015__hyp",
+   "status": "complete · 合并了 7 个同父同类节点",
    "current_hypothesis": "A reproducible factorial experiment and matched-score analysis are implemented.",
    "key_evidence": "",
    "lessons": "",
@@ -884,7 +884,7 @@
    "id": "n027__hyp",
    "parent": "n015",
    "node_type": "HYPOTHESIS",
-   "status": "complete · 合并了 3 个同父同类节点，代表节点 id=n027__hyp",
+   "status": "complete · 合并了 3 个同父同类节点",
    "current_hypothesis": "Human continuations align exactly with the generation prefix.",
    "key_evidence": "",
    "lessons": "",

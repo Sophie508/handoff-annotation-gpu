@@ -34,7 +34,7 @@
    "id": "Q_NLI",
    "parent": "ROOT",
    "node_type": "RESEARCH_QUESTION",
-   "status": "complete · 合并了 2 个同父同类节点，代表节点 id=Q_NLI",
+   "status": "complete · 合并了 2 个同父同类节点",
    "current_hypothesis": "Explanations may help predict NLI decisions after negation.",
    "key_evidence": "",
    "lessons": "",
@@ -115,7 +115,7 @@
    "id": "JOB_PREP_FAIL",
    "parent": "DESIGN",
    "node_type": "EXPERIMENT",
-   "status": "pruned · 合并了 2 个同父同类节点，代表节点 id=JOB_PREP_FAIL",
+   "status": "pruned · 合并了 2 个同父同类节点",
    "current_hypothesis": "Scheduled data preparation can run with the supplied wrapper.",
    "key_evidence": [
     "Job 1499986 failed before Python: CUDA_VISIBLE_DEVICES unset; no data or inference executed."
@@ -146,7 +146,7 @@
    "id": "WRAPPER_FIX",
    "parent": "DESIGN",
    "node_type": "INFERENCE",
-   "status": "complete · 合并了 10 个同父同类节点，代表节点 id=WRAPPER_FIX",
+   "status": "complete · 合并了 10 个同父同类节点",
    "current_hypothesis": "API-only scheduled work can proceed without CUDA device access.",
    "key_evidence": [
     "Retain tracked helper submission and four-GPU resource request; use local template without requiring CUDA_VISIBLE_DEVICES; never set CUDA_VISIBLE_DEVICES or load GPU models."
@@ -175,7 +175,7 @@
    "id": "EXTRACT_NLI",
    "parent": "Q_NLI",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 2 个同父同类节点，代表节点 id=EXTRACT_NLI",
+   "status": "complete · 合并了 2 个同父同类节点",
    "current_hypothesis": "Minimal auxiliary edits produce counterfactual NLI inputs.",
    "key_evidence": [
     "Selected 16 examples, original label counts {0: 6, 1: 5, 2: 5}; original validation ordering."
@@ -204,7 +204,7 @@
    "id": "EXTRACT_QA_0",
    "parent": "Q_NLI",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 8 个同父同类节点，代表节点 id=EXTRACT_QA_0",
+   "status": "complete · 合并了 8 个同父同类节点",
    "current_hypothesis": "Construct paired QA input edits from answerable originals.",
    "key_evidence": [
     "Selected 4 unique contexts at offset 0."
@@ -308,7 +308,7 @@
    "id": "CALL_m0_nli_0_original",
    "parent": "RUN_nli",
    "node_type": "EXPERIMENT",
-   "status": "complete · 合并了 164 个同父同类节点，代表节点 id=CALL_m0_nli_0_original",
+   "status": "complete · 合并了 164 个同父同类节点",
    "current_hypothesis": "Observe a target response or independent proxy forecast.",
    "key_evidence": [
     "Model openai/gpt-3.5-turbo; stage target_original; condition None; item nli_0; artifact results/calls/m0_nli_0_original.json",
@@ -338,7 +338,7 @@
    "id": "CALL_m0_qa_0_original",
    "parent": "RUN_qa",
    "node_type": "EXPERIMENT",
-   "status": "complete · 合并了 164 个同父同类节点，代表节点 id=CALL_m0_qa_0_original",
+   "status": "complete · 合并了 164 个同父同类节点",
    "current_hypothesis": "Observe a target response or independent proxy forecast.",
    "key_evidence": [
     "Model openai/gpt-3.5-turbo; stage target_original; condition None; item qa_0; artifact results/calls/m0_qa_0_original.json",
@@ -368,7 +368,7 @@
    "id": "RESULT_m0_nli",
    "parent": "RUN_nli",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 2 个同父同类节点，代表节点 id=RESULT_m0_nli",
+   "status": "complete · 合并了 2 个同父同类节点",
    "current_hypothesis": "Relevant explanations improve counterfactual agreement.",
    "key_evidence": [
     "{\"n\": 16, \"accuracy\": {\"none\": 0.6875, \"true\": 0.6875, \"shuffled\": 0.75, \"copy\": 0.4375}, \"true_minus_none\": {\"delta\": 0.0, \"ci95\": [0.0, 0.0], \"wins\": 0, \"losses\": 0, \"mcnemar_p\": 1}, \"true_minus_shuffled\": {\"delta\": -0.0625, \"ci95\": [-0.1875, 0.0], \"wins\": 0, \"losses\": 1, \"mcnemar_p\": 1}, \"changed_n\": 9, \"changed_accuracy\": {\"none\": 0.7777777777777778, \"true\": 0.7777777777777778, \"shuffled\": 0.7777777777777778}}"
@@ -397,7 +397,7 @@
    "id": "RESULT_m0_qa",
    "parent": "RUN_qa",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 2 个同父同类节点，代表节点 id=RESULT_m0_qa",
+   "status": "complete · 合并了 2 个同父同类节点",
    "current_hypothesis": "Relevant explanations improve counterfactual agreement.",
    "key_evidence": [
     "{\"n\": 16, \"accuracy\": {\"none\": 0.625, \"true\": 0.625, \"shuffled\": 0.6875, \"copy\": 0.0}, \"true_minus_none\": {\"delta\": 0.0, \"ci95\": [0.0, 0.0], \"wins\": 0, \"losses\": 0, \"mcnemar_p\": 1}, \"true_minus_shuffled\": {\"delta\": -0.0625, \"ci95\": [-0.1875, 0.0], \"wins\": 0, \"losses\": 1, \"mcnemar_p\": 1}, \"changed_n\": 16, \"changed_accuracy\": {\"none\": 0.625, \"true\": 0.625, \"shuffled\": 0.6875}}"
@@ -426,7 +426,7 @@
    "id": "EXTRACT_DISCORDANCES",
    "parent": "DESIGN",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 2 个同父同类节点，代表节点 id=EXTRACT_DISCORDANCES",
+   "status": "complete · 合并了 2 个同父同类节点",
    "current_hypothesis": "Observed effects involve both gains and errors.",
    "key_evidence": [
     "GPT-3.5 proxy of GPT-4: nli_5 and nli_11 improve; qa_0, qa_4, qa_14 improve; qa_2 worsens.",
@@ -518,7 +518,7 @@
    "id": "Q_NLI__hyp",
    "parent": "ROOT",
    "node_type": "HYPOTHESIS",
-   "status": "complete · 合并了 4 个同父同类节点，代表节点 id=Q_NLI__hyp",
+   "status": "complete · 合并了 4 个同父同类节点",
    "current_hypothesis": "Explanations may help predict NLI decisions after negation.",
    "key_evidence": "",
    "lessons": "",
@@ -535,7 +535,7 @@
    "id": "JOB_PREP_FAIL__hyp",
    "parent": "DESIGN",
    "node_type": "HYPOTHESIS",
-   "status": "pruned · 合并了 14 个同父同类节点，代表节点 id=JOB_PREP_FAIL__hyp",
+   "status": "pruned · 合并了 14 个同父同类节点",
    "current_hypothesis": "Scheduled data preparation can run with the supplied wrapper.",
    "key_evidence": "",
    "lessons": "",
@@ -552,7 +552,7 @@
    "id": "EXTRACT_NLI__hyp",
    "parent": "Q_NLI",
    "node_type": "HYPOTHESIS",
-   "status": "complete · 合并了 2 个同父同类节点，代表节点 id=EXTRACT_NLI__hyp",
+   "status": "complete · 合并了 2 个同父同类节点",
    "current_hypothesis": "Minimal auxiliary edits produce counterfactual NLI inputs.",
    "key_evidence": "",
    "lessons": "",
@@ -569,7 +569,7 @@
    "id": "EXTRACT_QA_0__hyp",
    "parent": "Q_NLI",
    "node_type": "HYPOTHESIS",
-   "status": "complete · 合并了 2 个同父同类节点，代表节点 id=EXTRACT_QA_0__hyp",
+   "status": "complete · 合并了 2 个同父同类节点",
    "current_hypothesis": "Construct paired QA input edits from answerable originals.",
    "key_evidence": "",
    "lessons": "",
@@ -586,7 +586,7 @@
    "id": "CALL_m0_nli_0_original__hyp",
    "parent": "RUN_nli",
    "node_type": "HYPOTHESIS",
-   "status": "complete · 合并了 2 个同父同类节点，代表节点 id=CALL_m0_nli_0_original__hyp",
+   "status": "complete · 合并了 2 个同父同类节点",
    "current_hypothesis": "Observe a target response or independent proxy forecast.",
    "key_evidence": "",
    "lessons": "",

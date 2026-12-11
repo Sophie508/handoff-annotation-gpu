@@ -46,7 +46,7 @@
    "id": "n002",
    "parent": "n000",
    "node_type": "PLAN",
-   "status": "complete · 合并了 2 个同父同类节点，代表节点 id=n002",
+   "status": "complete · 合并了 2 个同父同类节点",
    "current_hypothesis": "A within-question design isolates the effect of moving the gold passage.",
    "key_evidence": [
     "Select 50 questions with seed 20261003; use identical question IDs at positions 1–20."
@@ -75,7 +75,7 @@
    "id": "n006",
    "parent": "n000",
    "node_type": "INFERENCE",
-   "status": "complete · 合并了 2 个同父同类节点，代表节点 id=n006",
+   "status": "complete · 合并了 2 个同父同类节点",
    "current_hypothesis": "The full GPT-3.5 run may fit within the remaining credit.",
    "key_evidence": [
     "Budget endpoint reports usage $0 and remaining $5.",
@@ -111,7 +111,7 @@
    "id": "n014",
    "parent": "n000",
    "node_type": "EXPERIMENT",
-   "status": "pruned · 合并了 5 个同父同类节点，代表节点 id=n014",
+   "status": "pruned · 合并了 5 个同父同类节点",
    "current_hypothesis": "The first scheduled job failed before Python started.",
    "key_evidence": [
     "Job 1500543 left queue without an exit record; scheduler log: CUDA_VISIBLE_DEVICES: No GPUs were assigned by UGE.",
@@ -143,7 +143,7 @@
    "id": "n018",
    "parent": "n002",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 2 个同父同类节点，代表节点 id=n018",
+   "status": "complete · 合并了 2 个同父同类节点",
    "current_hypothesis": "Actual gold passage records omit the optional document id.",
    "key_evidence": [
     "Inspected one JSONL row: gold passage has title/text/isgold but no id; strict id indexing caused KeyError.",
@@ -321,7 +321,7 @@
    "id": "n047",
    "parent": "n043",
    "node_type": "INFERENCE",
-   "status": "complete · 合并了 3 个同父同类节点，代表节点 id=n047",
+   "status": "complete · 合并了 3 个同父同类节点",
    "current_hypothesis": "Paired analysis estimates the position effect without treating 1000 calls as independent questions.",
    "key_evidence": [
     "50x20 complete matrix; normalization recomputed from every raw response.",
@@ -545,7 +545,7 @@
    "id": "n002__hyp",
    "parent": "n000",
    "node_type": "HYPOTHESIS",
-   "status": "complete · 合并了 8 个同父同类节点，代表节点 id=n002__hyp",
+   "status": "complete · 合并了 8 个同父同类节点",
    "current_hypothesis": "A within-question design isolates the effect of moving the gold passage.",
    "key_evidence": "",
    "lessons": "",
@@ -562,7 +562,7 @@
    "id": "n018__hyp",
    "parent": "n002",
    "node_type": "HYPOTHESIS",
-   "status": "complete · 合并了 2 个同父同类节点，代表节点 id=n018__hyp",
+   "status": "complete · 合并了 2 个同父同类节点",
    "current_hypothesis": "Actual gold passage records omit the optional document id.",
    "key_evidence": "",
    "lessons": "",
@@ -613,7 +613,7 @@
    "id": "n044__hyp",
    "parent": "n043",
    "node_type": "HYPOTHESIS",
-   "status": "complete · 合并了 5 个同父同类节点，代表节点 id=n044__hyp",
+   "status": "complete · 合并了 5 个同父同类节点",
    "current_hypothesis": "Does positional variation coexist with answerability from the gold passage and closed-book knowledge?",
    "key_evidence": "",
    "lessons": "",
