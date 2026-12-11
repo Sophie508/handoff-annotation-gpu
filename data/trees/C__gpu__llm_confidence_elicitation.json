@@ -202,8 +202,8 @@
      "en": "The finding is that the first job submitted to the compute cluster failed before the experiment even started running."
     },
     "evidence": {
-     "zh": "这是编号为 1500525 的任务。查看任务自己的运行日志发现，在任务模板的第 13 行报错：环境变量 CUDA_VISIBLE_DEVICES（告诉程序能用哪几块 GPU）为空，因为集群的作业调度系统 UGE 没有分配任何 GPU 给这个任务。结果就是没有产生任何实验文件或推理结果。",
-     "en": "This is job number 1500525. Its own log shows an error at line 13 of the job template: the CUDA_VISIBLE_DEVICES environment variable (which tells the program which GPUs it may use) was empty, because the cluster's job scheduler, UGE, did not assign any GPUs to this job. As a result, no experiment files or inference results were produced at all."
+     "zh": "查看这个任务自己的运行日志发现，在任务模板的第 13 行报错：环境变量 CUDA_VISIBLE_DEVICES（告诉程序能用哪几块 GPU）为空，因为集群的作业调度系统 UGE 没有分配任何 GPU 给这个任务。结果就是没有产生任何实验文件或推理结果。",
+     "en": "This job's own log shows an error at line 13 of the job template: the CUDA_VISIBLE_DEVICES environment variable (which tells the program which GPUs it may use) was empty, because the cluster's job scheduler, UGE, did not assign any GPUs to this job. As a result, no experiment files or inference results were produced at all."
     },
     "tools": {
      "zh": "用到的工具是一个集群作业脚本的提交(submit)、等待(wait)、查状态(status) 功能，用来把任务提交到集群并跟踪它的运行情况；另外还读取了自己这个任务输出的标准输出(stdout)日志来排查问题。",
