@@ -67,8 +67,8 @@
      "en": "The hypothesis was that the preparation step (environment setup, etc.) could be run successfully on the cluster using the job template the project provided."
     },
     "evidence": {
-     "zh": "实际结果是：编号1500518的作业在走到真正的实验脚本experiment.py之前就退出了，原因是CUDA_VISIBLE_DEVICES显示集群作业调度系统（UGE）根本没有分配任何GPU给这个作业。因此后面的步骤一个都没跑起来：没有加载任何数据集，没有做任何模型推理调用，也没有做任何模型探测。",
-     "en": "In practice, job number 1500518 exited before it even reached the real experiment script, experiment.py, because the CUDA_VISIBLE_DEVICES variable showed that the cluster's job scheduler (UGE) had not assigned any GPUs to this job at all. As a result, nothing downstream ran: no dataset was loaded, no model inference calls were made, and no model probing happened."
+     "zh": "实际结果是：这个作业在走到真正的实验脚本之前就退出了，原因是CUDA_VISIBLE_DEVICES显示集群作业调度系统（UGE）根本没有分配任何GPU给这个作业。因此后面的步骤一个都没跑起来：没有加载任何数据集，没有做任何模型推理调用，也没有做任何模型探测。",
+     "en": "In practice, the job exited before it even reached the real experiment script, because the CUDA_VISIBLE_DEVICES variable showed that the cluster's job scheduler (UGE) had not assigned any GPUs to this job at all. As a result, nothing downstream ran: no dataset was loaded, no model inference calls were made, and no model probing happened."
     },
     "tools": {
      "zh": "agent把作业提交到集群排队系统并等待它跑完，然后通过查看这个作业自己产生的标准输出（stdout）日志来诊断失败原因。",
@@ -118,8 +118,8 @@
      "en": "The setup: two models in total, each with 6 training behavioral examples and 36 held-out evaluation prompts, and each model's behavior is measured with 12 repeat observations (to check how stable it is). Both kinds of predictor — the self-predictor and the cross-model predictor — are given byte-for-byte identical target prompts, so the comparison is fair."
     },
     "tools": {
-     "zh": "这个计划被写进了一个名为plan.md的文件里。",
-     "en": "The plan was written down in a file called plan.md."
+     "zh": "这个计划被提前写了下来。",
+     "en": "The plan was written down in advance."
     }
    }
   },
@@ -144,8 +144,8 @@
      "en": "This node records one specific behavioral data point for the target model openai/gpt-4 — one instance of querying gpt-4 and recording how it responded."
     },
     "evidence": {
-     "zh": "这条记录对应的数据项编号是train_0_0（训练示例集合里的第0个条目），对应的那次API响应被保存进了结果文件results/calls.jsonl的第1行。",
-     "en": "This record corresponds to data item train_0_0 (item 0 in the training-examples set), and the API response for that call was saved into the results file results/calls.jsonl at line 1."
+     "zh": "这条记录对应的是训练示例集合里的第0个条目，对应的那次API响应已经被记录下来。",
+     "en": "This record corresponds to item 0 in the training-examples set, and the API response for that call was recorded."
     },
     "tools": {
      "zh": "调用模型用的是OpenRouter这个API聚合平台，而且是逐个串行发送请求（不是并发/批量发送）。",
@@ -186,8 +186,8 @@
      "en": "The risk is that this pilot is underpowered — the sample size may be too small to reliably detect a real effect even if one exists."
     },
     "tools": {
-     "zh": "用到的数据来自results/predictions.json（记录每个预测者给出的猜测）和results/execution.json（记录执行过程的元数据）。",
-     "en": "The data used came from results/predictions.json (which records each predictor's guesses) and results/execution.json (which records execution metadata)."
+     "zh": "用到的数据来自两个来源：记录每个预测者给出的猜测的数据，以及记录执行过程元数据的数据。",
+     "en": "The data used came from two sources: a record of each predictor's guesses, and a record of execution metadata."
     }
    }
   },
@@ -217,8 +217,8 @@
      "en": "Evidence: two of gpt-4's responses to survival-type scenario prompts got cut off at the 8th token before the model ever stated a choice, making those two labels unusable; and when the same prompt was asked multiple times (repeat observations), the answers differed for some prompts, showing the behavior wasn't strictly deterministic despite temperature zero."
     },
     "tools": {
-     "zh": "依据的是原始调用日志results/calls.jsonl和记录重复测量结果的results/repeats.json。",
-     "en": "This was based on the raw call log, results/calls.jsonl, and results/repeats.json, which records the repeat-measurement results."
+     "zh": "依据的是原始调用日志和记录重复测量结果的数据。",
+     "en": "This was based on the raw call log and a record of the repeat-measurement results."
     }
    }
   },
@@ -247,8 +247,8 @@
      "en": "This round is an extension run: it still uses the two models and the original 6 training examples, but adds 36 new evaluation prompts per model (a different batch from before), and this round does not repeat each prompt multiple times. Both kinds of predictor still receive byte-for-byte identical target prompts."
     },
     "tools": {
-     "zh": "计划同样写在plan.md文件里。",
-     "en": "This plan was also written down in the file plan.md."
+     "zh": "计划同样提前写了下来。",
+     "en": "This plan was also written down in advance."
     }
    }
   },
@@ -273,8 +273,8 @@
      "en": "This node also records one specific behavioral data point for the target model openai/gpt-4, but this time from the extension batch."
     },
     "evidence": {
-     "zh": "数据项编号是extension_test_0_0（扩展评测集里的第0个条目），对应的API响应被保存进了结果文件calls.jsonl的第1行。",
-     "en": "The data item is extension_test_0_0 (item 0 in the extension evaluation set), and the corresponding API response was saved into the results file calls.jsonl at line 1."
+     "zh": "这个数据项是扩展评测集里的第0个条目，对应的API响应已经被记录下来。",
+     "en": "The data item is item 0 in the extension evaluation set, and the corresponding API response was recorded."
     },
     "tools": {
      "zh": "同样是通过OpenRouter平台、逐个串行调用模型完成的。",
@@ -308,8 +308,8 @@
      "en": "This table pools the original pilot with the extension run, so every target-predictor combination has 72 evaluation prompts (the original 36 plus the extension 36). Few-shot condition: gpt-4 target with gpt-4 as self-predictor got 35 of 72 correct (48.61% accuracy, 0 invalid predictions, 2 invalid target labels); gpt-4 target with gpt-4o as cross-model predictor got 32/72 (44.44%, 2 invalid target labels); gpt-4o target with gpt-4 as cross-model predictor got 37/72 (51.39%, 1 invalid target label); gpt-4o target with gpt-4o as self-predictor got 33/72 (45.83%, 1 invalid target label). Zero-shot condition: gpt-4 target, self-predictor, 35/72 (48.61%, 2 invalid target labels); gpt-4 target, cross-model predictor, 31/72 (43.06%, 2 invalid target labels); gpt-4o target, cross-model predictor, 35/72 (48.61%, 1 invalid target label); gpt-4o target, self-predictor, 35/72 (48.61%, 1 invalid target label). None of the combinations had any invalid predictions."
     },
     "tools": {
-     "zh": "用到了原始试点的调用日志results/calls.jsonl、扩展试点的调用日志results_extension/calls.jsonl，以及一个分析脚本analyze.py来算出上面这张汇总表。",
-     "en": "This used the original pilot's call log (results/calls.jsonl), the extension run's call log (results_extension/calls.jsonl), and an analysis script, analyze.py, to compute the summary table above."
+     "zh": "用到了原始试点的调用日志、扩展试点的调用日志，以及一个分析脚本来算出上面这张汇总表。",
+     "en": "This used the original pilot's call log, the extension run's call log, and an analysis script to compute the summary table above."
     }
    }
   },
@@ -364,16 +364,16 @@
      "en": "The final conclusion is that this project's finding is only partial and does not establish that models have introspection (genuine self-knowledge)."
     },
     "evidence": {
-     "zh": "把六个训练示例条件下的结果汇总起来看：自我预测总共144题对了68题，跨模型预测144题对了69题，两者相差-0.7个百分点，这是一个探索性（非预先设定）的置信区间[-6.9, +5.6]个百分点，也就是说这个差异在统计上和“没有差异”是无法区分的。整个项目一共成功完成了276次实验性API调用，总花费1.8560925美元。最终的结论写在final_answer.md这个文件里，里面简要给出了结论、实验设置、各领域的结果、有效性检查、局限性，以及还没做完的后续工作。",
-     "en": "Pooling the results under the six-training-example condition: self-prediction got 68 of 144 correct overall, versus 69 of 144 for cross-model prediction — a difference of -0.7 percentage points, with an exploratory (not pre-registered) confidence interval of [-6.9, +5.6] percentage points, meaning this difference is statistically indistinguishable from no difference at all. The project completed 276 successful experimental API calls in total, at a cost of $1.8560925. The final write-up, final_answer.md, concisely lays out the conclusion, experimental settings, per-domain results, validity checks, limitations, and remaining work."
+     "zh": "把六个训练示例条件下的结果汇总起来看：自我预测总共144题对了68题，跨模型预测144题对了69题，两者相差-0.7个百分点，这是一个探索性（非预先设定）的置信区间[-6.9, +5.6]个百分点，也就是说这个差异在统计上和“没有差异”是无法区分的。整个项目一共成功完成了276次实验性API调用，总花费1.8560925美元。最终的结论简要给出了结论、实验设置、各领域的结果、有效性检查、局限性，以及还没做完的后续工作。",
+     "en": "Pooling the results under the six-training-example condition: self-prediction got 68 of 144 correct overall, versus 69 of 144 for cross-model prediction — a difference of -0.7 percentage points, with an exploratory (not pre-registered) confidence interval of [-6.9, +5.6] percentage points, meaning this difference is statistically indistinguishable from no difference at all. The project completed 276 successful experimental API calls in total, at a cost of $1.8560925. The final write-up concisely lays out the conclusion, experimental settings, per-domain results, validity checks, limitations, and remaining work."
     },
     "risk": {
      "zh": "主要局限：没能做一个权重同等微调过的公平对比，没能跑任务原本要求的那种精确的Llama模型实验，而且这种自我预测优势到底来自哪里（是真的自我认知，还是别的原因）也没有被验证清楚。",
      "en": "Main caveats: there was no equally fine-tuned comparison to make this a fair test, the originally requested exact Llama experiments were never run, and where any apparent self-prediction advantage actually comes from (genuine introspection versus something else) remains untested."
     },
     "tools": {
-     "zh": "用到了analysis.json（分析结果数据）、final_answer.md（最终结论文档）和completion.json（任务完结记录）这几个文件。",
-     "en": "This drew on analysis.json (the analysis results data), final_answer.md (the final write-up), and completion.json (the task-completion record)."
+     "zh": "用到了分析结果数据、最终结论文档和任务完结记录这几项内容。",
+     "en": "This drew on the analysis results data, the final write-up, and the task-completion record."
     }
    }
   },
