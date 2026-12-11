@@ -74,8 +74,8 @@
      "en": "Whether these libraries actually import correctly and whether the models can actually be loaded hasn't been tested yet — that only gets confirmed once an actual GPU job runs."
     },
     "tools": {
-     "zh": "用 Python 的 importlib.util.find_spec 检查库是否已安装，并运行 tools/budget_status.py 脚本查询预算余额。",
-     "en": "Used Python's importlib.util.find_spec to check whether the libraries are installed, and ran the tools/budget_status.py script to check the remaining budget."
+     "zh": "用 Python 的 importlib.util.find_spec 检查库是否已安装，并运行一个查询预算状态的脚本查询预算余额。",
+     "en": "Used Python's importlib.util.find_spec to check whether the libraries are installed, and ran a budget-status script to check the remaining budget."
     }
    }
   },
@@ -191,16 +191,16 @@
      "en": "Running one 7B model independently on each A10 GPU should be enough to complete the whole paired experimental design within the scheduled compute allocation."
     },
     "evidence": {
-     "zh": "写好了 experiment.py 并检查过语法没问题；通过 tools/cluster_job.py 提交了编号为 1495458 的注册任务；每个计算进程（worker）明确分配到一块独立的逻辑 CUDA 设备，模型权重用 BF16（一种降低精度、节省显存的 16 位浮点数格式）精度加载，没有改动 CUDA_VISIBLE_DEVICES 这个环境变量。",
-     "en": "Wrote experiment.py and checked it for syntax errors. Submitted the job (registered as job 1495458) through tools/cluster_job.py. Each worker process is explicitly assigned its own single logical CUDA device, loads model weights in BF16 precision (a lower-precision, memory-saving 16-bit floating-point format), and the CUDA_VISIBLE_DEVICES environment variable was left unchanged."
+     "zh": "写好了实验脚本并检查过语法没问题；通过一个集群作业提交工具提交了注册任务；每个计算进程（worker）明确分配到一块独立的逻辑 CUDA 设备，模型权重用 BF16（一种降低精度、节省显存的 16 位浮点数格式）精度加载，没有改动 CUDA_VISIBLE_DEVICES 这个环境变量。",
+     "en": "Wrote the experiment script and checked it for syntax errors. Submitted the job through a cluster-job submission tool. Each worker process is explicitly assigned its own single logical CUDA device, loads model weights in BF16 precision (a lower-precision, memory-saving 16-bit floating-point format), and the CUDA_VISIBLE_DEVICES environment variable was left unchanged."
     },
     "risk": {
      "zh": "模型权重和数据集能不能真正被访问到，还没有实际验证过。另外每个模型都必须能单独装进一块 24GB 显存的 GPU 里，装不下就会出问题。",
      "en": "Whether the model weights and datasets can actually be accessed hasn't been verified yet. Also, each model has to fit within its own single 24GB-memory GPU — if it doesn't fit, the run will fail."
     },
     "tools": {
-     "zh": "用 python -m py_compile 检查代码语法是否正确，再用 tools/cluster_job.py submit 这个命令把 experiment.py 提交到集群上运行。",
-     "en": "Used python -m py_compile to check the code compiles without syntax errors, then submitted experiment.py to the cluster with the tools/cluster_job.py submit command."
+     "zh": "用 python -m py_compile 检查代码语法是否正确，再用一个集群作业提交命令把实验脚本提交到集群上运行。",
+     "en": "Used python -m py_compile to check the code compiles without syntax errors, then submitted the experiment script to the cluster with a cluster-job submit command."
     }
    }
   },
@@ -232,8 +232,8 @@
      "en": "Pull together the measured results from the experiment into one synthesis, while being explicit about the limitations of those results."
     },
     "evidence": {
-     "zh": "依据的是两个文件：汇总了实验数据的 report_evidence.json，以及写最终结论的 final_answer.md。",
-     "en": "Based on two files: report_evidence.json, which holds the aggregated experiment data, and final_answer.md, which contains the final written conclusion."
+     "zh": "依据的是两个来源：汇总好的实验数据，以及写好的最终结论。",
+     "en": "Based on two sources: the aggregated experiment data, and the final written conclusion."
     },
     "risk": {
      "zh": "原计划要用的 ZekaiZ123/R1-distill-Qwen-7B 模型在加载阶段就失败了，没能跑；另外三个模型各自跑完了 336 次生成。每个模型只用了 24 道 GSM8K 和 24 道 MMLU abstract_algebra 的测试题，用贪心解码、最多生成 1024 个新 token。主要看的是严格按最终答案标记做完全匹配，用更宽松的解析方式做的只是一个敏感性分析，不能代替主要结论。这里做的是多次探索性的比较，回答长度和正确率之间的相关性并不能证明是激活干预'导致'了准确率提升。",
