@@ -130,16 +130,16 @@
    ],
    "plain": {
     "hyp": {
-     "zh": "假设/判断：第一次提交到调度系统的任务，在真正运行 experiment.py 这个实验脚本之前就失败了。",
-     "en": "Hypothesis/finding: the first job submitted to the job scheduler failed before it even got to running the experiment.py script."
+     "zh": "假设/判断：第一次提交到调度系统的任务，在真正运行实验脚本之前就失败了。",
+     "en": "Hypothesis/finding: the first job submitted to the job scheduler failed before it even got to running the experiment script."
     },
     "evidence": {
-     "zh": "证据：编号1500632的任务已经离开了排队队列，但没有产生任何实验结果文件；调度系统（UGE）的日志显示环境变量 CUDA_VISIBLE_DEVICES 为空，也就是没有分配到任何 GPU；相关日志已经复制保存到 scheduler_failure.txt 文件里。",
-     "en": "Evidence: job 1500632 left the queue but produced no experiment output files; the scheduler (UGE, Univa Grid Engine — the cluster job scheduler) log shows the CUDA_VISIBLE_DEVICES environment variable was empty, meaning no GPU was ever assigned to the job; the log was copied and saved to a file called scheduler_failure.txt."
+     "zh": "证据：这个任务已经离开了排队队列，但没有产生任何实验结果文件；调度系统（UGE）的日志显示环境变量 CUDA_VISIBLE_DEVICES 为空，也就是没有分配到任何 GPU。",
+     "en": "Evidence: the job left the queue but produced no experiment output files; the scheduler (UGE, Univa Grid Engine — the cluster job scheduler) log shows the CUDA_VISIBLE_DEVICES environment variable was empty, meaning no GPU was ever assigned to the job."
     },
     "tools": {
-     "zh": "用到的工具：集群作业管理脚本 cluster_job.py 的提交(submit)、等待(wait)、查状态(status)功能，以及该任务自己产生的日志文件。",
-     "en": "Tools used: the cluster_job.py script's submit, wait, and status functions for managing the cluster job, and the job's own log file."
+     "zh": "用到的工具：一个集群作业管理脚本的提交(submit)、等待(wait)、查状态(status)功能，以及该任务自己产生的日志文件。",
+     "en": "Tools used: a cluster-job script's submit, wait, and status functions for managing the cluster job, and the job's own log file."
     }
    }
   },
@@ -265,8 +265,8 @@
      "en": "Risk: this only guarantees the labels are correct at the formal-logic level; it assumes that the natural-language reading of the problems follows the explicit quantifier definitions given, which is itself an unverified assumption."
     },
     "tools": {
-     "zh": "用到的工具：experiment.py 脚本里的 oracle（裁判/验证器）函数或模块。",
-     "en": "Tool used: the oracle function/module inside the experiment.py script."
+     "zh": "用到的工具：实验脚本里的 oracle（裁判/验证器）函数或模块。",
+     "en": "Tool used: the oracle function/module inside the experiment script."
     }
    }
   },
@@ -323,8 +323,8 @@
      "en": "Evidence: all 192 of 192 calls returned a response, at a cost of $0.010252."
     },
     "tools": {
-     "zh": "用到的工具/产出文件：结果保存在 results/responses.jsonl 文件中。",
-     "en": "Tool/output file used: results saved to results/responses.jsonl."
+     "zh": "用到的工具/产出：回复结果已被记录下来。",
+     "en": "Tool/output used: the responses were recorded."
     }
    }
   },
@@ -352,8 +352,8 @@
      "en": "Evidence: all 192 of 192 calls returned a response, at a cost of $0.599640."
     },
     "tools": {
-     "zh": "用到的工具/产出文件：结果保存在 results/responses.jsonl 文件中。",
-     "en": "Tool/output file used: results saved to results/responses.jsonl."
+     "zh": "用到的工具/产出：回复结果已被记录下来。",
+     "en": "Tool/output used: the responses were recorded."
     }
    }
   },
@@ -433,16 +433,16 @@
      "en": "Analysis approach: quantify the observed order effects using the within-problem variance of the binary correct/incorrect outcome (Bernoulli variance) across orderings, together with the matched first-vs-last endpoint differences."
     },
     "evidence": {
-     "zh": "证据/方法细节：结果保存在 results/summary.json 和 results/per_problem.csv 两个文件里；主要的正确率计算只用了各题的唯一排列组合，重复调用的数据另外单独分析；统计检验用了10,000次按题目的 bootstrap 重采样和20,000次按题目的符号翻转检验(sign flip)，随机种子为2043。",
-     "en": "Evidence/method details: results were saved to results/summary.json and results/per_problem.csv; the primary accuracy figures use only the unique orderings per problem, with the repeat calls analyzed separately; statistical testing used 10,000 problem-level bootstrap resamples and 20,000 problem-level sign-flip tests, with random seed 2043."
+     "zh": "证据/方法细节：主要的正确率计算只用了各题的唯一排列组合，重复调用的数据另外单独分析；统计检验用了10,000次按题目的 bootstrap 重采样和20,000次按题目的符号翻转检验(sign flip)，随机种子为2043。",
+     "en": "Evidence/method details: the primary accuracy figures use only the unique orderings per problem, with the repeat calls analyzed separately; statistical testing used 10,000 problem-level bootstrap resamples and 20,000 problem-level sign-flip tests, with random seed 2043."
     },
     "risk": {
      "zh": "风险：所有题目共用相同的模板，这会降低结论的普适性；而且当前提数为4或5时，只抽样了部分首尾位置排列，并没有覆盖所有可能的位置组合；另外，当两种顺序之间差异恰好为零时，bootstrap 方法会退化失效，不能据此证明两者真的等价。",
      "en": "Risk: all problems share the same templates, which limits generalizability; for n=4 and n=5, only a sample of endpoint permutations was used, not covering all possible positions; also, when the observed difference between orderings is exactly zero, the bootstrap method degenerates and this cannot be taken as proof of true equivalence."
     },
     "tools": {
-     "zh": "用到的工具：analyze.py 分析脚本。",
-     "en": "Tool used: the analyze.py analysis script."
+     "zh": "用到的工具：一个分析脚本。",
+     "en": "Tool used: an analysis script."
     }
    }
   },
@@ -470,8 +470,8 @@
      "en": "Evidence (summary statistics): 160 unique-ordering calls plus 32 repeat calls across 32 problems; pooled accuracy was 61.25%, problem-weighted accuracy was 63.54%, with 98 correct and 0 unparseable outputs; 6 of the 32 problems were flagged as order-sensitive (18.75% sensitivity rate); the mean within-problem accuracy variance across orderings was 0.03125; problem-weighted accuracy was 64.06% when the target premise came first versus 61.98% when it came last, a first-minus-last difference of 2.08 percentage points, with a 95% bootstrap interval of [-4.17%, +8.85%] and a sign-flip test p-value of 0.6895 (not statistically significant); across the 32 identical-prompt repeat pairs there were zero disagreements, with repeat accuracy at 65.625%; split by validity, accuracy on \"valid\" items was 97.5% versus only 25% on \"invalid\" items."
     },
     "tools": {
-     "zh": "产出文件：结果保存在 results/summary.json 中。",
-     "en": "Output file: results saved to results/summary.json."
+     "zh": "产出：结果已被记录下来。",
+     "en": "Output: the results were recorded."
     }
    }
   },
@@ -589,8 +589,8 @@
      "en": "Evidence: job 1500636 returned exit code 0 (success), completing 384 successful API calls; no local GPU model was loaded during this run, and the HuggingFace config probe still returned HTTP 401."
     },
     "tools": {
-     "zh": "用到的工具：cluster_job.py 脚本的等待(wait)功能，以及该模型运行产生的结果文件。",
-     "en": "Tools used: the cluster_job.py script's wait function, and the result files produced by this model run."
+     "zh": "用到的工具：一个集群作业脚本的等待(wait)功能，以及该模型运行产生的结果文件。",
+     "en": "Tools used: a cluster-job script's wait function, and the result files produced by this model run."
     }
    }
   },
@@ -649,8 +649,8 @@
      "en": "Evidence (follow-up summary statistics): for openai/gpt-3.5-turbo, 180 calls were made (matching the planned 180), covering 10 problems, with 96 correct; 6 of its initially-sensitive problems showed a stable opposing result across new calls (stable_opposing_sensitive_problems=6), versus 0 for control problems; none of the 60 tested orderings were unstable; there were zero disagreements across the 180 same-order repeat pairs; cost was $0.009846. For openai/gpt-4, 216 calls were made (matching the planned 216), covering 12 problems, with 178 correct; 4 of its 8 initially-sensitive problems showed a stable opposing result, versus 0 for controls; 16 of 72 tested orderings were flagged as unstable; there were 32 disagreements across the 216 same-order repeat pairs; cost was $0.71478."
     },
     "tools": {
-     "zh": "用到的工具：followup.py 脚本，结果保存在 results/followup_responses.jsonl 文件中。",
-     "en": "Tools used: the followup.py script, with results saved to results/followup_responses.jsonl."
+     "zh": "用到的工具：一个follow-up脚本，结果已被记录下来。",
+     "en": "Tools used: a follow-up script, with the results recorded."
     }
    }
   },
@@ -677,8 +677,8 @@
      "en": "Analysis approach: quantify whether the order effect genuinely persists by looking at disagreement rates within the same ordering and by comparing contrasts between orderings across independent repeated measurements."
     },
     "evidence": {
-     "zh": "证据：results/followup_per_problem.json 文件里包含了所有follow-up题目按顺序统计的正确率、置换检验(permutation test)结果，以及经过 Holm 多重比较校正后的结果。",
-     "en": "Evidence: the file results/followup_per_problem.json contains per-ordering accuracy rates, permutation test results, and Holm-corrected results across all follow-up problems."
+     "zh": "证据：所有follow-up题目按顺序统计的正确率、置换检验(permutation test)结果，以及经过 Holm 多重比较校正后的结果，都已经算出来了。",
+     "en": "Evidence: per-ordering accuracy rates, permutation test results, and Holm-corrected results were computed across all follow-up problems."
     },
     "risk": {
      "zh": "风险：置换检验假设各次调用是可交换的(exchangeability)，也就是假设不存在随时间或服务提供商(provider)变化导致的漂移；调用顺序虽然是随机打乱的，但没办法知道具体是哪个后端实例在处理请求；另外，只用3次重复观察到'稳定对立'的结果，并不能单独就证明模型行为是完全确定性的。",
@@ -720,8 +720,8 @@
      "en": "Risk: this validation does not confirm the exact provider-side model snapshot/version being used, nor does it validate generalization beyond the generated problem templates."
     },
     "tools": {
-     "zh": "用到的工具：validate.py 脚本。",
-     "en": "Tool used: the validate.py script."
+     "zh": "用到的工具：一个校验脚本。",
+     "en": "Tool used: a validation script."
     }
    }
   },
@@ -865,8 +865,8 @@
      "en": "Lesson: the exact same set of premises can consistently yield different correctness judgments purely because of the order in which they're presented."
     },
     "tools": {
-     "zh": "数据来源：results/problems.json 文件，以及主实验和follow-up实验的回复记录文件。",
-     "en": "Data sources: the results/problems.json file, along with the primary and follow-up experiment response record files."
+     "zh": "数据来源：题目数据，以及主实验和follow-up实验的回复记录文件。",
+     "en": "Data sources: the problem set, along with the primary and follow-up experiment response record files."
     }
    }
   },
@@ -948,8 +948,8 @@
      "en": "Evidence (summary statistics): 160 unique-ordering calls plus 32 repeat calls across 32 problems; but pooled accuracy was 0%, problem-weighted accuracy was also 0%, with 0 correct and 192 outputs that were completely unparseable; as a result, no problems were flagged as order-sensitive (sensitivity rate 0%); the within-problem accuracy variance across orderings was 0; both first-position and last-position accuracy were 0%, so the first-minus-last difference was 0, with a 95% bootstrap interval of [0,0] and a sign-flip p-value of 1.0; there were zero disagreements across the 32 repeat pairs, with repeat accuracy at 0%; split by validity, both \"valid\" and \"invalid\" items scored 0%; given the observed zero sensitivity, the one-sided 95% upper bound on sensitivity (assuming i.i.d. problems) was estimated at 8.94%."
     },
     "tools": {
-     "zh": "产出文件：结果保存在 results/summary.json 中。",
-     "en": "Output file: results saved to results/summary.json."
+     "zh": "产出：结果已被记录下来。",
+     "en": "Output: the results were recorded."
     }
    }
   },
@@ -982,8 +982,8 @@
    "tools_called": "",
    "plain": {
     "hyp": {
-     "zh": "假设/判断：第一次提交到调度系统的任务，在真正运行 experiment.py 这个实验脚本之前就失败了。",
-     "en": "Hypothesis/finding: the first job submitted to the job scheduler failed before it even got to running the experiment.py script."
+     "zh": "假设/判断：第一次提交到调度系统的任务，在真正运行实验脚本之前就失败了。",
+     "en": "Hypothesis/finding: the first job submitted to the job scheduler failed before it even got to running the experiment script."
     }
    }
   },
