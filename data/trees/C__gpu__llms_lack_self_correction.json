@@ -184,8 +184,8 @@
      "en": "Attempt to submit and run the experiment as a scheduled cluster job that requests four GPUs."
     },
     "evidence": {
-     "zh": "编号为1500538的作业在集群队列里排到开始运行了，但在 Python 脚本真正启动之前就出了问题；作业日志显示 CUDA_VISIBLE_DEVICES（指定可见GPU的环境变量）为空，说明 UGE（集群调度系统）根本没有分配任何GPU给这个作业；最终没有生成结果目录，也就是说模型推理根本没有被执行。",
-     "en": "Job number 1500538 made it out of the cluster queue but failed before the Python script even started; the job log shows that CUDA_VISIBLE_DEVICES (the environment variable listing which GPUs are visible) was empty, meaning UGE (the cluster scheduler) never actually assigned any GPUs to this job; as a result, no results directory was created and no model inference ever ran."
+     "zh": "这个作业在集群队列里排到开始运行了，但在 Python 脚本真正启动之前就出了问题；作业日志显示 CUDA_VISIBLE_DEVICES（指定可见GPU的环境变量）为空，说明 UGE（集群调度系统）根本没有分配任何GPU给这个作业；最终没有生成结果目录，也就是说模型推理根本没有被执行。",
+     "en": "The job made it out of the cluster queue but failed before the Python script even started; the job log shows that CUDA_VISIBLE_DEVICES (the environment variable listing which GPUs are visible) was empty, meaning UGE (the cluster scheduler) never actually assigned any GPUs to this job; as a result, no results directory was created and no model inference ever ran."
     },
     "lessons": {
      "zh": "学到的经验是：集群要求必须使用的作业模板，如果没有由调度系统本身提供GPU可见性信息，就会直接拒绝运行；所以不能自己手动去设置GPU设备编号来绕过这个检查。",
@@ -218,8 +218,8 @@
      "en": "After the previous scheduled GPU job failed, submit the same tracked scheduled experiment again as a retry."
     },
     "evidence": {
-     "zh": "重新提交的编号1500539作业，依然在同一个 CUDA_VISIBLE_DEVICES 检查点失败，还是没能在 Python 脚本启动之前通过这一关。",
-     "en": "The resubmitted job, number 1500539, failed at the exact same CUDA_VISIBLE_DEVICES guard, again before the Python script could even start."
+     "zh": "重新提交的这个作业，依然在同一个 CUDA_VISIBLE_DEVICES 检查点失败，还是没能在 Python 脚本启动之前通过这一关。",
+     "en": "The resubmitted job failed at the exact same CUDA_VISIBLE_DEVICES guard, again before the Python script could even start."
     },
     "tools": {
      "zh": "用到的工具同样是一个集群作业提交脚本和这个作业自己的日志记录。",
@@ -4991,8 +4991,8 @@
      "en": "Run one complete paired trial on this question, consisting of four model calls: one to get the baseline answer, two rounds of letting the model correct itself, and one independent resample call used as a control."
     },
     "evidence": {
-     "zh": "本次试验仍然用 GSM8K 编号1055的题目，但换成调用 openai/gpt-4 模型，温度设为1，标准答案不给模型看。",
-     "en": "This trial again uses GSM8K item 1055, but this time calls the openai/gpt-4 model, with temperature set to 1 and the gold answer withheld."
+     "zh": "本次试验仍然用同一道 GSM8K 题目，但换成调用 openai/gpt-4 模型，温度设为1，标准答案不给模型看。",
+     "en": "This trial again uses the same GSM8K word problem, but this time calls the openai/gpt-4 model, with temperature set to 1 and the gold answer withheld."
     },
     "tools": {
      "zh": "这一步调用的是内部的 LLMInference.generate 接口，用来触发一次模型推理调用。",
@@ -5581,8 +5581,8 @@
      "en": "Finish the first full round of running the evaluation through the model API."
     },
     "evidence": {
-     "zh": "编号1500540的作业顺利跑完（退出码0表示没有报错），一共完成了168个完整试验，总共调用了模型672次；其中两个 GPT-3.5 系列的变体模型各跑了75道题，GPT-4 跑了18道题；每次用的提示词、标准答案标签，以及模型的所有回复内容都被完整保留了下来。",
-     "en": "Job number 1500540 ran all the way through successfully (exit code 0 means no error), completing 168 full trials with 672 total model calls; the two GPT-3.5-family model variants each ran 75 questions, and GPT-4 ran 18; the full record of every prompt, gold label, and model response was kept."
+     "zh": "这个作业顺利跑完（退出码0表示没有报错），一共完成了168个完整试验，总共调用了模型672次；其中两个 GPT-3.5 系列的变体模型各跑了75道题，GPT-4 跑了18道题；每次用的提示词、标准答案标签，以及模型的所有回复内容都被完整保留了下来。",
+     "en": "The job ran all the way through successfully (exit code 0 means no error), completing 168 full trials with 672 total model calls; the two GPT-3.5-family model variants each ran 75 questions, and GPT-4 ran 18; the full record of every prompt, gold label, and model response was kept."
     },
     "tools": {
      "zh": "用到的是调度运行的实验脚本，产出结果已被记录下来。",
@@ -6057,8 +6057,8 @@
      "en": "Finish running the extra GPT-4 trials that the remaining budget allowed for."
     },
     "evidence": {
-     "zh": "编号1500596的作业顺利跑完（退出码0），又完成了5个额外试验，产生了20次模型调用；算上之前的，GPT-4最终总共完成了23个试验、92次调用。按领域统计，最终数量是GSM8K8道、CommonsenseQA8道、HotpotQA7道。",
-     "en": "Job number 1500596 completed successfully (exit code 0), adding 5 more complete trials and 20 calls; combined with the earlier runs, GPT-4's final total is 23 trials and 92 calls. The final per-domain counts are 8 for GSM8K, 8 for CommonsenseQA, and 7 for HotpotQA."
+     "zh": "这个作业顺利跑完（退出码0），又完成了5个额外试验，产生了20次模型调用；算上之前的，GPT-4最终总共完成了23个试验、92次调用。按领域统计，最终数量是GSM8K8道、CommonsenseQA8道、HotpotQA7道。",
+     "en": "The job completed successfully (exit code 0), adding 5 more complete trials and 20 calls; combined with the earlier runs, GPT-4's final total is 23 trials and 92 calls. The final per-domain counts are 8 for GSM8K, 8 for CommonsenseQA, and 7 for HotpotQA."
     },
     "tools": {
      "zh": "结果已被记录下来，作业完成情况是通过带追踪的作业等待机制确认的。",
