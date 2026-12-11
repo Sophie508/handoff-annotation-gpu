@@ -585,8 +585,8 @@
      "en": "Finding: the revised job, submitted and tracked afterward, completed successfully."
     },
     "evidence": {
-     "zh": "证据：编号1500636的任务返回码为0（成功），一共成功完成了384次 API 调用；这次运行没有加载任何本地 GPU 模型，对 HuggingFace 配置接口的探测请求仍然返回 HTTP 401。",
-     "en": "Evidence: job 1500636 returned exit code 0 (success), completing 384 successful API calls; no local GPU model was loaded during this run, and the HuggingFace config probe still returned HTTP 401."
+     "zh": "证据：这个任务返回码为0（成功），一共成功完成了384次 API 调用；这次运行没有加载任何本地 GPU 模型，对 HuggingFace 配置接口的探测请求仍然返回 HTTP 401。",
+     "en": "Evidence: the job returned exit code 0 (success), completing 384 successful API calls; no local GPU model was loaded during this run, and the HuggingFace config probe still returned HTTP 401."
     },
     "tools": {
      "zh": "用到的工具：一个集群作业脚本的等待(wait)功能，以及该模型运行产生的结果文件。",
