@@ -61,8 +61,8 @@
      "en": "The conclusion is that a new dataset needs to be selected."
     },
     "evidence": {
-     "zh": "检查发现，任务自带的资源清单文件 task_assets.json 里是空列表（没有列出任何数据），用来下载数据的辅助工具 fetch_data 也报告说没有可下载的资源。",
-     "en": "The task's asset manifest file, task_assets.json, is an empty list (no data listed), and the fetch_data helper tool reported that there were no downloadable assets either."
+     "zh": "检查发现，任务自带的资源清单是空列表（没有列出任何数据），用来下载数据的辅助工具 fetch_data 也报告说没有可下载的资源。",
+     "en": "The task's asset manifest is an empty list (no data listed), and the fetch_data helper tool reported that there were no downloadable assets either."
     }
    }
   },
@@ -170,8 +170,8 @@
      "en": "The core idea of the plan is to use paired prompt comparisons (asking the same item two different ways and comparing the results) together with fixed-answer agreement (holding the answer fixed and looking only at whether repeated samples agree) in order to separate changes in the answer itself from changes in the reported confidence, rather than letting the two effects get mixed together."
     },
     "evidence": {
-     "zh": "证据是有一份 plan.md 计划文档，在正式跑推理之前就已经写清楚了：怎么选数据集、用哪些模型子集、怎么解析模型输出、用什么评估指标、怎么做 bootstrap（重复抽样估计置信区间）统计，以及什么情况下要停止实验。",
-     "en": "The evidence is that a plan.md document, written before running any inference, already specifies the dataset selection, which model subsets to use, how to parse outputs, which metrics to compute, how to do bootstrap resampling (a statistical method for estimating confidence intervals by repeated resampling), and the stopping rules."
+     "zh": "证据是有一份计划文档，在正式跑推理之前就已经写清楚了：怎么选数据集、用哪些模型子集、怎么解析模型输出、用什么评估指标、怎么做 bootstrap（重复抽样估计置信区间）统计，以及什么情况下要停止实验。",
+     "en": "The evidence is that a planning document, written before running any inference, already specifies the dataset selection, which model subsets to use, how to parse outputs, which metrics to compute, how to do bootstrap resampling (a statistical method for estimating confidence intervals by repeated resampling), and the stopping rules."
     },
     "risk": {
      "zh": "风险是：只用 3 次采样来判断\"是否一致\"，粒度比较粗，区分度有限；而且 GPT-4 在每个具体领域（比如 ARC（科学推理选择题数据集） 或 GSM8K 分别算）上的样本数只有 12 个，样本量偏小。",
@@ -206,8 +206,8 @@
      "en": "This is job number 1500525. Its own log shows an error at line 13 of the job template: the CUDA_VISIBLE_DEVICES environment variable (which tells the program which GPUs it may use) was empty, because the cluster's job scheduler, UGE, did not assign any GPUs to this job. As a result, no experiment files or inference results were produced at all."
     },
     "tools": {
-     "zh": "用到的工具是 cluster_job.py 脚本的提交(submit)、等待(wait)、查状态(status) 功能，用来把任务提交到集群并跟踪它的运行情况；另外还读取了自己这个任务输出的标准输出(stdout)日志来排查问题。",
-     "en": "The tools used were the cluster_job.py script's submit, wait, and status functions, to submit the job to the cluster and track its progress, plus reading the job's own stdout log to diagnose the failure."
+     "zh": "用到的工具是一个集群作业脚本的提交(submit)、等待(wait)、查状态(status) 功能，用来把任务提交到集群并跟踪它的运行情况；另外还读取了自己这个任务输出的标准输出(stdout)日志来排查问题。",
+     "en": "The tools used were a cluster-job script's submit, wait, and status functions, to submit the job to the cluster and track its progress, plus reading the job's own stdout log to diagnose the failure."
     }
    }
   },
@@ -495,16 +495,16 @@
      "en": "The next step is to compute both calibration metrics (whether the confidence numbers are accurate) and failure-ranking metrics (whether confidence can rank wrong answers as less confident) directly from the raw model confidence scores, without first fitting any recalibration adjustment to those scores."
     },
     "evidence": {
-     "zh": "结果保存在三个文件里：results/metrics.csv（各项指标）、results/paired_bootstrap.json（配对 bootstrap 统计结果）、results/common_subset_metrics.json（共同子集上的指标）。汇总统计显示：总共成功调用 520 次，失败调用 0 次，解析失败 2 次，目前记录到的 API 花费是 0.823294 美元左右。按模型拆开看：openai/gpt-3.5-turbo 尝试了 80 道题，其中 79 道题的 5 次采样全部有效，成功调用共 400 次；openai/gpt-4 尝试了 24 道题，其中 23 道题的 5 次采样全部有效，成功调用共 120 次。",
-     "en": "Results are saved in three files: results/metrics.csv (the computed metrics), results/paired_bootstrap.json (paired bootstrap statistics), and results/common_subset_metrics.json (metrics on the common subset). The summary shows 520 successful calls total, 0 failed calls, 2 parse failures, and a logged API cost of about $0.823294. Broken down by model: openai/gpt-3.5-turbo attempted 80 items, of which 79 had all 5 samples valid, with 400 successful calls total; openai/gpt-4 attempted 24 items, of which 23 had all 5 samples valid, with 120 successful calls total."
+     "zh": "各项指标、配对 bootstrap 统计结果，以及共同子集上的指标，都已经保存下来。汇总统计显示：总共成功调用 520 次，失败调用 0 次，解析失败 2 次，目前记录到的 API 花费是 0.823294 美元左右。按模型拆开看：openai/gpt-3.5-turbo 尝试了 80 道题，其中 79 道题的 5 次采样全部有效，成功调用共 400 次；openai/gpt-4 尝试了 24 道题，其中 23 道题的 5 次采样全部有效，成功调用共 120 次。",
+     "en": "The computed metrics, paired bootstrap statistics, and metrics on the common subset were all saved. The summary shows 520 successful calls total, 0 failed calls, 2 parse failures, and a logged API cost of about $0.823294. Broken down by model: openai/gpt-3.5-turbo attempted 80 items, of which 79 had all 5 samples valid, with 400 successful calls total; openai/gpt-4 attempted 24 items, of which 23 had all 5 samples valid, with 120 successful calls total."
     },
     "risk": {
      "zh": "风险是：当错误答案的数量很少时，用来衡量排序能力的指标 AUROC（曲线下面积，衡量置信度区分对错答案能力的指标）可能算不出来或者算出来很不稳定；另外，\"一致性\"这种只能取几个粗糙档位的概率值（比如只有 0、33%、67%、100% 这几种可能），会导致 NLL（负对数似然，一种评估概率预测好坏的指标）出现极端值。",
      "en": "A risk is that when there are very few failures, AUROC (area under the ROC curve, a metric for how well confidence ranks correct vs. incorrect answers) can become undefined or unstable; also, agreement-based confidence only takes a few coarse probability values (e.g. only 0%, 33%, 67%, 100%), which causes NLL (negative log-likelihood, a metric for how good probabilistic predictions are) to blow up to extreme values."
     },
     "tools": {
-     "zh": "用到的工具是 analyze.py 分析脚本，以及用 NumPy 做了 2000 次配对 bootstrap 重采样（一种通过反复随机重抽样来估计统计量置信区间的方法）。",
-     "en": "The tools used were the analyze.py analysis script and NumPy, running 2000 paired bootstrap resamples (a method of estimating confidence intervals by repeatedly resampling the data with replacement)."
+     "zh": "用到的工具是一个分析脚本，以及用 NumPy 做了 2000 次配对 bootstrap 重采样（一种通过反复随机重抽样来估计统计量置信区间的方法）。",
+     "en": "The tools used were an analysis script and NumPy, running 2000 paired bootstrap resamples (a method of estimating confidence intervals by repeatedly resampling the data with replacement)."
     }
    }
   },
