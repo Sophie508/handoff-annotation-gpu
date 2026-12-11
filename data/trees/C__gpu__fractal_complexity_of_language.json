@@ -94,8 +94,8 @@
      "en": "The fact that the GPU allocation environment is unavailable right now might just be a temporary (transient) problem rather than a permanent one."
     },
     "evidence": {
-     "zh": "第一个被追踪的集群作业，在还没进入到执行 experiment.py 脚本这一步之前就已经失败了。",
-     "en": "The first cluster job that was being tracked failed before it even got to the point of running the experiment.py script."
+     "zh": "第一个被追踪的集群作业，在还没进入到执行实验脚本这一步之前就已经失败了。",
+     "en": "The first cluster job that was being tracked failed before it even got to the point of running the experiment script."
     }
    }
   },
@@ -129,8 +129,8 @@
      "en": "This check uses artificial signals, not real natural-language text, and it is not a complete calibration of the estimator."
     },
     "tools": {
-     "zh": "运行了脚本 validate_small.py 来做这项检查。",
-     "en": "Ran the script validate_small.py to perform this check."
+     "zh": "运行了一个校验脚本来做这项检查。",
+     "en": "Ran a validation script to perform this check."
     }
    }
   },
@@ -185,12 +185,12 @@
      "en": "The pre-specified subset of articles has an exact, literal match between the generation prefix and the start of the human continuation."
     },
     "evidence": {
-     "zh": "在 100 条候选记录（即全部 100 篇互不相同的原始文章）中，选出了 12 篇用于实验，另有 26 篇在筛选过程中被剔除；为确保可复现性，记录了源数据的校验值 data_sha256 为 bfe73b4fb6e1bd00e9ec514a0bcd67438dda4acc4d3b21a6898340fe41a0e853。选定结果已保存到 results/selected.json，但此时无论是人类文本还是模型文本的惊讶度，都还没有被实际计算出来。",
-     "en": "Out of 100 candidate records (all 100 unique original articles), 12 were selected for the experiment and 26 were excluded during the selection process; the source data's checksum was recorded as data_sha256 bfe73b4fb6e1bd00e9ec514a0bcd67438dda4acc4d3b21a6898340fe41a0e853 for reproducibility. The selected set was saved to results/selected.json, but at this point no surprisal values — neither for the human text nor for any model — had actually been measured yet."
+     "zh": "在 100 条候选记录（即全部 100 篇互不相同的原始文章）中，选出了 12 篇用于实验，另有 26 篇在筛选过程中被剔除。此时无论是人类文本还是模型文本的惊讶度，都还没有被实际计算出来。",
+     "en": "Out of 100 candidate records (all 100 unique original articles), 12 were selected for the experiment and 26 were excluded during the selection process. At this point no surprisal values — neither for the human text nor for any model — had actually been measured yet."
     },
     "tools": {
-     "zh": "这一步使用了脚本 validate_small.py。",
-     "en": "Used the script validate_small.py for this step."
+     "zh": "这一步使用了一个校验脚本。",
+     "en": "Used a validation script for this step."
     }
    }
   },
@@ -219,8 +219,8 @@
      "en": "A reproducible factorial-design experiment, plus the matched-score analysis code for it, have been built."
     },
     "evidence": {
-     "zh": "设计文档 plan.md 规定了一个因子设计：12 个文章前缀 × 2 种采样温度 × 2 种提示词写法，针对每个实际能用上的模型都要跑一遍。脚本 experiment.py 负责保存生成的文本及其逐 token 的惊讶度数值，analysis_experiment.py 则负责计算各条件下的均值/标准差、配对对比（匹配条件之间的差异）、相关性、因子之间的互信息、打乱（shuffle）对照以及绘图。目前只运行过基本的语法检查和 validate_small.py 的小规模合理性检查——真正的模型实验和完整分析流程还没有被执行过。",
-     "en": "The design document plan.md lays out a factorial design of 12 article prefixes crossed with 2 sampling temperatures and 2 prompt wordings, for each requested model that turns out to be accessible. The script experiment.py saves both the generated texts and their token-by-token surprisal values, while analysis_experiment.py computes per-condition means and standard deviations, paired contrasts (differences between matched conditions), correlations, mutual information between factors, shuffle/permutation controls, and plots. So far only basic syntax checks and the small validate_small.py sanity check have actually been run — the real model experiment and the full analysis pipeline have not been executed yet."
+     "zh": "设计文档规定了一个因子设计：12 个文章前缀 × 2 种采样温度 × 2 种提示词写法，针对每个实际能用上的模型都要跑一遍。实验脚本负责保存生成的文本及其逐 token 的惊讶度数值，另一个分析脚本则负责计算各条件下的均值/标准差、配对对比（匹配条件之间的差异）、相关性、因子之间的互信息、打乱（shuffle）对照以及绘图。目前只运行过基本的语法检查和一个小规模合理性检查——真正的模型实验和完整分析流程还没有被执行过。",
+     "en": "The design document lays out a factorial design of 12 article prefixes crossed with 2 sampling temperatures and 2 prompt wordings, for each requested model that turns out to be accessible. The experiment script saves both the generated texts and their token-by-token surprisal values, while a separate analysis script computes per-condition means and standard deviations, paired contrasts (differences between matched conditions), correlations, mutual information between factors, shuffle/permutation controls, and plots. So far only basic syntax checks and a small validation sanity check have actually been run — the real model experiment and the full analysis pipeline have not been executed yet."
     },
     "risk": {
      "zh": "GPU 流程能否真正跑通、以及所需模型是否真的能访问得到，这两点目前都还没有经过实际测试。",
@@ -256,12 +256,12 @@
      "en": "Now that storage has been fixed, it should be possible to run another tracked job using the same experimental settings that were already prepared."
     },
     "evidence": {
-     "zh": "此前登记的三个集群作业（编号 1499967、1499981、1502953）已经不在队列里了，但期望产出的 texts.jsonl 或 signals.jsonl 文件都不存在——说明这几次作业实际上没有产出结果。目前已花费预算 2.3991175 美元，剩余 2.6008825 美元。用户认为之前失败的原因是集群磁盘空间耗尽（属于基础设施问题，不是代码本身的 bug），并表示已经修复了提交用的 wrapper 脚本。",
-     "en": "The three previously registered cluster jobs (IDs 1499967, 1499981, and 1502953) are no longer in the job queue, but neither of the expected output files, texts.jsonl or signals.jsonl, exists — meaning they didn't actually produce results. Budget spent so far is USD 2.3991175, leaving USD 2.6008825 remaining. The user attributed the earlier failures to the cluster's disk having run out of space (an infrastructure problem, not a code bug) and reported that the submission wrapper script has since been fixed."
+     "zh": "此前登记的三个集群作业已经不在队列里了，但期望产出的两个输出文件都不存在——说明这几次作业实际上没有产出结果。目前已花费预算 2.3991175 美元，剩余 2.6008825 美元。用户认为之前失败的原因是集群磁盘空间耗尽（属于基础设施问题，不是代码本身的 bug），并表示已经修复了提交用的 wrapper 脚本。",
+     "en": "The three previously registered cluster jobs are no longer in the job queue, but neither of the two expected output files exists — meaning they didn't actually produce results. Budget spent so far is USD 2.3991175, leaving USD 2.6008825 remaining. The user attributed the earlier failures to the cluster's disk having run out of space (an infrastructure problem, not a code bug) and reported that the submission wrapper script has since been fixed."
     },
     "tools": {
-     "zh": "用 cluster_job.py status 查看作业状态，用 budget_status.py 查看预算余额，并列出了 results 目录的内容。",
-     "en": "Checked job status with cluster_job.py status, checked remaining budget with budget_status.py, and listed the results directory."
+     "zh": "用一个集群作业状态命令查看作业状态，用一个预算查询命令查看预算余额，并列出了 results 目录的内容。",
+     "en": "Checked job status with a cluster-job status command, checked remaining budget with a budget-status command, and listed the results directory."
     }
    }
   },
@@ -285,12 +285,12 @@
      "en": "Now that the infrastructure problem is fixed, run the end-to-end language experiment that was still missing."
     },
     "evidence": {
-     "zh": "用登记好的作业提交辅助工具，重新提交了保持不变的 experiment.py 脚本。",
-     "en": "Re-submitted the same, unmodified experiment.py script, using the registered job-submission helper tool."
+     "zh": "用登记好的作业提交辅助工具，重新提交了保持不变的实验脚本。",
+     "en": "Re-submitted the same, unmodified experiment script, using the registered job-submission helper tool."
     },
     "tools": {
-     "zh": "使用 cluster_job.py submit 提交了这个作业。",
-     "en": "Used cluster_job.py submit to submit the job."
+     "zh": "使用一个集群作业提交命令提交了这个作业。",
+     "en": "Used a cluster-job submit command to submit the job."
     }
    }
   },
@@ -319,8 +319,8 @@
      "en": "12 distinct articles were selected for the experiment, and the exact literal prefix text (the part given to the model as the prompt) was removed from the human continuation target so there's no overlap. 26 candidate articles were excluded during this selection process."
     },
     "tools": {
-     "zh": "这一步是通过运行 experiment.py 脚本的排期作业完成的。",
-     "en": "This step was carried out as a scheduled job running the experiment.py script."
+     "zh": "这一步是通过运行实验脚本的排期作业完成的。",
+     "en": "This step was carried out as a scheduled job running the experiment script."
     }
    }
   },
@@ -342,8 +342,8 @@
      "en": "Changing GPT-3.5's sampling temperature and the prompt wording may alter the scaling behavior of its surprisal signal."
     },
     "tools": {
-     "zh": "这一步是通过运行 experiment.py 脚本的排期作业完成的。",
-     "en": "This step was carried out as a scheduled job running the experiment.py script."
+     "zh": "这一步是通过运行实验脚本的排期作业完成的。",
+     "en": "This step was carried out as a scheduled job running the experiment script."
     }
    }
   },
@@ -372,8 +372,8 @@
      "en": "All 48 of the planned 48 outputs were completed successfully (consistent with the 12 prefixes x 2 temperatures x 2 prompts factorial design). The API calls for this cost USD 0.0499."
     },
     "tools": {
-     "zh": "这一步是通过运行 experiment.py 脚本的排期作业完成的。",
-     "en": "This step was carried out as a scheduled job running the experiment.py script."
+     "zh": "这一步是通过运行实验脚本的排期作业完成的。",
+     "en": "This step was carried out as a scheduled job running the experiment script."
     }
    }
   },
@@ -401,8 +401,8 @@
      "en": "The locally-run model mistralai/Mistral-7B-Instruct-v0.3 produced all 48 planned outputs."
     },
     "tools": {
-     "zh": "这一步是通过运行 experiment.py 脚本的排期作业完成的。",
-     "en": "This step was carried out as a scheduled job running the experiment.py script."
+     "zh": "这一步是通过运行实验脚本的排期作业完成的。",
+     "en": "This step was carried out as a scheduled job running the experiment script."
     }
    }
   },
@@ -430,8 +430,8 @@
      "en": "The scoring model used is mistralai/Mistral-7B-Instruct-v0.3, given the raw (un-wrapped) prefix as its context; the scorer itself runs at temperature 1, and it scores only the first up to 768 tokens of each target continuation."
     },
     "tools": {
-     "zh": "这一步是通过运行 experiment.py 脚本的排期作业完成的。",
-     "en": "This step was carried out as a scheduled job running the experiment.py script."
+     "zh": "这一步是通过运行实验脚本的排期作业完成的。",
+     "en": "This step was carried out as a scheduled job running the experiment script."
     }
    }
   },
@@ -459,8 +459,8 @@
      "en": "Using mistralai/Mistral-7B-Instruct-v0.3 as the scorer produced a total of 108 surprisal signal sequences."
     },
     "tools": {
-     "zh": "这一步是通过运行 experiment.py 脚本的排期作业完成的。",
-     "en": "This step was carried out as a scheduled job running the experiment.py script."
+     "zh": "这一步是通过运行实验脚本的排期作业完成的。",
+     "en": "This step was carried out as a scheduled job running the experiment script."
     }
    }
   },
@@ -526,8 +526,8 @@
      "en": "Cluster job 1503038 finished with return code 0 (success), took 1584.94 seconds to run, and used four NVIDIA A10 GPUs. It produced 48 GPT-3.5-generated continuations, 48 Mistral-generated continuations, and the 12 human continuations, giving 108 scored surprisal signals in total. Loading the Gemma model threw an OSError, so no Gemma continuations were generated or scored in this run. After this job, cumulative budget usage stood at USD 2.7437215."
     },
     "tools": {
-     "zh": "使用 cluster_job.py wait 等待作业完成，随后查看了 results/run_complete.json 和 results/software.json，并用 budget_status.py 查了预算情况。",
-     "en": "Used cluster_job.py wait to wait for the job, then checked results/run_complete.json and results/software.json, and checked the budget with budget_status.py."
+     "zh": "使用一个集群作业等待命令等待作业完成，随后查看了运行完成状态和软件环境记录，并用一个预算查询命令查了预算情况。",
+     "en": "Used a cluster-job wait command to wait for the job, then checked the run-completion and software-environment records, and checked the budget with a budget-status command."
     }
    }
   },
@@ -639,8 +639,8 @@
      "en": "Changing GPT-3.5's sampling temperature and the prompt wording may alter the scaling behavior of its surprisal signal."
     },
     "tools": {
-     "zh": "这一步是通过运行 experiment.py 脚本的排期作业完成的。",
-     "en": "This step was carried out as a scheduled job running the experiment.py script."
+     "zh": "这一步是通过运行实验脚本的排期作业完成的。",
+     "en": "This step was carried out as a scheduled job running the experiment script."
     }
    }
   },
@@ -669,8 +669,8 @@
      "en": "All 48 of the planned 48 outputs were completed successfully. This time the API calls cost USD 0.0."
     },
     "tools": {
-     "zh": "这一步是通过运行 experiment.py 脚本的排期作业完成的。",
-     "en": "This step was carried out as a scheduled job running the experiment.py script."
+     "zh": "这一步是通过运行实验脚本的排期作业完成的。",
+     "en": "This step was carried out as a scheduled job running the experiment script."
     }
    }
   },
@@ -698,8 +698,8 @@
      "en": "The locally-run model google/gemma-2b produced all 48 planned outputs (succeeding this time, after the earlier Gemma load failure)."
     },
     "tools": {
-     "zh": "这一步是通过运行 experiment.py 脚本的排期作业完成的。",
-     "en": "This step was carried out as a scheduled job running the experiment.py script."
+     "zh": "这一步是通过运行实验脚本的排期作业完成的。",
+     "en": "This step was carried out as a scheduled job running the experiment script."
     }
    }
   },
@@ -727,8 +727,8 @@
      "en": "Using google/gemma-2b as the scorer produced a total of 156 surprisal signal sequences (now including the Gemma-generated continuations as well)."
     },
     "tools": {
-     "zh": "这一步是通过运行 experiment.py 脚本的排期作业完成的。",
-     "en": "This step was carried out as a scheduled job running the experiment.py script."
+     "zh": "这一步是通过运行实验脚本的排期作业完成的。",
+     "en": "This step was carried out as a scheduled job running the experiment script."
     }
    }
   },
@@ -756,8 +756,8 @@
      "en": "Using mistralai/Mistral-7B-Instruct-v0.3 as the scorer again produced a total of 156 surprisal signal sequences, now that Gemma's continuations are included too (up from 108 before Gemma succeeded)."
     },
     "tools": {
-     "zh": "这一步是通过运行 experiment.py 脚本的排期作业完成的。",
-     "en": "This step was carried out as a scheduled job running the experiment.py script."
+     "zh": "这一步是通过运行实验脚本的排期作业完成的。",
+     "en": "This step was carried out as a scheduled job running the experiment script."
     }
    }
   },
