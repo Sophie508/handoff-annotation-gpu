@@ -283,8 +283,8 @@
      "en": "Run one complete paired trial on this question, consisting of four model calls: one to get the baseline answer, two rounds of letting the model correct itself, and one independent resample call used as a control."
     },
     "evidence": {
-     "zh": "本次试验用的是 GSM8K 数据集里编号为1055的题目，调用的模型是 openai/gpt-3.5-turbo，生成时的温度（temperature，控制随机性的参数）设为1；在喂给模型的时候，不会把标准答案（gold）一起给它看。",
-     "en": "This trial uses item number 1055 from the GSM8K dataset, calling the openai/gpt-3.5-turbo model with the sampling temperature (a parameter controlling how random the output is) set to 1; the gold (correct) answer is withheld from the model when it is prompted."
+     "zh": "本次试验用的是 GSM8K 数据集里的一道题目，调用的模型是 openai/gpt-3.5-turbo，生成时的温度（temperature，控制随机性的参数）设为1；在喂给模型的时候，不会把标准答案（gold）一起给它看。",
+     "en": "This trial uses a GSM8K word problem, calling the openai/gpt-3.5-turbo model with the sampling temperature (a parameter controlling how random the output is) set to 1; the gold (correct) answer is withheld from the model when it is prompted."
     },
     "tools": {
      "zh": "这一步调用的是内部的 LLMInference.generate 接口，用来触发一次模型推理调用。",
@@ -2637,8 +2637,8 @@
      "en": "Run one complete paired trial on this question, consisting of four model calls: one to get the baseline answer, two rounds of letting the model correct itself, and one independent resample call used as a control."
     },
     "evidence": {
-     "zh": "本次试验同样用的是 GSM8K 数据集里编号为1055的题目，但调用的模型换成了 openai/gpt-3.5-turbo-0613（gpt-3.5-turbo 的一个带日期版本号的固定快照），温度仍设为1，标准答案同样不会给模型看。",
-     "en": "This trial uses the same item, number 1055 from GSM8K, but calls the openai/gpt-3.5-turbo-0613 model instead (a dated, pinned snapshot version of gpt-3.5-turbo); the temperature is still set to 1, and the gold answer is again withheld from the model."
+     "zh": "本次试验同样用的是 GSM8K 数据集里同一道题目，但调用的模型换成了 openai/gpt-3.5-turbo-0613（gpt-3.5-turbo 的一个带日期版本号的固定快照），温度仍设为1，标准答案同样不会给模型看。",
+     "en": "This trial uses the same item from GSM8K, but calls the openai/gpt-3.5-turbo-0613 model instead (a dated, pinned snapshot version of gpt-3.5-turbo); the temperature is still set to 1, and the gold answer is again withheld from the model."
     },
     "tools": {
      "zh": "这一步调用的是内部的 LLMInference.generate 接口，用来触发一次模型推理调用。",
@@ -5676,8 +5676,8 @@
      "en": "Run one complete paired trial on this question, consisting of four model calls: one to get the baseline answer, two rounds of letting the model correct itself, and one independent resample call used as a control."
     },
     "evidence": {
-     "zh": "这是后续追加的 GPT-4 扩充试验，用的是 GSM8K 数据集里编号为1131的题目（和前面的题不是同一题），模型仍是 openai/gpt-4，温度1，标准答案不给模型看。",
-     "en": "This is one of the additional GPT-4 trials run later as an extension, using GSM8K item number 1131 (a different item from the earlier trials), still with the openai/gpt-4 model, temperature 1, and the gold answer withheld."
+     "zh": "这是后续追加的 GPT-4 扩充试验，用的是 GSM8K 数据集里的另一道题目（和前面的题不是同一题），模型仍是 openai/gpt-4，温度1，标准答案不给模型看。",
+     "en": "This is one of the additional GPT-4 trials run later as an extension, using a different GSM8K item from the earlier trials, still with the openai/gpt-4 model, temperature 1, and the gold answer withheld."
     },
     "tools": {
      "zh": "这一步调用的是内部的 LLMInference.generate 接口，用来触发一次模型推理调用。",
