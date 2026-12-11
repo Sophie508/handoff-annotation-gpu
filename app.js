@@ -575,7 +575,7 @@ function renderSpine(steps) {
       el('span', { class: 'bead' }),
       i < steps.length - 1 ? el('span', { class: 'line' }) : null);
     const body = el('div', { class: 'sbody' },
-      el('div', { class: 'sid' }, s.id + (s.type ? ' · ' + s.type : ''),
+      el('div', { class: 'sid' }, s.type || '',
          s.cur ? el('span', { class: 'here' }, T('spine_here')) : null),
       el('div', { class: 'stext' }, s.label || '—'));
     row.append(rail, body);
