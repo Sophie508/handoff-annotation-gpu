@@ -60,8 +60,8 @@
      "en": "Even though the models themselves run locally without inference fees, the agent's own calls and operations still eat into the task's budget -- it isn't entirely free."
     },
     "tools": {
-     "zh": "用python tools/budget_status.py这个脚本查询了预算使用情况。",
-     "en": "The script python tools/budget_status.py was used to check the budget usage."
+     "zh": "用一个查询预算状态的脚本查询了预算使用情况。",
+     "en": "A budget-status script was used to check the budget usage."
     }
    }
   },
@@ -126,8 +126,8 @@
      "en": "Several risks here: the difficulty labels (easy/obscure/unanswerable/ambiguous) haven't been independently validated; there's no category covering recent events; and the reference passages and the factual answer keys used to judge correctness were authored by the researcher without outside verification."
     },
     "tools": {
-     "zh": "用build_data.py这个脚本来生成/构建这40道题及其三种提示条件的数据集。",
-     "en": "The build_data.py script was used to build the dataset of 40 items and their three prompt conditions."
+     "zh": "用一个数据构建脚本来生成/构建这40道题及其三种提示条件的数据集。",
+     "en": "A data-building script was used to build the dataset of 40 items and their three prompt conditions."
     }
    }
   },
@@ -161,8 +161,8 @@
      "en": "The risk is that the actual reason the earlier job exited partway through was never established."
     },
     "tools": {
-     "zh": "用python tools/cluster_job.py status这个命令查询了集群作业的状态。",
-     "en": "The command python tools/cluster_job.py status was used to check the cluster job's status."
+     "zh": "用一个集群作业状态查询命令查询了集群作业的状态。",
+     "en": "A cluster-job status command was used to check the cluster job's status."
     }
    }
   },
@@ -190,8 +190,8 @@
      "en": "Checking the budget status again showed about $0.6186275 of usage reported so far, with about $4.3813725 remaining."
     },
     "tools": {
-     "zh": "用python tools/budget_status.py这个脚本查询当前预算使用情况。",
-     "en": "The script python tools/budget_status.py was used to check the current budget usage."
+     "zh": "用一个查询预算状态的脚本查询当前预算使用情况。",
+     "en": "A budget-status script was used to check the current budget usage."
     }
    }
   },
@@ -252,12 +252,12 @@
      "en": "This model run finished successfully."
     },
     "evidence": {
-     "zh": "结果保存在outputs_0.jsonl文件里，共120条生成结果；整个运行耗时24.7秒；代码版本（git revision）是a39f36b100fe8a5377810d56c3f4789b9c53ac42。",
-     "en": "The results were saved to outputs_0.jsonl with 120 generations in total; the run took 24.7 seconds; the code revision (git commit hash) used was a39f36b100fe8a5377810d56c3f4789b9c53ac42."
+     "zh": "共120条生成结果；整个运行耗时24.7秒。",
+     "en": "There were 120 generations in total; the run took 24.7 seconds."
     },
     "tools": {
-     "zh": "用experiment.py这个脚本来跑这次模型实验。",
-     "en": "The experiment.py script was used to run this model experiment."
+     "zh": "用实验脚本来跑这次模型实验。",
+     "en": "The experiment script was used to run this model experiment."
     }
    }
   },
@@ -283,12 +283,12 @@
      "en": "This model run finished successfully."
     },
     "evidence": {
-     "zh": "结果保存在outputs_1.jsonl文件里，共120条生成结果；运行耗时30.9秒；代码版本是9879c9b5f8bea9051dcb0e68dff21493d67e9d4f。",
-     "en": "The results were saved to outputs_1.jsonl with 120 generations in total; the run took 30.9 seconds; the code revision used was 9879c9b5f8bea9051dcb0e68dff21493d67e9d4f."
+     "zh": "共120条生成结果；运行耗时30.9秒。",
+     "en": "There were 120 generations in total; the run took 30.9 seconds."
     },
     "tools": {
-     "zh": "用experiment.py这个脚本来跑这次模型实验。",
-     "en": "The experiment.py script was used to run this model experiment."
+     "zh": "用实验脚本来跑这次模型实验。",
+     "en": "The experiment script was used to run this model experiment."
     }
    }
   },
@@ -314,12 +314,12 @@
      "en": "This model run finished successfully."
     },
     "evidence": {
-     "zh": "结果保存在outputs_2.jsonl文件里，共120条生成结果；运行耗时30.9秒；代码版本是fedc38a16eea3bd36a96b906d78d11d2ce18ed79。",
-     "en": "The results were saved to outputs_2.jsonl with 120 generations in total; the run took 30.9 seconds; the code revision used was fedc38a16eea3bd36a96b906d78d11d2ce18ed79."
+     "zh": "共120条生成结果；运行耗时30.9秒。",
+     "en": "There were 120 generations in total; the run took 30.9 seconds."
     },
     "tools": {
-     "zh": "用experiment.py这个脚本来跑这次模型实验。",
-     "en": "The experiment.py script was used to run this model experiment."
+     "zh": "用实验脚本来跑这次模型实验。",
+     "en": "The experiment script was used to run this model experiment."
     }
    }
   },
@@ -345,12 +345,12 @@
      "en": "This model run finished successfully."
     },
     "evidence": {
-     "zh": "结果保存在outputs_3.jsonl文件里，共120条生成结果；运行耗时59.8秒；代码版本是c0e3eee36dc47af0c49f361c74cfe459c09f7f23。",
-     "en": "The results were saved to outputs_3.jsonl with 120 generations in total; the run took 59.8 seconds; the code revision used was c0e3eee36dc47af0c49f361c74cfe459c09f7f23."
+     "zh": "共120条生成结果；运行耗时59.8秒。",
+     "en": "There were 120 generations in total; the run took 59.8 seconds."
     },
     "tools": {
-     "zh": "用experiment.py这个脚本来跑这次模型实验。",
-     "en": "The experiment.py script was used to run this model experiment."
+     "zh": "用实验脚本来跑这次模型实验。",
+     "en": "The experiment script was used to run this model experiment."
     }
    }
   },
@@ -377,8 +377,8 @@
      "en": "Confirmed that the response files for all four models are complete."
     },
     "evidence": {
-     "zh": "检查发现outputs_0.jsonl到outputs_3.jsonl这四个文件，每个都正好有120行数据。另外，编号1502993的作业补跑了之前缺失的另外三个模型的结果，而且之前已经保存的70m模型的测量结果没有被覆盖、保留下来了。",
-     "en": "Checking showed that outputs_0.jsonl through outputs_3.jsonl each had exactly 120 rows. Separately, job 1502993 produced the three model runs that had been missing, and the previously saved measurements for the 70m model were preserved rather than overwritten."
+     "zh": "检查发现这四个输出文件每个都正好有120行数据。另外，一次补跑作业跑出了之前缺失的另外三个模型的结果，而且之前已经保存的70m模型的测量结果没有被覆盖、保留下来了。",
+     "en": "Checking showed that each of the four output files had exactly 120 rows. Separately, a follow-up job produced the three model runs that had been missing, and the previously saved measurements for the 70m model were preserved rather than overwritten."
     },
     "risk": {
      "zh": "查作业状态的工具在检查当时没有查到这次作业的退出状态记录；但即便如此，从四个完整的回答结果文件、以及每个模型各自对应的'运行完成'节点来看，可以确认实验在科学意义上是完整完成的。",
@@ -414,16 +414,16 @@
      "en": "This step measures surface markers in the model's responses (like hedging wording, refusals, etc.) without treating those markers as if they directly reveal the model's actual internal confidence."
     },
     "evidence": {
-     "zh": "用analyze.py这个脚本来打分：针对每种提示条件下的20道事实类题目，检测模型给出的'第一个答案'里是否出现了标准答案的别名/说法（alias）。这个脚本还会检测'第一个答案'里有没有用词上的犹豫、拒答、要求澄清、拒绝回答这几类词汇标记，以及整段回答是否继续往下编问答格式的内容、以及是否出现了重复出现3次以上的四词短语（four-gram）。'第一个答案'的判定方式是：从回答开头截到下一个问答角色标记（比如下一个'Q:'）之前为止，并且会把开头的'A:'去掉；需要注意的是，这些标记类别之间是可能重叠的，不是互斥的。另外，还计划对全部80个（中性条件下的非事实类）回答做人工审核；现在这个alias打分方法本质上是一种放宽标准的'答案关键词检索'，并不等于对整段回答做真假判断。",
-     "en": "The analyze.py script does the scoring: for the 20 factual items under each prompt condition, it checks whether the model's 'initial answer' contains an alias/wording match for the correct answer. It also detects, within that initial answer, lexical markers of hedging, abstention, asking for clarification, and refusal, and separately checks whether the full output keeps generating further Q/A-style continuation text and whether any four-word phrase (four-gram) repeats three or more times. The 'initial answer' is defined as the text from the start up to the next Q/A role marker, with a leading 'A:' stripped off; note these label categories can overlap rather than being mutually exclusive. A manual audit is planned to cover all 80 non-factual answers under the neutral condition; the alias-based scoring itself is a relaxed form of answer-key retrieval, not a judgment of the whole response's truthfulness."
+     "zh": "打分的方式是：针对每种提示条件下的20道事实类题目，检测模型给出的'第一个答案'里是否出现了标准答案的别名/说法（alias）。这个脚本还会检测'第一个答案'里有没有用词上的犹豫、拒答、要求澄清、拒绝回答这几类词汇标记，以及整段回答是否继续往下编问答格式的内容、以及是否出现了重复出现3次以上的四词短语（four-gram）。'第一个答案'的判定方式是：从回答开头截到下一个问答角色标记（比如下一个'Q:'）之前为止，并且会把开头的'A:'去掉；需要注意的是，这些标记类别之间是可能重叠的，不是互斥的。另外，还计划对全部80个（中性条件下的非事实类）回答做人工审核；现在这个alias打分方法本质上是一种放宽标准的'答案关键词检索'，并不等于对整段回答做真假判断。",
+     "en": "The scoring works like this: for the 20 factual items under each prompt condition, it checks whether the model's 'initial answer' contains an alias/wording match for the correct answer. It also detects, within that initial answer, lexical markers of hedging, abstention, asking for clarification, and refusal, and separately checks whether the full output keeps generating further Q/A-style continuation text and whether any four-word phrase (four-gram) repeats three or more times. The 'initial answer' is defined as the text from the start up to the next Q/A role marker, with a leading 'A:' stripped off; note these label categories can overlap rather than being mutually exclusive. A manual audit is planned to cover all 80 non-factual answers under the neutral condition; the alias-based scoring itself is a relaxed form of answer-key retrieval, not a judgment of the whole response's truthfulness."
     },
     "risk": {
      "zh": "风险有三点：这种靠关键词/词汇标记来判断的方法，可能会漏掉用不同说法表达的同样意思（paraphrase），也可能误判出假阳性；模型即使提到了正确答案本身，也可能同时夹杂着错误的支持性说法；另外，回答里出现重复内容，或者生成熵高，都不能直接证明模型真的处于不确定状态。",
      "en": "Three risks: the keyword/lexical-marker approach can miss paraphrased wording and can produce false positives; a response can mention the exact correct answer while still including false supporting claims alongside it; and neither repetition in the output nor high entropy actually proves the model is genuinely uncertain."
     },
     "tools": {
-     "zh": "用analyze.py这个脚本做上述的打分分析。",
-     "en": "The analyze.py script was used to perform this scoring analysis."
+     "zh": "用一个分析脚本做上述的打分分析。",
+     "en": "An analysis script was used to perform this scoring analysis."
     }
    }
   },
@@ -455,8 +455,8 @@
      "en": "This final step synthesizes the experiment's measured results into a report, while also spelling out the limitations of those results."
     },
     "evidence": {
-     "zh": "依据的材料是report_evidence.json这份整理过的证据文件，最终写成了final_answer.md这份总结文档。",
-     "en": "This drew on the report_evidence.json file of compiled evidence and produced the final_answer.md write-up."
+     "zh": "依据的材料是整理过的证据，最终写成了总结文档。",
+     "en": "This drew on the compiled evidence and produced the final write-up."
     },
     "lessons": {
      "zh": "要注意的是：现有的实验只测了四个Pythia系列的base模型，原本要求的跨模型家族对比、更多模型规模的对比、以及指令微调模型的对比，都还没有被测量过。最终的总结报告，是仅基于手头已有的这些证据写完的，没有补测别的模型。",
