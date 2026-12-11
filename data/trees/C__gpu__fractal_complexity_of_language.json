@@ -522,8 +522,8 @@
      "en": "The recovered GPU run completed successfully and produced real measurements on actual language data."
     },
     "evidence": {
-     "zh": "集群作业 1503038 以返回码 0（成功）结束，运行耗时 1584.94 秒，使用了四块 NVIDIA A10 GPU。该作业产出了 48 条 GPT-3.5 生成的续写、48 条 Mistral 生成的续写，以及 12 条人类续写，合计打分出 108 条惊讶度信号。加载 Gemma 模型时报出了 OSError，因此这次作业没有生成或打分任何 Gemma 的续写。本次作业结束后，累计花费达到 2.7437215 美元。",
-     "en": "Cluster job 1503038 finished with return code 0 (success), took 1584.94 seconds to run, and used four NVIDIA A10 GPUs. It produced 48 GPT-3.5-generated continuations, 48 Mistral-generated continuations, and the 12 human continuations, giving 108 scored surprisal signals in total. Loading the Gemma model threw an OSError, so no Gemma continuations were generated or scored in this run. After this job, cumulative budget usage stood at USD 2.7437215."
+     "zh": "这次集群作业以返回码 0（成功）结束，运行耗时 1584.94 秒，使用了四块 NVIDIA A10 GPU。该作业产出了 48 条 GPT-3.5 生成的续写、48 条 Mistral 生成的续写，以及 12 条人类续写，合计打分出 108 条惊讶度信号。加载 Gemma 模型时报出了 OSError，因此这次作业没有生成或打分任何 Gemma 的续写。本次作业结束后，累计花费达到 2.7437215 美元。",
+     "en": "This cluster job finished with return code 0 (success), took 1584.94 seconds to run, and used four NVIDIA A10 GPUs. It produced 48 GPT-3.5-generated continuations, 48 Mistral-generated continuations, and the 12 human continuations, giving 108 scored surprisal signals in total. Loading the Gemma model threw an OSError, so no Gemma continuations were generated or scored in this run. After this job, cumulative budget usage stood at USD 2.7437215."
     },
     "tools": {
      "zh": "使用一个集群作业等待命令等待作业完成，随后查看了运行完成状态和软件环境记录，并用一个预算查询命令查了预算情况。",
