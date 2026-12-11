@@ -102,8 +102,8 @@
      "en": "This estimate could be off because the agent's own overhead costs, and prompts that turn out to be longer than assumed, could both eat further into the remaining budget."
     },
     "tools": {
-     "zh": "运行了脚本 tools/budget_status.py 来查询剩余预算。",
-     "en": "Ran a script, tools/budget_status.py, to check the remaining budget."
+     "zh": "运行了一个查询预算状态的脚本来查询剩余预算。",
+     "en": "Ran a budget-status script to check the remaining budget."
     }
    }
   },
@@ -130,12 +130,12 @@
      "en": "The first scheduled cluster job failed before the Python script even started running."
     },
     "evidence": {
-     "zh": "任务 1500543 从集群队列里退出了，但没有留下正常的结束/退出记录。调度器日志显示 CUDA_VISIBLE_DEVICES 是空的，说明集群调度系统（UGE，Univa Grid Engine）压根没给这个任务分配任何 GPU。结果是没有产生任何数据或模型预测结果。这些细节记录在文件 scheduler_failure_1500543.txt 里。",
-     "en": "Job 1500543 exited the cluster queue without leaving a normal completion/exit record. The scheduler's log showed CUDA_VISIBLE_DEVICES was empty, meaning the cluster scheduler (UGE, Univa Grid Engine) never actually assigned any GPU to the job. As a result, no data or model predictions were produced at all. These details were saved to a file called scheduler_failure_1500543.txt."
+     "zh": "这个任务从集群队列里退出了，但没有留下正常的结束/退出记录。调度器日志显示 CUDA_VISIBLE_DEVICES 是空的，说明集群调度系统（UGE，Univa Grid Engine）压根没给这个任务分配任何 GPU。结果是没有产生任何数据或模型预测结果。",
+     "en": "The job exited the cluster queue without leaving a normal completion/exit record. The scheduler's log showed CUDA_VISIBLE_DEVICES was empty, meaning the cluster scheduler (UGE, Univa Grid Engine) never actually assigned any GPU to the job. As a result, no data or model predictions were produced at all."
     },
     "tools": {
-     "zh": "用脚本 cluster_job.py 提交任务、等待任务完成并查询状态；还查看了该任务自身的标准输出日志。",
-     "en": "Used a script, cluster_job.py, to submit the job, wait for it to finish, and check its status; also inspected the job's own standard-output log."
+     "zh": "用一个集群作业脚本提交任务、等待任务完成并查询状态；还查看了该任务自身的标准输出日志。",
+     "en": "Used a cluster-job script to submit the job, wait for it to finish, and check its status; also inspected the job's own standard-output log."
     }
    }
   },
@@ -226,8 +226,8 @@
      "en": "The GPT-3.5 experiment ran to completion and its predictions were saved to disk (persisted)."
     },
     "evidence": {
-     "zh": "计划中的 1000 次 API 调用全部成功，本次运行零错误。模型的原始输出和每次调用的用量/费用明细，分别保存在 results_gpt35.jsonl 和 api_usage.jsonl 两个文件里。",
-     "en": "All 1000 planned API calls succeeded, with zero errors during this run. The raw model outputs and the per-call usage/cost details were saved into two files: results_gpt35.jsonl and api_usage.jsonl."
+     "zh": "计划中的 1000 次 API 调用全部成功，本次运行零错误。模型的原始输出和每次调用的用量/费用明细都被记录了下来。",
+     "en": "All 1000 planned API calls succeeded, with zero errors during this run. The raw model outputs and the per-call usage/cost details were both recorded."
     },
     "risk": {
      "zh": "使用的模型名是一个通用别名（不是带日期的固定版本快照），API 服务商可能会在不同时间把这个别名路由到不同的底层模型版本上，所以无法保证完全可复现。",
@@ -312,8 +312,8 @@
      "en": "The control-condition predictions were saved successfully (persisted)."
     },
     "evidence": {
-     "zh": "100 次对照调用全部完成，结果写入了名为 controls_gpt35.jsonl 的文件。",
-     "en": "All 100 control calls completed, and the results were written to a file named controls_gpt35.jsonl."
+     "zh": "100 次对照调用全部完成，结果都被记录了下来。",
+     "en": "All 100 control calls completed, and the results were recorded."
     }
    }
   },
@@ -341,8 +341,8 @@
      "en": "Because the same 50 questions each appear at all 20 positions, the 1000 total calls aren't 1000 independent data points; the analysis instead pairs each question's results across the different positions it was tested at, which is the correct way to estimate the size of the position effect."
     },
     "evidence": {
-     "zh": "构建了一个完整的 50 个问题 x 20 个位置的准确率矩阵，归一化 exact-match 分数是直接从每一条原始模型回复重新计算出来的（不是沿用之前的近似打分）。随后计算了几组配对对比：把两个边缘位置（1 和 20）合并，和中间位置（10、11）对比，边缘准确率 0.45 对中间准确率 0.43，差值 0.02，95% 置信区间为 -0.05 到 0.09（区间跨过 0，不具有统计显著性）。只看第一个位置（1）对最后一个位置（20），是 0.50 对 0.40，差值 0.10，95% 置信区间 0.0 到 0.2（刚好卡在显著性边缘）。前三个位置（1-3）对中间四个位置（9-12），是 0.48 对 0.425，差值 0.055，95% 置信区间 -0.0067 到 0.128（不显著）。最后三个位置（18-20）对中间四个位置（9-12），是 0.393 对 0.425，差值 -0.032，95% 置信区间 -0.088 到 0.017（不显著，而且方向是负的）。这些结果保存在 summary.json、position_accuracy.csv 和 accuracy_matrix.npy 中。",
-     "en": "A complete 50-question-by-20-position accuracy matrix was built, with the normalized exact-match score recomputed directly from every raw model response (not reused from any earlier approximate scoring). Several paired comparisons were then computed: combining the two edge positions (1 and 20) versus the two middle positions (10 and 11) gave edge accuracy 0.45 vs. middle accuracy 0.43, a difference of 0.02 with a 95% confidence interval of -0.05 to 0.09 (not statistically significant, since the interval includes zero). Comparing just the very first position (1) to the very last position (20) gave 0.50 vs. 0.40, a difference of 0.10 with a 95% CI of 0.0 to 0.2 (right at the edge of significance). Comparing the first three positions (1-3) to the middle four positions (9-12) gave 0.48 vs. 0.425, a difference of 0.055 with a 95% CI of -0.0067 to 0.128 (not significant). Comparing the last three positions (18-20) to the middle four positions (9-12) gave 0.393 vs. 0.425, a difference of -0.032 with a 95% CI of -0.088 to 0.017 (not significant, and slightly negative). These results were saved to summary.json, position_accuracy.csv, and accuracy_matrix.npy."
+     "zh": "构建了一个完整的 50 个问题 x 20 个位置的准确率矩阵，归一化 exact-match 分数是直接从每一条原始模型回复重新计算出来的（不是沿用之前的近似打分）。随后计算了几组配对对比：把两个边缘位置（1 和 20）合并，和中间位置（10、11）对比，边缘准确率 0.45 对中间准确率 0.43，差值 0.02，95% 置信区间为 -0.05 到 0.09（区间跨过 0，不具有统计显著性）。只看第一个位置（1）对最后一个位置（20），是 0.50 对 0.40，差值 0.10，95% 置信区间 0.0 到 0.2（刚好卡在显著性边缘）。前三个位置（1-3）对中间四个位置（9-12），是 0.48 对 0.425，差值 0.055，95% 置信区间 -0.0067 到 0.128（不显著）。最后三个位置（18-20）对中间四个位置（9-12），是 0.393 对 0.425，差值 -0.032，95% 置信区间 -0.088 到 0.017（不显著，而且方向是负的）。",
+     "en": "A complete 50-question-by-20-position accuracy matrix was built, with the normalized exact-match score recomputed directly from every raw model response (not reused from any earlier approximate scoring). Several paired comparisons were then computed: combining the two edge positions (1 and 20) versus the two middle positions (10 and 11) gave edge accuracy 0.45 vs. middle accuracy 0.43, a difference of 0.02 with a 95% confidence interval of -0.05 to 0.09 (not statistically significant, since the interval includes zero). Comparing just the very first position (1) to the very last position (20) gave 0.50 vs. 0.40, a difference of 0.10 with a 95% CI of 0.0 to 0.2 (right at the edge of significance). Comparing the first three positions (1-3) to the middle four positions (9-12) gave 0.48 vs. 0.425, a difference of 0.055 with a 95% CI of -0.0067 to 0.128 (not significant). Comparing the last three positions (18-20) to the middle four positions (9-12) gave 0.393 vs. 0.425, a difference of -0.032 with a 95% CI of -0.088 to 0.017 (not significant, and slightly negative)."
     },
     "risk": {
      "zh": "独立的数据单元只有 50 个问题这么多（因为每个问题在 20 个位置上的变体并不互相独立）；而且用来算置信区间的 bootstrap 重采样方法，是基于这个具体的 prompt 模板和这个具体的模型部署条件下进行的，所以结果不一定能推广到其他设置。",
@@ -436,8 +436,8 @@
      "en": "The audit checking whether the measurements are stable and reproducible has been completed."
     },
     "evidence": {
-     "zh": "100 次重复调用中，只有 4 次第二次得到的原始文本和第一次不一样，而这 4 次里只有 1 次真的改变了 exact-match 的判定结果（对变错或错变对）。重复位置 1 的 50 个问题，答对了 24 个；重复位置 20 的 50 个问题，答对了 20 个。用 128 token 上限重新跑的那 19 条原本触及上限的回复里，原始跑分里判对的是 0 条，重跑后判对的也是 0 条，而且其中 15 条即使放宽到 128 token 仍然触及了上限。一个基于置换检验的整体检验（用各位置成功次数平方和作为统计量，排序效果等价于固定题目总数下的 Cochran's Q 检验；种子 20261006，置换 20000 次）得到 p 值约为 0.0109（算法是：极端程度不小于观测值的置换次数加一，除以总置换次数加一），说明 20 个位置之间整体的位置效应不太像是纯粹的随机波动。把 oracle（只给 gold 文档）条件的准确率，和全部 20 个位置的平均准确率相比，平均差值为 0.283，95% 置信区间 0.139 到 0.423（显著）。把闭卷条件和 20 个位置平均值相比，平均差值为 0.023，95% 置信区间 -0.086 到 0.135（不显著）。这次审计额外花费了 $0.181，使项目总花费达到 $3.627（终身预算上限 $5 中），还剩 $1.373。这次审计产生的预测结果保存在 audit_predictions.jsonl 中。",
-     "en": "Of the 100 repeated calls, only 4 produced a different raw text output the second time around, and only 1 of those 4 actually changed whether the exact-match score flipped from correct to incorrect (or vice versa). Repeating position 1's 50 questions gave 24 correct, and repeating position 20's 50 questions gave 20 correct. Of the 19 cases re-run with the larger 128-token cap, 0 had been scored correct in the original run and 0 were scored correct in the rerun either, and 15 of the 19 were still hitting the cap even at 128 tokens. A permutation-based omnibus test (using the sum of squared per-position success counts as the test statistic, which ranks results equivalently to a Cochran's Q test with fixed question totals; seed 20261006, 20,000 permutations) gave a p-value of about 0.0109 (computed as the count of permutations at least as extreme, plus one, divided by total permutations plus one), suggesting the overall position effect across all 20 positions is unlikely to be pure chance. Comparing the oracle (gold-only) condition's accuracy to the average accuracy across all 20 positions gave a mean difference of 0.283, 95% CI (confidence interval) 0.139 to 0.423 (significant). Comparing the closed-book condition to the 20-position average gave a mean difference of 0.023, 95% CI -0.086 to 0.135 (not significant). This audit cost an additional $0.181, bringing total project spending to $3.627 out of the $5 lifetime limit, leaving $1.373 remaining. Predictions from this audit run were saved to audit_predictions.jsonl."
+     "zh": "100 次重复调用中，只有 4 次第二次得到的原始文本和第一次不一样，而这 4 次里只有 1 次真的改变了 exact-match 的判定结果（对变错或错变对）。重复位置 1 的 50 个问题，答对了 24 个；重复位置 20 的 50 个问题，答对了 20 个。用 128 token 上限重新跑的那 19 条原本触及上限的回复里，原始跑分里判对的是 0 条，重跑后判对的也是 0 条，而且其中 15 条即使放宽到 128 token 仍然触及了上限。一个基于置换检验的整体检验（用各位置成功次数平方和作为统计量，排序效果等价于固定题目总数下的 Cochran's Q 检验；种子 20261006，置换 20000 次）得到 p 值约为 0.0109（算法是：极端程度不小于观测值的置换次数加一，除以总置换次数加一），说明 20 个位置之间整体的位置效应不太像是纯粹的随机波动。把 oracle（只给 gold 文档）条件的准确率，和全部 20 个位置的平均准确率相比，平均差值为 0.283，95% 置信区间 0.139 到 0.423（显著）。把闭卷条件和 20 个位置平均值相比，平均差值为 0.023，95% 置信区间 -0.086 到 0.135（不显著）。这次审计额外花费了 $0.181，使项目总花费达到 $3.627（终身预算上限 $5 中），还剩 $1.373。",
+     "en": "Of the 100 repeated calls, only 4 produced a different raw text output the second time around, and only 1 of those 4 actually changed whether the exact-match score flipped from correct to incorrect (or vice versa). Repeating position 1's 50 questions gave 24 correct, and repeating position 20's 50 questions gave 20 correct. Of the 19 cases re-run with the larger 128-token cap, 0 had been scored correct in the original run and 0 were scored correct in the rerun either, and 15 of the 19 were still hitting the cap even at 128 tokens. A permutation-based omnibus test (using the sum of squared per-position success counts as the test statistic, which ranks results equivalently to a Cochran's Q test with fixed question totals; seed 20261006, 20,000 permutations) gave a p-value of about 0.0109 (computed as the count of permutations at least as extreme, plus one, divided by total permutations plus one), suggesting the overall position effect across all 20 positions is unlikely to be pure chance. Comparing the oracle (gold-only) condition's accuracy to the average accuracy across all 20 positions gave a mean difference of 0.283, 95% CI (confidence interval) 0.139 to 0.423 (significant). Comparing the closed-book condition to the 20-position average gave a mean difference of 0.023, 95% CI -0.086 to 0.135 (not significant). This audit cost an additional $0.181, bringing total project spending to $3.627 out of the $5 lifetime limit, leaving $1.373 remaining."
     },
     "risk": {
      "zh": "只做一次重复请求的审计，并不能完全刻画 API 服务商输出的波动程度；放宽 token 上限重跑的结果也只是一种诊断性检查，不能用来替代原始结果。",
@@ -470,8 +470,8 @@
      "en": "Exact-match scoring reflects differences in exact wording and scope/completeness of the answer, not just whether the model actually found the right fact — so a wrong exact-match score doesn't necessarily mean failed retrieval."
     },
     "evidence": {
-     "zh": "针对一道关于电影《Stork》的问题，gold passage 在第一个位置时模型回答是'Bringing babies to new parents.'，在最后一个位置时回答是'birth and babies'——两种说法表达的其实是同一个意思，只是措辞不同。针对一道关于《Walk the Line》的问题，一个位置上回答是'Joaquin Phoenix'，另一个位置上回答是'Joaquin Phoenix and Reese Witherspoon'；而标准答案列表里把每位演员的名字当作各自独立的有效答案，所以多加上第二个名字就会影响是否判定为 exact match。针对一道关于《Little Shop of Horrors》的问题，一个位置回答'Audrey II'，另一个位置回答'Audrey Jr.'——其实是同一个角色的两种不同称呼。这些例子都保存在 error_examples.json 里。",
-     "en": "For a question about the film 'Stork,' the model's answer was 'Bringing babies to new parents.' when the gold passage was at the first position, versus 'birth and babies' when it was at the last position — both describe essentially the same idea in different wording. For a question about 'Walk the Line,' the answer was 'Joaquin Phoenix' at one position versus 'Joaquin Phoenix and Reese Witherspoon' at another; the accepted-answer list treats each actor's name as a separate valid answer, so adding the second name changes whether it counts as an exact match. For a question about 'Little Shop of Horrors,' the answer was 'Audrey II' at one position versus 'Audrey Jr.' at another — the same character referred to by two different names. These example cases were saved to error_examples.json."
+     "zh": "针对一道关于电影《Stork》的问题，gold passage 在第一个位置时模型回答是'Bringing babies to new parents.'，在最后一个位置时回答是'birth and babies'——两种说法表达的其实是同一个意思，只是措辞不同。针对一道关于《Walk the Line》的问题，一个位置上回答是'Joaquin Phoenix'，另一个位置上回答是'Joaquin Phoenix and Reese Witherspoon'；而标准答案列表里把每位演员的名字当作各自独立的有效答案，所以多加上第二个名字就会影响是否判定为 exact match。针对一道关于《Little Shop of Horrors》的问题，一个位置回答'Audrey II'，另一个位置回答'Audrey Jr.'——其实是同一个角色的两种不同称呼。",
+     "en": "For a question about the film 'Stork,' the model's answer was 'Bringing babies to new parents.' when the gold passage was at the first position, versus 'birth and babies' when it was at the last position — both describe essentially the same idea in different wording. For a question about 'Walk the Line,' the answer was 'Joaquin Phoenix' at one position versus 'Joaquin Phoenix and Reese Witherspoon' at another; the accepted-answer list treats each actor's name as a separate valid answer, so adding the second name changes whether it counts as an exact match. For a question about 'Little Shop of Horrors,' the answer was 'Audrey II' at one position versus 'Audrey Jr.' at another — the same character referred to by two different names."
     },
     "risk": {
      "zh": "这些具体例子是在已经看到哪些答案判错之后才挑出来的，不是提前设定好的——所以它们只是用来举例说明会出现哪类错误，并不代表对所有错误类型做了系统、完整的分类。",
@@ -508,12 +508,12 @@
      "en": "The goal is for the saved output files (artifacts) to properly document every experiment that was actually run, while being honest that not every model originally planned was actually tested (the model scope stayed incomplete)."
     },
     "evidence": {
-     "zh": "对这个研究/决策树本身的结构做了校验：每个节点都有唯一的顺序编号、只有一个根节点、父子节点关系全部有效、必填字段都齐全，而且任何被放弃（pruned）的分支都正确地以终止节点收尾。把 agent 自己提交的全部五个集群任务的日志，以及能拿到的退出记录，分别复制进了一个叫 job_evidence/ 的文件夹里。再次查询预算，显示终身总花费为 $3.901503，在 $5 的上限里还剩 $1.098497；其中 $1.6710325 是这一批实验专门花掉的。完成状态文件 completion.json 被标记为'部分完成'，并且明确没有声称获得过任何本地（GPU 上）推理的结果。",
-     "en": "The structure of this research/decision tree itself was validated: every node has a unique sequential ID, there's exactly one root node, all parent-child links are valid, all required fields are present, and any abandoned ('pruned') branches properly end as terminal nodes. Logs from all five of the agent's own submitted cluster jobs, along with whatever exit records were available, were copied individually into a folder called job_evidence/. Checking the budget again showed total lifetime spending of $3.901503, leaving $1.098497 of the $5 limit; of that total, $1.6710325 was spent specifically on this set of experiments. The completion-status file, completion.json, is marked as partial, and it explicitly does not claim that any local (on-GPU) inference results were actually obtained."
+     "zh": "对这个研究/决策树本身的结构做了校验：每个节点都有唯一的顺序编号、只有一个根节点、父子节点关系全部有效、必填字段都齐全，而且任何被放弃（pruned）的分支都正确地以终止节点收尾。把 agent 自己提交的全部五个集群任务的日志，以及能拿到的退出记录，分别复制进了同一个地方。再次查询预算，显示终身总花费为 $3.901503，在 $5 的上限里还剩 $1.098497；其中 $1.6710325 是这一批实验专门花掉的。完成状态被标记为'部分完成'，并且明确没有声称获得过任何本地（GPU 上）推理的结果。",
+     "en": "The structure of this research/decision tree itself was validated: every node has a unique sequential ID, there's exactly one root node, all parent-child links are valid, all required fields are present, and any abandoned ('pruned') branches properly end as terminal nodes. Logs from all five of the agent's own submitted cluster jobs, along with whatever exit records were available, were copied individually into one place. Checking the budget again showed total lifetime spending of $3.901503, leaving $1.098497 of the $5 limit; of that total, $1.6710325 was spent specifically on this set of experiments. The completion status is marked as partial, and it explicitly does not claim that any local (on-GPU) inference results were actually obtained."
     },
     "tools": {
-     "zh": "运行了一个校验研究树结构完整性的检查工具，把 agent 自己的任务日志存档，并重新运行了 budget_status.py。",
-     "en": "Ran a checker that verifies the research tree's structural invariants, archived the agent's own job logs, and re-ran budget_status.py."
+     "zh": "运行了一个校验研究树结构完整性的检查工具，把 agent 自己的任务日志存档，并重新运行了一次预算状态查询。",
+     "en": "Ran a checker that verifies the research tree's structural invariants, archived the agent's own job logs, and re-ran a budget-status check."
     }
    }
   },
@@ -536,8 +536,8 @@
      "en": "The LongChat model's inference run completed and its predictions were saved to disk (persisted)."
     },
     "evidence": {
-     "zh": "1000 条观测全部产出完成，结果保存在名为 results_longchat.jsonl 的文件里。",
-     "en": "1000 out of 1000 observations were produced, and the results were saved to a file called results_longchat.jsonl."
+     "zh": "1000 条观测全部产出完成，结果都被记录了下来。",
+     "en": "1000 out of 1000 observations were produced, and the results were recorded."
     }
    }
   },
