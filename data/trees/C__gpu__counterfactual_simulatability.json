@@ -133,8 +133,8 @@
      "en": "Hypothesis that the scheduled data-preparation job can run successfully using the wrapper script that was already provided."
     },
     "evidence": {
-     "zh": "提交的任务（job 编号 1499986）在还没进入 Python 代码执行阶段就失败了：失败原因是环境变量 CUDA_VISIBLE_DEVICES（用于指定可用的 GPU 设备）没有被设置，导致任务直接失败，数据准备和推理都完全没有执行。",
-     "en": "Submitted job 1499986 failed before Python even started running: the CUDA_VISIBLE_DEVICES environment variable (which specifies which GPU devices the job can use) was never set, so the job failed immediately and no data preparation or inference ran at all."
+     "zh": "提交的任务在还没进入 Python 代码执行阶段就失败了：失败原因是环境变量 CUDA_VISIBLE_DEVICES（用于指定可用的 GPU 设备）没有被设置，导致任务直接失败，数据准备和推理都完全没有执行。",
+     "en": "The submitted job failed before Python even started running: the CUDA_VISIBLE_DEVICES environment variable (which specifies which GPU devices the job can use) was never set, so the job failed immediately and no data preparation or inference ran at all."
     },
     "tools": {
      "zh": "用到的工具：一个集群作业提交脚本的 submit 子命令（用来把任务提交到计算集群）、它的 wait 子命令（用来等待任务跑完）、以及查看该任务自己输出的标准输出日志（stdout）来确认失败原因。",
