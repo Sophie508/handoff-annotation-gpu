@@ -192,8 +192,8 @@
      "en": "Jobs that only call an external API (and don't need a local GPU) run successfully on the cluster, but the cluster still isn't giving jobs actual access to a GPU."
     },
     "evidence": {
-     "zh": "任务 1500585 在 qa-a10-034 这台机器（带 A10 GPU 的节点）上运行了 Python 进程，但任务记录里 cuda_visible_devices 显示为 null，说明实际上没有任何 GPU 设备暴露给这个任务。与此一致的是，该任务始终没有初始化 CUDA，也没有加载任何本地模型。",
-     "en": "Job 1500585 ran its Python process on machine qa-a10-034 (an A10-GPU node), but its job record reports cuda_visible_devices as null, meaning no GPU device was actually exposed to it. Consistent with that, the job never initialized CUDA or loaded any local model."
+     "zh": "这个任务在一台带 A10 GPU 的机器节点上运行了 Python 进程，但任务记录里 cuda_visible_devices 显示为 null，说明实际上没有任何 GPU 设备暴露给这个任务。与此一致的是，该任务始终没有初始化 CUDA，也没有加载任何本地模型。",
+     "en": "The job ran its Python process on an A10-GPU machine node, but its job record reports cuda_visible_devices as null, meaning no GPU device was actually exposed to it. Consistent with that, the job never initialized CUDA or loaded any local model."
     },
     "risk": {
      "zh": "因此，原计划用 LongChat 模型（需要在本地 GPU 上跑）做的完整位置对比实验无法完成。",
