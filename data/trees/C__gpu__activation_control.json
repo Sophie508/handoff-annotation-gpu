@@ -83,7 +83,7 @@
    "id": "n005",
    "parent": "n000",
    "node_type": "RESEARCH_QUESTION",
-   "status": "complete · 合并了 2 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Prompt wording alone may increase length without improving exact-match accuracy.",
    "key_evidence": [
     "Four required prompt conditions will be paired on the same 24 questions per dataset and model."
@@ -253,7 +253,7 @@
    "id": "n004__hyp",
    "parent": "n000",
    "node_type": "HYPOTHESIS",
-   "status": "complete · 合并了 5 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "The installed runtime can support direct activation hooks.",
    "key_evidence": "",
    "lessons": "",

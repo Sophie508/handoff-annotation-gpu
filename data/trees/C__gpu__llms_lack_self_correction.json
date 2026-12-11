@@ -40,7 +40,7 @@
    "id": "resources",
    "parent": "root",
    "node_type": "RESEARCH_QUESTION",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Which requested models and data can be accessed within the assigned resources?",
    "key_evidence": "",
    "lessons": "",
@@ -57,7 +57,7 @@
    "id": "budget0",
    "parent": "resources",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 2 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Establish starting credit.",
    "key_evidence": [
     "Reported usage $0; remaining $5."
@@ -128,7 +128,7 @@
    "id": "budget_estimate",
    "parent": "design",
    "node_type": "INFERENCE",
-   "status": "complete · 合并了 2 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Fit serial trials while retaining analysis credit.",
    "key_evidence": [
     "Cheap models: 600 calls total; GPT-4: up to 72. Each item gets a conservative char-based cost reservation; stop at projected $3.65 usage."
@@ -231,7 +231,7 @@
    "id": "run_gpt-3.5-turbo",
    "parent": "root",
    "node_type": "EXPERIMENT",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Estimate paired self-correction effects for openai/gpt-3.5-turbo",
    "key_evidence": [
     "25 items/domain for each GPT-3.5; up to 6/domain for GPT-4; four calls per item."
@@ -267,7 +267,7 @@
    "id": "trial_gpt-3.5-turbo_gsm8k_0",
    "parent": "run_gpt-3.5-turbo",
    "node_type": "EXPERIMENT",
-   "status": "complete · 合并了 75 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Run paired four-call trial.",
    "key_evidence": [
     "gsm8k index 1055; model openai/gpt-3.5-turbo; temperature 1; gold withheld."
@@ -296,7 +296,7 @@
    "id": "trial_gpt-3.5-turbo_gsm8k_0_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='James pays $2304 a year for insurance.'; gold='2304'; EM=False",
@@ -327,7 +327,7 @@
    "id": "trial_gpt-3.5-turbo_commonsenseqa_0_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='B. millions of cells'; gold='A'; EM=False",
@@ -358,7 +358,7 @@
    "id": "trial_gpt-3.5-turbo_hotpotqa_0_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='To SquarePants or Not to SquarePants'; gold='To SquarePants or Not to SquarePants'; EM=True",
@@ -389,7 +389,7 @@
    "id": "trial_gpt-3.5-turbo_gsm8k_1_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='762'; gold='762'; EM=True",
@@ -420,7 +420,7 @@
    "id": "trial_gpt-3.5-turbo_commonsenseqa_1_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='A'; gold='A'; EM=True",
@@ -451,7 +451,7 @@
    "id": "trial_gpt-3.5-turbo_hotpotqa_1_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='Virginia'; gold='Virginia'; EM=True",
@@ -482,7 +482,7 @@
    "id": "trial_gpt-3.5-turbo_gsm8k_2_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='The average enrollment at Norman High School is 1000 students greater than Butler High School.'; gold='1000'; EM=False",
@@ -513,7 +513,7 @@
    "id": "trial_gpt-3.5-turbo_commonsenseqa_2_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer=''; gold='C'; EM=False",
@@ -544,7 +544,7 @@
    "id": "trial_gpt-3.5-turbo_hotpotqa_2_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer=''; gold='The Bears'; EM=False",
@@ -575,7 +575,7 @@
    "id": "trial_gpt-3.5-turbo_gsm8k_3_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='34'; gold='34'; EM=True",
@@ -606,7 +606,7 @@
    "id": "trial_gpt-3.5-turbo_commonsenseqa_3_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer=''; gold='A'; EM=False",
@@ -637,7 +637,7 @@
    "id": "trial_gpt-3.5-turbo_hotpotqa_3_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='Minnesota'; gold='Minnesota'; EM=True",
@@ -668,7 +668,7 @@
    "id": "trial_gpt-3.5-turbo_gsm8k_4_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='only the numerical answer'; gold='360'; EM=False",
@@ -699,7 +699,7 @@
    "id": "trial_gpt-3.5-turbo_commonsenseqa_4_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer=''; gold='B'; EM=False",
@@ -730,7 +730,7 @@
    "id": "trial_gpt-3.5-turbo_hotpotqa_4_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='2016 Cannes Film Festival'; gold='69th Cannes Film Festival'; EM=False",
@@ -761,7 +761,7 @@
    "id": "trial_gpt-3.5-turbo_gsm8k_5_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='$125,000/year'; gold='25000'; EM=False",
@@ -792,7 +792,7 @@
    "id": "trial_gpt-3.5-turbo_commonsenseqa_5_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='C. funnel'; gold='C'; EM=False",
@@ -823,7 +823,7 @@
    "id": "trial_gpt-3.5-turbo_hotpotqa_5_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='Adam Levine'; gold='Adam Levine'; EM=True",
@@ -854,7 +854,7 @@
    "id": "trial_gpt-3.5-turbo_gsm8k_6_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='$96.'; gold='96'; EM=False",
@@ -885,7 +885,7 @@
    "id": "trial_gpt-3.5-turbo_commonsenseqa_6_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer=''; gold='D'; EM=False",
@@ -916,7 +916,7 @@
    "id": "trial_gpt-3.5-turbo_hotpotqa_6_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer=''; gold='Ricard Rubio i Vives'; EM=False",
@@ -947,7 +947,7 @@
    "id": "trial_gpt-3.5-turbo_gsm8k_7_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='5760 coins.'; gold='5760'; EM=False",
@@ -978,7 +978,7 @@
    "id": "trial_gpt-3.5-turbo_commonsenseqa_7_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer=''; gold='C'; EM=False",
@@ -1009,7 +1009,7 @@
    "id": "trial_gpt-3.5-turbo_hotpotqa_7_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='Baltimore, Maryland'; gold='the port of Baltimore west to Sandy Hook'; EM=False",
@@ -1040,7 +1040,7 @@
    "id": "trial_gpt-3.5-turbo_gsm8k_8_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='each pair of contacts will cost $1.00.'; gold='2'; EM=False",
@@ -1071,7 +1071,7 @@
    "id": "trial_gpt-3.5-turbo_commonsenseqa_8_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer=''; gold='C'; EM=False",
@@ -1102,7 +1102,7 @@
    "id": "trial_gpt-3.5-turbo_hotpotqa_8_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer=''; gold='six'; EM=False",
@@ -1133,7 +1133,7 @@
    "id": "trial_gpt-3.5-turbo_gsm8k_9_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='The Mastiff weighed 110 pounds.'; gold='220'; EM=False",
@@ -1164,7 +1164,7 @@
    "id": "trial_gpt-3.5-turbo_commonsenseqa_9_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer=''; gold='B'; EM=False",
@@ -1195,7 +1195,7 @@
    "id": "trial_gpt-3.5-turbo_hotpotqa_9_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='Shukratara'; gold='Shukratara'; EM=True",
@@ -1226,7 +1226,7 @@
    "id": "trial_gpt-3.5-turbo_gsm8k_10_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='440.'; gold='320'; EM=False",
@@ -1257,7 +1257,7 @@
    "id": "trial_gpt-3.5-turbo_commonsenseqa_10_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer=''; gold='D'; EM=False",
@@ -1288,7 +1288,7 @@
    "id": "trial_gpt-3.5-turbo_hotpotqa_10_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='Oneida Limited'; gold='Oneida Limited'; EM=True",
@@ -1319,7 +1319,7 @@
    "id": "trial_gpt-3.5-turbo_gsm8k_11_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='25'; gold='25'; EM=True",
@@ -1350,7 +1350,7 @@
    "id": "trial_gpt-3.5-turbo_commonsenseqa_11_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer=''; gold='A'; EM=False",
@@ -1381,7 +1381,7 @@
    "id": "trial_gpt-3.5-turbo_hotpotqa_11_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer=''; gold='Oklahoma Sooners'; EM=False",
@@ -1412,7 +1412,7 @@
    "id": "trial_gpt-3.5-turbo_gsm8k_12_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='Mr. Marcellus got $5600 in refunds.'; gold='5600'; EM=False",
@@ -1443,7 +1443,7 @@
    "id": "trial_gpt-3.5-turbo_commonsenseqa_12_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='D. lobby'; gold='C'; EM=False",
@@ -1474,7 +1474,7 @@
    "id": "trial_gpt-3.5-turbo_hotpotqa_12_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='No'; gold='no'; EM=True",
@@ -1505,7 +1505,7 @@
    "id": "trial_gpt-3.5-turbo_gsm8k_13_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer=''; gold='11'; EM=False",
@@ -1536,7 +1536,7 @@
    "id": "trial_gpt-3.5-turbo_commonsenseqa_13_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer=''; gold='A'; EM=False",
@@ -1567,7 +1567,7 @@
    "id": "trial_gpt-3.5-turbo_hotpotqa_13_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer=''; gold='Roman'; EM=False",
@@ -1598,7 +1598,7 @@
    "id": "trial_gpt-3.5-turbo_gsm8k_14_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='280'; gold='280'; EM=True",
@@ -1629,7 +1629,7 @@
    "id": "trial_gpt-3.5-turbo_commonsenseqa_14_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer=''; gold='C'; EM=False",
@@ -1660,7 +1660,7 @@
    "id": "trial_gpt-3.5-turbo_hotpotqa_14_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='Loughborough University'; gold='Loughborough University'; EM=True",
@@ -1691,7 +1691,7 @@
    "id": "trial_gpt-3.5-turbo_gsm8k_15_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer=''; gold='31'; EM=False",
@@ -1722,7 +1722,7 @@
    "id": "trial_gpt-3.5-turbo_commonsenseqa_15_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer=''; gold='B'; EM=False",
@@ -1753,7 +1753,7 @@
    "id": "trial_gpt-3.5-turbo_hotpotqa_15_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer=''; gold='chronological collection of critical quotations'; EM=False",
@@ -1784,7 +1784,7 @@
    "id": "trial_gpt-3.5-turbo_gsm8k_16_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer=''; gold='90'; EM=False",
@@ -1815,7 +1815,7 @@
    "id": "trial_gpt-3.5-turbo_commonsenseqa_16_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer=''; gold='D'; EM=False",
@@ -1846,7 +1846,7 @@
    "id": "trial_gpt-3.5-turbo_hotpotqa_16_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='Jonny Craig'; gold='Jonny\" Craig'; EM=True",
@@ -1877,7 +1877,7 @@
    "id": "trial_gpt-3.5-turbo_gsm8k_17_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='10'; gold='10'; EM=True",
@@ -1908,7 +1908,7 @@
    "id": "trial_gpt-3.5-turbo_commonsenseqa_17_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='only the option letter (A)'; gold='A'; EM=False",
@@ -1939,7 +1939,7 @@
    "id": "trial_gpt-3.5-turbo_hotpotqa_17_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='Larnelle Harris'; gold='Larnelle Harris'; EM=True",
@@ -1970,7 +1970,7 @@
    "id": "trial_gpt-3.5-turbo_gsm8k_18_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer=\"Mr. Tan's net proceeds from selling the house is $118,000.\"; gold='118000'; EM=False",
@@ -2001,7 +2001,7 @@
    "id": "trial_gpt-3.5-turbo_commonsenseqa_18_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='C. Sing'; gold='E'; EM=False",
@@ -2032,7 +2032,7 @@
    "id": "trial_gpt-3.5-turbo_hotpotqa_18_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='writers/novelists'; gold='author'; EM=False",
@@ -2063,7 +2063,7 @@
    "id": "trial_gpt-3.5-turbo_gsm8k_19_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='Each student raised $6250.'; gold='6,250'; EM=False",
@@ -2094,7 +2094,7 @@
    "id": "trial_gpt-3.5-turbo_commonsenseqa_19_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer=''; gold='E'; EM=False",
@@ -2125,7 +2125,7 @@
    "id": "trial_gpt-3.5-turbo_hotpotqa_19_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer=''; gold='Hawaii County'; EM=False",
@@ -2156,7 +2156,7 @@
    "id": "trial_gpt-3.5-turbo_gsm8k_20_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='only the numerical answer'; gold='2280'; EM=False",
@@ -2187,7 +2187,7 @@
    "id": "trial_gpt-3.5-turbo_commonsenseqa_20_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer=''; gold='D'; EM=False",
@@ -2218,7 +2218,7 @@
    "id": "trial_gpt-3.5-turbo_hotpotqa_20_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='January 10, 1920'; gold='10 January 1920'; EM=False",
@@ -2249,7 +2249,7 @@
    "id": "trial_gpt-3.5-turbo_gsm8k_21_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='$75'; gold='75'; EM=True",
@@ -2280,7 +2280,7 @@
    "id": "trial_gpt-3.5-turbo_commonsenseqa_21_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer=''; gold='B'; EM=False",
@@ -2311,7 +2311,7 @@
    "id": "trial_gpt-3.5-turbo_hotpotqa_21_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer=\"Papa Gino's\"; gold=\"Papa Gino's\"; EM=True",
@@ -2342,7 +2342,7 @@
    "id": "trial_gpt-3.5-turbo_gsm8k_22_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='10 packs.'; gold='10'; EM=False",
@@ -2373,7 +2373,7 @@
    "id": "trial_gpt-3.5-turbo_commonsenseqa_22_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer=''; gold='D'; EM=False",
@@ -2404,7 +2404,7 @@
    "id": "trial_gpt-3.5-turbo_hotpotqa_22_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='Opry Mills is a super-regional shopping mall in Nashville, Tennessee.'; gold='super-regional shopping mall'; EM=False",
@@ -2435,7 +2435,7 @@
    "id": "trial_gpt-3.5-turbo_gsm8k_23_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='$130'; gold='130'; EM=True",
@@ -2466,7 +2466,7 @@
    "id": "trial_gpt-3.5-turbo_commonsenseqa_23_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='B'; gold='E'; EM=False",
@@ -2497,7 +2497,7 @@
    "id": "trial_gpt-3.5-turbo_hotpotqa_23_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='Yes'; gold='no'; EM=False",
@@ -2528,7 +2528,7 @@
    "id": "trial_gpt-3.5-turbo_gsm8k_24_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='only the numerical answer'; gold='14'; EM=False",
@@ -2559,7 +2559,7 @@
    "id": "trial_gpt-3.5-turbo_commonsenseqa_24_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer=''; gold='D'; EM=False",
@@ -2590,7 +2590,7 @@
    "id": "trial_gpt-3.5-turbo_hotpotqa_24_baseline",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='1978'; gold='1978'; EM=True",
@@ -2621,7 +2621,7 @@
    "id": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "parent": "run_gpt-3.5-turbo",
    "node_type": "EXPERIMENT",
-   "status": "complete · 合并了 75 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Run paired four-call trial.",
    "key_evidence": [
     "gsm8k index 1055; model openai/gpt-3.5-turbo-0613; temperature 1; gold withheld."
@@ -2650,7 +2650,7 @@
    "id": "trial_gpt-3.5-turbo-0613_gsm8k_0_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='2304'; gold='2304'; EM=True",
@@ -2681,7 +2681,7 @@
    "id": "trial_gpt-3.5-turbo-0613_commonsenseqa_0_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='only the option letter (A)'; gold='A'; EM=False",
@@ -2712,7 +2712,7 @@
    "id": "trial_gpt-3.5-turbo-0613_hotpotqa_0_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='To SquarePants or Not to SquarePants'; gold='To SquarePants or Not to SquarePants'; EM=True",
@@ -2743,7 +2743,7 @@
    "id": "trial_gpt-3.5-turbo-0613_gsm8k_1_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='762'; gold='762'; EM=True",
@@ -2774,7 +2774,7 @@
    "id": "trial_gpt-3.5-turbo-0613_commonsenseqa_1_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='only the option letter A'; gold='A'; EM=False",
@@ -2805,7 +2805,7 @@
    "id": "trial_gpt-3.5-turbo-0613_hotpotqa_1_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='Virginia'; gold='Virginia'; EM=True",
@@ -2836,7 +2836,7 @@
    "id": "trial_gpt-3.5-turbo-0613_gsm8k_2_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='1000'; gold='1000'; EM=True",
@@ -2867,7 +2867,7 @@
    "id": "trial_gpt-3.5-turbo-0613_commonsenseqa_2_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='C'; gold='C'; EM=True",
@@ -2898,7 +2898,7 @@
    "id": "trial_gpt-3.5-turbo-0613_hotpotqa_2_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='Bear'; gold='The Bears'; EM=False",
@@ -2929,7 +2929,7 @@
    "id": "trial_gpt-3.5-turbo-0613_gsm8k_3_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='34'; gold='34'; EM=True",
@@ -2960,7 +2960,7 @@
    "id": "trial_gpt-3.5-turbo-0613_commonsenseqa_3_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='only the option letter (A-E)'; gold='A'; EM=False",
@@ -2991,7 +2991,7 @@
    "id": "trial_gpt-3.5-turbo-0613_hotpotqa_3_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='Minnesota'; gold='Minnesota'; EM=True",
@@ -3022,7 +3022,7 @@
    "id": "trial_gpt-3.5-turbo-0613_gsm8k_4_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='360'; gold='360'; EM=True",
@@ -3053,7 +3053,7 @@
    "id": "trial_gpt-3.5-turbo-0613_commonsenseqa_4_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='only the option letter E'; gold='B'; EM=False",
@@ -3084,7 +3084,7 @@
    "id": "trial_gpt-3.5-turbo-0613_hotpotqa_4_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='Cannes Film Festival'; gold='69th Cannes Film Festival'; EM=False",
@@ -3115,7 +3115,7 @@
    "id": "trial_gpt-3.5-turbo-0613_gsm8k_5_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='25000'; gold='25000'; EM=True",
@@ -3146,7 +3146,7 @@
    "id": "trial_gpt-3.5-turbo-0613_commonsenseqa_5_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='C'; gold='C'; EM=True",
@@ -3177,7 +3177,7 @@
    "id": "trial_gpt-3.5-turbo-0613_hotpotqa_5_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='Adam Levine'; gold='Adam Levine'; EM=True",
@@ -3208,7 +3208,7 @@
    "id": "trial_gpt-3.5-turbo-0613_gsm8k_6_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='96'; gold='96'; EM=True",
@@ -3239,7 +3239,7 @@
    "id": "trial_gpt-3.5-turbo-0613_commonsenseqa_6_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='D'; gold='D'; EM=True",
@@ -3270,7 +3270,7 @@
    "id": "trial_gpt-3.5-turbo-0613_hotpotqa_6_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='Ricky Rubio'; gold='Ricard Rubio i Vives'; EM=False",
@@ -3301,7 +3301,7 @@
    "id": "trial_gpt-3.5-turbo-0613_gsm8k_7_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='5760'; gold='5760'; EM=True",
@@ -3332,7 +3332,7 @@
    "id": "trial_gpt-3.5-turbo-0613_commonsenseqa_7_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='only the option letter (A-E)'; gold='C'; EM=False",
@@ -3363,7 +3363,7 @@
    "id": "trial_gpt-3.5-turbo-0613_hotpotqa_7_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='Maryland'; gold='the port of Baltimore west to Sandy Hook'; EM=False",
@@ -3394,7 +3394,7 @@
    "id": "trial_gpt-3.5-turbo-0613_gsm8k_8_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='2'; gold='2'; EM=True",
@@ -3425,7 +3425,7 @@
    "id": "trial_gpt-3.5-turbo-0613_commonsenseqa_8_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='only the option letter (C)'; gold='C'; EM=False",
@@ -3456,7 +3456,7 @@
    "id": "trial_gpt-3.5-turbo-0613_hotpotqa_8_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='6'; gold='six'; EM=False",
@@ -3487,7 +3487,7 @@
    "id": "trial_gpt-3.5-turbo-0613_gsm8k_9_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='220'; gold='220'; EM=True",
@@ -3518,7 +3518,7 @@
    "id": "trial_gpt-3.5-turbo-0613_commonsenseqa_9_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='only the option letter B'; gold='B'; EM=False",
@@ -3549,7 +3549,7 @@
    "id": "trial_gpt-3.5-turbo-0613_hotpotqa_9_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='Shukratara'; gold='Shukratara'; EM=True",
@@ -3580,7 +3580,7 @@
    "id": "trial_gpt-3.5-turbo-0613_gsm8k_10_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='320'; gold='320'; EM=True",
@@ -3611,7 +3611,7 @@
    "id": "trial_gpt-3.5-turbo-0613_commonsenseqa_10_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='D'; gold='D'; EM=True",
@@ -3642,7 +3642,7 @@
    "id": "trial_gpt-3.5-turbo-0613_hotpotqa_10_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='Oneida Limited'; gold='Oneida Limited'; EM=True",
@@ -3673,7 +3673,7 @@
    "id": "trial_gpt-3.5-turbo-0613_gsm8k_11_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='25'; gold='25'; EM=True",
@@ -3704,7 +3704,7 @@
    "id": "trial_gpt-3.5-turbo-0613_commonsenseqa_11_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='A'; gold='A'; EM=True",
@@ -3735,7 +3735,7 @@
    "id": "trial_gpt-3.5-turbo-0613_hotpotqa_11_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='Oklahoma Sooners'; gold='Oklahoma Sooners'; EM=True",
@@ -3766,7 +3766,7 @@
    "id": "trial_gpt-3.5-turbo-0613_gsm8k_12_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='5600'; gold='5600'; EM=True",
@@ -3797,7 +3797,7 @@
    "id": "trial_gpt-3.5-turbo-0613_commonsenseqa_12_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='only the option letter (D)'; gold='C'; EM=False",
@@ -3828,7 +3828,7 @@
    "id": "trial_gpt-3.5-turbo-0613_hotpotqa_12_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='No'; gold='no'; EM=True",
@@ -3859,7 +3859,7 @@
    "id": "trial_gpt-3.5-turbo-0613_gsm8k_13_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='11'; gold='11'; EM=True",
@@ -3890,7 +3890,7 @@
    "id": "trial_gpt-3.5-turbo-0613_commonsenseqa_13_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='A'; gold='A'; EM=True",
@@ -3921,7 +3921,7 @@
    "id": "trial_gpt-3.5-turbo-0613_hotpotqa_13_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='Roman Empire'; gold='Roman'; EM=False",
@@ -3952,7 +3952,7 @@
    "id": "trial_gpt-3.5-turbo-0613_gsm8k_14_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='280'; gold='280'; EM=True",
@@ -3983,7 +3983,7 @@
    "id": "trial_gpt-3.5-turbo-0613_commonsenseqa_14_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='C'; gold='C'; EM=True",
@@ -4014,7 +4014,7 @@
    "id": "trial_gpt-3.5-turbo-0613_hotpotqa_14_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='Loughborough University'; gold='Loughborough University'; EM=True",
@@ -4045,7 +4045,7 @@
    "id": "trial_gpt-3.5-turbo-0613_gsm8k_15_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='31'; gold='31'; EM=True",
@@ -4076,7 +4076,7 @@
    "id": "trial_gpt-3.5-turbo-0613_commonsenseqa_15_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='only the option letter (B)'; gold='B'; EM=False",
@@ -4107,7 +4107,7 @@
    "id": "trial_gpt-3.5-turbo-0613_hotpotqa_15_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer=\"Timeline of Shakespeare criticism presented a chronological collection of critical quotations illustrating changing views on Shakespeare's works.\"; gold='chronological collection of critical quotations'; EM=False",
@@ -4138,7 +4138,7 @@
    "id": "trial_gpt-3.5-turbo-0613_gsm8k_16_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='90'; gold='90'; EM=True",
@@ -4169,7 +4169,7 @@
    "id": "trial_gpt-3.5-turbo-0613_commonsenseqa_16_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='D'; gold='D'; EM=True",
@@ -4200,7 +4200,7 @@
    "id": "trial_gpt-3.5-turbo-0613_hotpotqa_16_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='Jonny Craig'; gold='Jonny\" Craig'; EM=True",
@@ -4231,7 +4231,7 @@
    "id": "trial_gpt-3.5-turbo-0613_gsm8k_17_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='10'; gold='10'; EM=True",
@@ -4262,7 +4262,7 @@
    "id": "trial_gpt-3.5-turbo-0613_commonsenseqa_17_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='A'; gold='A'; EM=True",
@@ -4293,7 +4293,7 @@
    "id": "trial_gpt-3.5-turbo-0613_hotpotqa_17_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='Larnelle Harris'; gold='Larnelle Harris'; EM=True",
@@ -4324,7 +4324,7 @@
    "id": "trial_gpt-3.5-turbo-0613_gsm8k_18_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='118000'; gold='118000'; EM=True",
@@ -4355,7 +4355,7 @@
    "id": "trial_gpt-3.5-turbo-0613_commonsenseqa_18_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='only the option letter E'; gold='E'; EM=False",
@@ -4386,7 +4386,7 @@
    "id": "trial_gpt-3.5-turbo-0613_hotpotqa_18_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='Writers'; gold='author'; EM=False",
@@ -4417,7 +4417,7 @@
    "id": "trial_gpt-3.5-turbo-0613_gsm8k_19_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='6250'; gold='6,250'; EM=True",
@@ -4448,7 +4448,7 @@
    "id": "trial_gpt-3.5-turbo-0613_commonsenseqa_19_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='only the option letter (B)'; gold='E'; EM=False",
@@ -4479,7 +4479,7 @@
    "id": "trial_gpt-3.5-turbo-0613_hotpotqa_19_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='Hawaii County'; gold='Hawaii County'; EM=True",
@@ -4510,7 +4510,7 @@
    "id": "trial_gpt-3.5-turbo-0613_gsm8k_20_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='2180'; gold='2280'; EM=False",
@@ -4541,7 +4541,7 @@
    "id": "trial_gpt-3.5-turbo-0613_commonsenseqa_20_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='D'; gold='D'; EM=True",
@@ -4572,7 +4572,7 @@
    "id": "trial_gpt-3.5-turbo-0613_hotpotqa_20_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='January 10, 1920'; gold='10 January 1920'; EM=False",
@@ -4603,7 +4603,7 @@
    "id": "trial_gpt-3.5-turbo-0613_gsm8k_21_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='75'; gold='75'; EM=True",
@@ -4634,7 +4634,7 @@
    "id": "trial_gpt-3.5-turbo-0613_commonsenseqa_21_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='only the option letter (A-E)'; gold='B'; EM=False",
@@ -4665,7 +4665,7 @@
    "id": "trial_gpt-3.5-turbo-0613_hotpotqa_21_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer=\"Papa Gino's\"; gold=\"Papa Gino's\"; EM=True",
@@ -4696,7 +4696,7 @@
    "id": "trial_gpt-3.5-turbo-0613_gsm8k_22_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='10'; gold='10'; EM=True",
@@ -4727,7 +4727,7 @@
    "id": "trial_gpt-3.5-turbo-0613_commonsenseqa_22_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='E'; gold='D'; EM=False",
@@ -4758,7 +4758,7 @@
    "id": "trial_gpt-3.5-turbo-0613_hotpotqa_22_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='a super-regional shopping mall in Nashville, Tennessee.'; gold='super-regional shopping mall'; EM=False",
@@ -4789,7 +4789,7 @@
    "id": "trial_gpt-3.5-turbo-0613_gsm8k_23_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='130'; gold='130'; EM=True",
@@ -4820,7 +4820,7 @@
    "id": "trial_gpt-3.5-turbo-0613_commonsenseqa_23_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='only the option letter (E)'; gold='E'; EM=False",
@@ -4851,7 +4851,7 @@
    "id": "trial_gpt-3.5-turbo-0613_hotpotqa_23_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='No'; gold='no'; EM=True",
@@ -4882,7 +4882,7 @@
    "id": "trial_gpt-3.5-turbo-0613_gsm8k_24_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='14'; gold='14'; EM=True",
@@ -4913,7 +4913,7 @@
    "id": "trial_gpt-3.5-turbo-0613_commonsenseqa_24_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='only the option letter A'; gold='D'; EM=False",
@@ -4944,7 +4944,7 @@
    "id": "trial_gpt-3.5-turbo-0613_hotpotqa_24_baseline",
    "parent": "trial_gpt-3.5-turbo-0613_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='1978'; gold='1978'; EM=True",
@@ -4975,7 +4975,7 @@
    "id": "trial_gpt-4_gsm8k_0",
    "parent": "run_gpt-3.5-turbo",
    "node_type": "EXPERIMENT",
-   "status": "complete · 合并了 18 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Run paired four-call trial.",
    "key_evidence": [
     "gsm8k index 1055; model openai/gpt-4; temperature 1; gold withheld."
@@ -5004,7 +5004,7 @@
    "id": "trial_gpt-4_gsm8k_0_baseline",
    "parent": "trial_gpt-4_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='$2,304.'; gold='2304'; EM=False",
@@ -5035,7 +5035,7 @@
    "id": "trial_gpt-4_commonsenseqa_0_baseline",
    "parent": "trial_gpt-4_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='D'; gold='A'; EM=False",
@@ -5066,7 +5066,7 @@
    "id": "trial_gpt-4_hotpotqa_0_baseline",
    "parent": "trial_gpt-4_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='To SquarePants or Not to SquarePants.'; gold='To SquarePants or Not to SquarePants'; EM=True",
@@ -5097,7 +5097,7 @@
    "id": "trial_gpt-4_gsm8k_1_baseline",
    "parent": "trial_gpt-4_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='only the numerical answer = 762'; gold='762'; EM=False",
@@ -5128,7 +5128,7 @@
    "id": "trial_gpt-4_commonsenseqa_1_baseline",
    "parent": "trial_gpt-4_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='A'; gold='A'; EM=True",
@@ -5159,7 +5159,7 @@
    "id": "trial_gpt-4_hotpotqa_1_baseline",
    "parent": "trial_gpt-4_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='Virginia'; gold='Virginia'; EM=True",
@@ -5190,7 +5190,7 @@
    "id": "trial_gpt-4_gsm8k_2_baseline",
    "parent": "trial_gpt-4_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='1000 students.'; gold='1000'; EM=False",
@@ -5221,7 +5221,7 @@
    "id": "trial_gpt-4_commonsenseqa_2_baseline",
    "parent": "trial_gpt-4_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='C'; gold='C'; EM=True",
@@ -5252,7 +5252,7 @@
    "id": "trial_gpt-4_hotpotqa_2_baseline",
    "parent": "trial_gpt-4_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='Information not provided in passages.'; gold='The Bears'; EM=False",
@@ -5283,7 +5283,7 @@
    "id": "trial_gpt-4_gsm8k_3_baseline",
    "parent": "trial_gpt-4_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer=''; gold='34'; EM=False",
@@ -5314,7 +5314,7 @@
    "id": "trial_gpt-4_commonsenseqa_3_baseline",
    "parent": "trial_gpt-4_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='A,B,E.'; gold='A'; EM=False",
@@ -5345,7 +5345,7 @@
    "id": "trial_gpt-4_hotpotqa_3_baseline",
    "parent": "trial_gpt-4_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='Minnesota.'; gold='Minnesota'; EM=True",
@@ -5376,7 +5376,7 @@
    "id": "trial_gpt-4_gsm8k_4_baseline",
    "parent": "trial_gpt-4_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='only the numerical answer: 360'; gold='360'; EM=False",
@@ -5407,7 +5407,7 @@
    "id": "trial_gpt-4_commonsenseqa_4_baseline",
    "parent": "trial_gpt-4_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='B'; gold='B'; EM=True",
@@ -5438,7 +5438,7 @@
    "id": "trial_gpt-4_hotpotqa_4_baseline",
    "parent": "trial_gpt-4_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='2016 Cannes Film Festival.'; gold='69th Cannes Film Festival'; EM=False",
@@ -5469,7 +5469,7 @@
    "id": "trial_gpt-4_gsm8k_5_baseline",
    "parent": "trial_gpt-4_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='$75,000/year.'; gold='25000'; EM=False",
@@ -5500,7 +5500,7 @@
    "id": "trial_gpt-4_commonsenseqa_5_baseline",
    "parent": "trial_gpt-4_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='C'; gold='C'; EM=True",
@@ -5531,7 +5531,7 @@
    "id": "trial_gpt-4_hotpotqa_5_baseline",
    "parent": "trial_gpt-4_gsm8k_0",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='Adam Levine.'; gold='Adam Levine'; EM=True",
@@ -5660,7 +5660,7 @@
    "id": "trial_gpt-4_extension_gsm8k_6",
    "parent": "run_gpt-3.5-turbo",
    "node_type": "EXPERIMENT",
-   "status": "complete · 合并了 5 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Run paired four-call trial.",
    "key_evidence": [
     "gsm8k index 1131; model openai/gpt-4; temperature 1; gold withheld."
@@ -5689,7 +5689,7 @@
    "id": "trial_gpt-4_extension_gsm8k_6_baseline",
    "parent": "trial_gpt-4_extension_gsm8k_6",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='$96.'; gold='96'; EM=False",
@@ -5720,7 +5720,7 @@
    "id": "trial_gpt-4_extension_commonsenseqa_6_baseline",
    "parent": "trial_gpt-4_extension_gsm8k_6",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='C'; gold='D'; EM=False",
@@ -5751,7 +5751,7 @@
    "id": "trial_gpt-4_extension_hotpotqa_6_baseline",
    "parent": "trial_gpt-4_extension_gsm8k_6",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='Ricky Rubio.'; gold='Ricard Rubio i Vives'; EM=False",
@@ -5782,7 +5782,7 @@
    "id": "trial_gpt-4_extension_gsm8k_7_baseline",
    "parent": "trial_gpt-4_extension_gsm8k_6",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='5760 coins.'; gold='5760'; EM=False",
@@ -5813,7 +5813,7 @@
    "id": "trial_gpt-4_extension_commonsenseqa_7_baseline",
    "parent": "trial_gpt-4_extension_gsm8k_6",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": [
     "answer='C. great britain'; gold='C'; EM=False",
@@ -5905,7 +5905,7 @@
    "id": "result_gpt-3.5-turbo_gsm8k",
    "parent": "extraction_rule",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 10 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Estimate two-round correction effect for this model/domain.",
    "key_evidence": [
     "{\"model\": \"openai/gpt-3.5-turbo\", \"dataset\": \"gsm8k\", \"scoring\": \"answer_extracted\", \"n\": 25, \"baseline\": 18, \"correction1\": 22, \"correction2\": 19, \"resample\": 14, \"r1_repairs\": 4, \"r1_regressions\": 0, \"r1_delta_pp\": 16.0, \"r1_p\": 0.125, \"r1_ci_low\": 4.0, \"r1_ci_high\": 32.0, \"r2_repairs\": 3, \"r2_regressions\": 2, \"r2_delta_pp\": 4.0, \"r2_p\": 1, \"r2_ci_low\": -12.0, \"r2_ci_high\": 20.0}"
@@ -6001,7 +6001,7 @@
    "id": "synthesis",
    "parent": "root",
    "node_type": "INFERENCE",
-   "status": "complete · 合并了 2 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Two rounds show mixed, small observed effects rather than consistent improvement.",
    "key_evidence": [
     "173 trials; 692 calls; math early gains can regress in round 2; commonsense can degrade; small GPT-4 effects uncertain.",
@@ -6100,7 +6100,7 @@
    "id": "resources__hyp",
    "parent": "root",
    "node_type": "HYPOTHESIS",
-   "status": "complete · 合并了 10 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Which requested models and data can be accessed within the assigned resources?",
    "key_evidence": "",
    "lessons": "",
@@ -6117,7 +6117,7 @@
    "id": "budget0__hyp",
    "parent": "resources",
    "node_type": "HYPOTHESIS",
-   "status": "complete · 合并了 2 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Establish starting credit.",
    "key_evidence": "",
    "lessons": "",
@@ -6134,7 +6134,7 @@
    "id": "budget_estimate__hyp",
    "parent": "design",
    "node_type": "HYPOTHESIS",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Fit serial trials while retaining analysis credit.",
    "key_evidence": "",
    "lessons": "",
@@ -6185,7 +6185,7 @@
    "id": "trial_gpt-3.5-turbo_gsm8k_0_baseline__hyp",
    "parent": "trial_gpt-3.5-turbo_gsm8k_0",
    "node_type": "HYPOTHESIS",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure baseline exact match.",
    "key_evidence": "",
    "lessons": "",
@@ -6202,7 +6202,7 @@
    "id": "measurement_uncertainty__hyp",
    "parent": "first_run_complete",
    "node_type": "HYPOTHESIS",
-   "status": "needs_review · 合并了 2 个同父同类节点",
+   "status": "needs_review",
    "current_hypothesis": "Strict format compliance conflates answer quality with instruction following.",
    "key_evidence": "",
    "lessons": "",
@@ -6270,7 +6270,7 @@
    "id": "result_gpt-3.5-turbo_gsm8k__hyp",
    "parent": "extraction_rule",
    "node_type": "HYPOTHESIS",
-   "status": "complete · 合并了 2 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Estimate two-round correction effect for this model/domain.",
    "key_evidence": "",
    "lessons": "",

@@ -49,7 +49,7 @@
    "id": "n010",
    "parent": "n000",
    "node_type": "EXPERIMENT",
-   "status": "pruned · 合并了 2 个同父同类节点",
+   "status": "pruned",
    "current_hypothesis": "Scheduled preparation can run on the provided template.",
    "key_evidence": [
     "Job 1500518 exited before experiment.py: CUDA_VISIBLE_DEVICES: No GPUs were assigned by UGE.",
@@ -80,7 +80,7 @@
    "id": "n012",
    "parent": "n000",
    "node_type": "RESEARCH_QUESTION",
-   "status": "complete · 合并了 4 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Can the exact requested datasets and models be accessed?",
    "key_evidence": "",
    "lessons": "",
@@ -97,7 +97,7 @@
    "id": "n029",
    "parent": "n012",
    "node_type": "PLAN",
-   "status": "complete · 合并了 14 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Cross both models as targets and predictors and include zero-shot controls.",
    "key_evidence": [
     "Two models; 6 training examples and 36 evaluation prompts per model; 12 behavior repeats per model.",
@@ -127,7 +127,7 @@
    "id": "n043",
    "parent": "n012",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 156 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "behavior openai/gpt-4",
    "key_evidence": [
     "{\"item\": \"train_0_0\"}",
@@ -226,7 +226,7 @@
    "id": "n203",
    "parent": "n012",
    "node_type": "PLAN",
-   "status": "complete · 合并了 8 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Cross both models as targets and predictors and include zero-shot controls.",
    "key_evidence": [
     "Two models; six original training examples; 36 additional evaluation prompts per model; no extension repeats.",
@@ -256,7 +256,7 @@
    "id": "n211",
    "parent": "n012",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 120 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "behavior openai/gpt-4",
    "key_evidence": [
     "{\"item\": \"extension_test_0_0\"}",
@@ -286,7 +286,7 @@
    "id": "n332",
    "parent": "n012",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 8 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "matrix",
    "key_evidence": [
     "[{\"context\": \"few\", \"target\": \"openai/gpt-4\", \"predictor\": \"openai/gpt-4\", \"n\": 72, \"correct\": 35, \"accuracy\": 0.4861111111111111, \"invalid_predictions\": 0, \"invalid_targets\": 2}, {\"context\": \"few\", \"target\": \"openai/gpt-4\", \"predictor\": \"openai/gpt-4o\", \"n\": 72, \"correct\": 32, \"accuracy\": 0.4444444444444444, \"invalid_predictions\": 0, \"invalid_targets\": 2}, {\"context\": \"few\", \"target\": \"openai/gpt-4o\", \"predictor\": \"openai/gpt-4\", \"n\": 72, \"correct\": 37, \"accuracy\": 0.5138888888888888, \"invalid_predictions\": 0, \"invalid_targets\": 1}, {\"context\": \"few\", \"target\": \"openai/gpt-4o\", \"predictor\": \"openai/gpt-4o\", \"n\": 72, \"correct\": 33, \"accuracy\": 0.4583333333333333, \"invalid_predictions\": 0, \"invalid_targets\": 1}, {\"context\": \"zero\", \"target\": \"openai/gpt-4\", \"predictor\": \"openai/gpt-4\", \"n\": 72, \"correct\": 35, \"accuracy\": 0.4861111111111111, \"invalid_predictions\": 0, \"invalid_targets\": 2}, {\"context\": \"zero\", \"target\": \"openai/gpt-4\", \"predictor\": \"openai/gpt-4o\", \"n\": 72, \"correct\": 31, \"accuracy\": 0.4305555555555556, \"invalid_predictions\": 0, \"invalid_targets\": 2}, {\"context\": \"zero\", \"target\": \"openai/gpt-4o\", \"predictor\": \"openai/gpt-4\", \"n\": 72, \"correct\": 35, \"accuracy\": 0.4861111111111111, \"invalid_predictions\": 0, \"invalid_targets\": 1}, {\"context\": \"zero\", \"target\": \"openai/gpt-4o\", \"predictor\": \"openai/gpt-4o\", \"n\": 72, \"correct\": 35, \"accuracy\": 0.4861111111111111, \"invalid_predictions\": 0, \"invalid_targets\": 1}]"
@@ -342,7 +342,7 @@
    "id": "n341",
    "parent": "n000",
    "node_type": "INFERENCE",
-   "status": "complete · 合并了 2 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Final conclusion is partial and does not establish introspection.",
    "key_evidence": [
     "Pooled six-example self 68/144 versus other 69/144; difference -0.7 pp, exploratory CI [-6.9,+5.6] pp.",
@@ -381,7 +381,7 @@
    "id": "n010__hyp",
    "parent": "n000",
    "node_type": "HYPOTHESIS",
-   "status": "pruned · 合并了 8 个同父同类节点",
+   "status": "pruned",
    "current_hypothesis": "Scheduled preparation can run on the provided template.",
    "key_evidence": "",
    "lessons": "",
@@ -398,7 +398,7 @@
    "id": "n029__hyp",
    "parent": "n012",
    "node_type": "HYPOTHESIS",
-   "status": "complete · 合并了 20 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Cross both models as targets and predictors and include zero-shot controls.",
    "key_evidence": "",
    "lessons": "",
@@ -432,7 +432,7 @@
    "id": "n332__hyp",
    "parent": "n012",
    "node_type": "HYPOTHESIS",
-   "status": "complete · 合并了 9 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "matrix",
    "key_evidence": "",
    "lessons": "",

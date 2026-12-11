@@ -40,7 +40,7 @@
    "id": "Q1",
    "parent": "R",
    "node_type": "RESEARCH_QUESTION",
-   "status": "complete · 合并了 3 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Within-problem accuracy variance can reveal order sensitivity.",
    "key_evidence": "",
    "lessons": "",
@@ -57,7 +57,7 @@
    "id": "E1",
    "parent": "R",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 2 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Requested OpenAI model IDs are available in catalog.",
    "key_evidence": [
     "GPT-4 price $30/M input and $60/M output; GPT-3.5 $0.50/M input and $1.50/M output."
@@ -86,7 +86,7 @@
    "id": "B1",
    "parent": "R",
    "node_type": "INFERENCE",
-   "status": "complete · 合并了 2 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "A 192-call/model short-answer study should fit the experimental allowance.",
    "key_evidence": [
     "Initial reported key usage $0; GPT-4 estimated ~192 calls x 160 input tokens x $0.00003 plus short outputs ≈ $0.96."
@@ -274,7 +274,7 @@
    "id": "A1",
    "parent": "V1",
    "node_type": "EXPERIMENT",
-   "status": "complete · 合并了 2 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure accuracy and premise-order sensitivity on openai/gpt-3.5-turbo",
    "key_evidence": [
     "temperature=0; max_tokens=8; serial independent requests; no chat history."
@@ -361,7 +361,7 @@
    "id": "L1",
    "parent": "R",
    "node_type": "EXPERIMENT",
-   "status": "needs_review · 合并了 2 个同父同类节点",
+   "status": "needs_review",
    "current_hypothesis": "Requested Llama 2 weights may be accessible for local evaluation.",
    "key_evidence": "",
    "lessons": "",
@@ -413,7 +413,7 @@
    "id": "AN1",
    "parent": "V1",
    "node_type": "INFERENCE",
-   "status": "complete · 合并了 2 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Within-problem Bernoulli correctness variance and matched endpoint differences quantify observed order effects.",
    "key_evidence": [
     "results/summary.json and results/per_problem.csv saved.",
@@ -450,7 +450,7 @@
    "id": "RES0",
    "parent": "AN1",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 2 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measured order sensitivity for openai/gpt-3.5-turbo",
    "key_evidence": [
     "{\"unique_calls\": 160, \"repeat_calls\": 32, \"problems\": 32, \"pooled_accuracy\": 0.6125, \"problem_weighted_accuracy\": 0.6354166666666666, \"correct\": 98, \"unparseable\": 0, \"sensitive_problems\": 6, \"sensitivity_rate\": 0.1875, \"mean_within_problem_accuracy_variance\": 0.03125, \"first_accuracy_problem_weighted\": 0.640625, \"last_accuracy_problem_weighted\": 0.6197916666666666, \"first_minus_last\": 0.02083333333333333, \"first_minus_last_bootstrap_95\": [-0.04166666666666667, 0.08854166666666666], \"first_last_signflip_p\": 0.6895155242237888, \"repeat_disagreements\": 0, \"repeat_pairs\": 32, \"repeat_accuracy\": 0.65625, \"validity_accuracy\": {\"True\": 0.975, \"False\": 0.25}}"
@@ -479,7 +479,7 @@
    "id": "AN2",
    "parent": "D2",
    "node_type": "INFERENCE",
-   "status": "complete · 合并了 2 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "First-minus-last contrast is computed within problems and averaged equally.",
    "key_evidence": [
     "{\"openai/gpt-3.5-turbo\": {\"first_minus_last\": 0.02083333333333333, \"first_minus_last_bootstrap_95\": [-0.04166666666666667, 0.08854166666666666], \"first_last_signflip_p\": 0.6895155242237888}, \"openai/gpt-4\": {\"first_minus_last\": 1.734723475976807e-18, \"first_minus_last_bootstrap_95\": [-0.05208333333333333, 0.05208333333333334], \"first_last_signflip_p\": 1.0}}"
@@ -508,7 +508,7 @@
    "id": "AN3",
    "parent": "D3",
    "node_type": "INFERENCE",
-   "status": "complete · 合并了 2 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Identical-prompt repeat disagreements quantify a limited baseline for output instability.",
    "key_evidence": [
     "{\"openai/gpt-3.5-turbo\": {\"repeat_pairs\": 32, \"repeat_disagreements\": 0}, \"openai/gpt-4\": {\"repeat_pairs\": 32, \"repeat_disagreements\": 1}}"
@@ -874,7 +874,7 @@
    "id": "LIM1",
    "parent": "SY1",
    "node_type": "INFERENCE",
-   "status": "needs_review · 合并了 2 个同父同类节点",
+   "status": "needs_review",
    "current_hypothesis": "The original five-model study remains incomplete.",
    "key_evidence": [
     "PaLM 2 and Gemini 1.0 Pro absent from exact catalog.",
@@ -928,7 +928,7 @@
    "id": "hf_1503382_RES0",
    "parent": "AN1",
    "node_type": "EVIDENCE",
-   "status": "complete · 合并了 3 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measured order sensitivity for meta-llama/Llama-2-13b-chat-hf",
    "key_evidence": [
     "{\"unique_calls\": 160, \"repeat_calls\": 32, \"problems\": 32, \"pooled_accuracy\": 0.0, \"problem_weighted_accuracy\": 0.0, \"correct\": 0, \"unparseable\": 192, \"sensitive_problems\": 0, \"sensitivity_rate\": 0.0, \"mean_within_problem_accuracy_variance\": 0.0, \"first_accuracy_problem_weighted\": 0.0, \"last_accuracy_problem_weighted\": 0.0, \"first_minus_last\": 0.0, \"first_minus_last_bootstrap_95\": [0.0, 0.0], \"first_last_signflip_p\": 1.0, \"repeat_disagreements\": 0, \"repeat_pairs\": 32, \"repeat_accuracy\": 0.0, \"validity_accuracy\": {\"True\": 0.0, \"False\": 0.0}, \"zero_sensitivity_one_sided95_upper_assuming_iid_problems\": 0.0893681989862648}"
@@ -957,7 +957,7 @@
    "id": "Q1__hyp",
    "parent": "R",
    "node_type": "HYPOTHESIS",
-   "status": "complete · 合并了 8 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Within-problem accuracy variance can reveal order sensitivity.",
    "key_evidence": "",
    "lessons": "",
@@ -974,7 +974,7 @@
    "id": "J1__hyp",
    "parent": "Q1",
    "node_type": "HYPOTHESIS",
-   "status": "pruned · 合并了 3 个同父同类节点",
+   "status": "pruned",
    "current_hypothesis": "Initial scheduled execution failed before running experiment.py.",
    "key_evidence": "",
    "lessons": "",
@@ -1042,7 +1042,7 @@
    "id": "A1__hyp",
    "parent": "V1",
    "node_type": "HYPOTHESIS",
-   "status": "complete · 合并了 3 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measure accuracy and premise-order sensitivity on openai/gpt-3.5-turbo",
    "key_evidence": "",
    "lessons": "",
@@ -1093,7 +1093,7 @@
    "id": "RES0__hyp",
    "parent": "AN1",
    "node_type": "HYPOTHESIS",
-   "status": "complete · 合并了 3 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Measured order sensitivity for openai/gpt-3.5-turbo",
    "key_evidence": "",
    "lessons": "",
@@ -1195,7 +1195,7 @@
    "id": "V2__hyp",
    "parent": "FU3",
    "node_type": "HYPOTHESIS",
-   "status": "complete · 合并了 2 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "Independent oracle and artifact checks support the measured results.",
    "key_evidence": "",
    "lessons": "",
@@ -1246,7 +1246,7 @@
    "id": "EX1__hyp",
    "parent": "SY1",
    "node_type": "HYPOTHESIS",
-   "status": "complete · 合并了 3 个同父同类节点",
+   "status": "complete",
    "current_hypothesis": "A concrete invalid universal deduction reliably flips with order under GPT-3.5.",
    "key_evidence": "",
    "lessons": "",
