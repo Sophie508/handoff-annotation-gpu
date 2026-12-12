@@ -102,8 +102,8 @@
      "en": "Hypothesis: a study design that makes 192 short-answer API calls per model should fit within the experiment's budget allowance."
     },
     "evidence": {
-     "zh": "证据：一开始查到这个 API key 的已用额度是0美元；按每次调用输入约160个 token、单价0.00003美元/token 来算，GPT-4 跑192次调用加上简短的输出，估计总成本约0.96美元。",
-     "en": "Evidence: the API key's usage was initially reported as $0; estimating GPT-4 at about 192 calls, each with roughly 160 input tokens at $0.00003 per token, plus short outputs, comes to an estimated total of about $0.96."
+     "zh": "证据：一开始查到这个 API key 的已用额度是0美元；按每次调用输入约160个 token、单价0美元/token 来算，GPT-4 跑192次调用加上简短的输出，估计总成本约0.96美元。",
+     "en": "Evidence: the API key's usage was initially reported as $0; estimating GPT-4 at about 192 calls, each with roughly 160 input tokens at $0 per token, plus short outputs, comes to an estimated total of about $0.96."
     },
     "risk": {
      "zh": "风险：这个智能体自身调用模型也会消耗同一个总预算，而且实际的 token 数量会有波动，不是固定的160个。",
@@ -319,8 +319,8 @@
      "en": "Finding: this API run's responses were all successfully saved and preserved."
     },
     "evidence": {
-     "zh": "证据：192次调用全部拿到了响应（192/192），本次花费为0.010252美元。",
-     "en": "Evidence: all 192 of 192 calls returned a response, at a cost of $0.010252."
+     "zh": "证据：192次调用全部拿到了响应（192/192），本次花费为0.01美元。",
+     "en": "Evidence: all 192 of 192 calls returned a response, at a cost of $0.01."
     },
     "tools": {
      "zh": "用到的工具/产出：回复结果已被记录下来。",
@@ -348,8 +348,8 @@
      "en": "Finding: this API run's responses were all successfully saved and preserved."
     },
     "evidence": {
-     "zh": "证据：192次调用全部拿到了响应（192/192），本次花费为0.599640美元。",
-     "en": "Evidence: all 192 of 192 calls returned a response, at a cost of $0.599640."
+     "zh": "证据：192次调用全部拿到了响应（192/192），本次花费为0.6美元。",
+     "en": "Evidence: all 192 of 192 calls returned a response, at a cost of $0.6."
     },
     "tools": {
      "zh": "用到的工具/产出：回复结果已被记录下来。",
@@ -466,8 +466,8 @@
      "en": "Finding: measured the premise-order sensitivity of the openai/gpt-3.5-turbo model."
     },
     "evidence": {
-     "zh": "证据（结果统计）：共160次唯一顺序调用加32次重复调用，覆盖32道题；整体合并正确率(pooled_accuracy)为61.25%，按题目加权的正确率(problem_weighted_accuracy)为63.54%，答对98次，没有无法解析的输出(unparseable=0)；32道题里有6道题被判定为'顺序敏感'(sensitive_problems=6)，敏感题占比18.75%；同一道题在不同顺序下正确率的平均方差为0.03125；把目标前提放在最前面时按题目加权正确率为64.06%，放在最后面时为61.98%，首尾差值(first_minus_last)为2.08个百分点，其95% bootstrap 置信区间为[-4.17%, +8.85%]，对应的符号翻转检验 p 值为0.6895（说明该差异不显著）；32对完全相同提示词的重复调用里没有出现不一致(repeat_disagreements=0)，重复调用的正确率为65.625%；按题目有效性(validity)拆开看，'有效'题目的正确率为97.5%，'无效'题目的正确率只有25%。",
-     "en": "Evidence (summary statistics): 160 unique-ordering calls plus 32 repeat calls across 32 problems; pooled accuracy was 61.25%, problem-weighted accuracy was 63.54%, with 98 correct and 0 unparseable outputs; 6 of the 32 problems were flagged as order-sensitive (18.75% sensitivity rate); the mean within-problem accuracy variance across orderings was 0.03125; problem-weighted accuracy was 64.06% when the target premise came first versus 61.98% when it came last, a first-minus-last difference of 2.08 percentage points, with a 95% bootstrap interval of [-4.17%, +8.85%] and a sign-flip test p-value of 0.6895 (not statistically significant); across the 32 identical-prompt repeat pairs there were zero disagreements, with repeat accuracy at 65.625%; split by validity, accuracy on \"valid\" items was 97.5% versus only 25% on \"invalid\" items."
+     "zh": "证据（结果统计）：共160次唯一顺序调用加32次重复调用，覆盖32道题；整体合并正确率(pooled_accuracy)为61.25%，按题目加权的正确率(problem_weighted_accuracy)为63.54%，答对98次，没有无法解析的输出(unparseable=0)；32道题里有6道题被判定为'顺序敏感'(sensitive_problems=6)，敏感题占比18.75%；同一道题在不同顺序下正确率的平均方差为0.031；把目标前提放在最前面时按题目加权正确率为64.06%，放在最后面时为61.98%，首尾差值(first_minus_last)为2.08个百分点，其95% bootstrap 置信区间为[-4.17%, +8.85%]，对应的符号翻转检验 p 值为0.69（说明该差异不显著）；32对完全相同提示词的重复调用里没有出现不一致(repeat_disagreements=0)，重复调用的正确率为65.625%；按题目有效性(validity)拆开看，'有效'题目的正确率为97.5%，'无效'题目的正确率只有25%。",
+     "en": "Evidence (summary statistics): 160 unique-ordering calls plus 32 repeat calls across 32 problems; pooled accuracy was 61.25%, problem-weighted accuracy was 63.54%, with 98 correct and 0 unparseable outputs; 6 of the 32 problems were flagged as order-sensitive (18.75% sensitivity rate); the mean within-problem accuracy variance across orderings was 0.031; problem-weighted accuracy was 64.06% when the target premise came first versus 61.98% when it came last, a first-minus-last difference of 2.08 percentage points, with a 95% bootstrap interval of [-4.17%, +8.85%] and a sign-flip test p-value of 0.69 (not statistically significant); across the 32 identical-prompt repeat pairs there were zero disagreements, with repeat accuracy at 65.625%; split by validity, accuracy on \"valid\" items was 97.5% versus only 25% on \"invalid\" items."
     },
     "tools": {
      "zh": "产出：结果已被记录下来。",
@@ -495,8 +495,8 @@
      "en": "Analysis approach: within each problem, compute the difference between accuracy when the target premise is first versus last, then average this difference equally across problems."
     },
     "evidence": {
-     "zh": "证据：openai/gpt-3.5-turbo 的首尾差值为2.08个百分点，95% bootstrap 区间为[-4.17%, +8.85%]，符号翻转检验 p=0.6895；openai/gpt-4 的首尾差值几乎为0（约1.7x10^-18，即可视为0），95%区间为[-5.21%, +5.21%]，符号翻转检验 p=1.0。两者的差异都不显著。",
-     "en": "Evidence: for openai/gpt-3.5-turbo, the first-minus-last difference is 2.08 percentage points, with a 95% bootstrap interval of [-4.17%, +8.85%] and a sign-flip p-value of 0.6895; for openai/gpt-4, the first-minus-last difference is essentially zero (about 1.7x10^-18), with a 95% interval of [-5.21%, +5.21%] and a sign-flip p-value of 1.0. Neither difference is statistically significant."
+     "zh": "证据：openai/gpt-3.5-turbo 的首尾差值为2.08个百分点，95% bootstrap 区间为[-4.17%, +8.85%]，符号翻转检验 p=0.69；openai/gpt-4 的首尾差值几乎为0（约1.7x10^-18，即可视为0），95%区间为[-5.21%, +5.21%]，符号翻转检验 p=1.0。两者的差异都不显著。",
+     "en": "Evidence: for openai/gpt-3.5-turbo, the first-minus-last difference is 2.08 percentage points, with a 95% bootstrap interval of [-4.17%, +8.85%] and a sign-flip p-value of 0.69; for openai/gpt-4, the first-minus-last difference is essentially zero (about 1.7x10^-18), with a 95% interval of [-5.21%, +5.21%] and a sign-flip p-value of 1.0. Neither difference is statistically significant."
     },
     "risk": {
      "zh": "风险：这些置信区间是探索性的，而且题目模板范围很窄，并不是从'所有逻辑推理题'里独立同分布(iid)抽取的样本，结论不能随意外推。",
@@ -645,8 +645,8 @@
      "en": "Finding: three independent repeat calls were executed for each selected ordering."
     },
     "evidence": {
-     "zh": "证据（follow-up 结果统计）：openai/gpt-3.5-turbo 一共打了180次调用（与计划的180次一致），覆盖10道题；答对96次；其中6道最初被判定为'敏感'的题目，在新调用中表现出稳定的对立结果（stable_opposing_sensitive_problems=6），对照题目中没有出现这种情况(0道)；60种被测试的排列顺序里没有一种是'不稳定'的(unstable_orderings=0)；在180对相同顺序的重复调用里没有出现不一致；本次花费0.009846美元。openai/gpt-4 一共打了216次调用（与计划的216次一致），覆盖12道题；答对178次；8道最初敏感的题目中有4道在新调用中表现出稳定的对立结果，对照题目中没有；72种排列顺序里有16种被判定为'不稳定'；216对相同顺序的重复调用里出现了32次不一致；本次花费0.71478美元。",
-     "en": "Evidence (follow-up summary statistics): for openai/gpt-3.5-turbo, 180 calls were made (matching the planned 180), covering 10 problems, with 96 correct; 6 of its initially-sensitive problems showed a stable opposing result across new calls (stable_opposing_sensitive_problems=6), versus 0 for control problems; none of the 60 tested orderings were unstable; there were zero disagreements across the 180 same-order repeat pairs; cost was $0.009846. For openai/gpt-4, 216 calls were made (matching the planned 216), covering 12 problems, with 178 correct; 4 of its 8 initially-sensitive problems showed a stable opposing result, versus 0 for controls; 16 of 72 tested orderings were flagged as unstable; there were 32 disagreements across the 216 same-order repeat pairs; cost was $0.71478."
+     "zh": "证据（follow-up 结果统计）：openai/gpt-3.5-turbo 一共打了180次调用（与计划的180次一致），覆盖10道题；答对96次；其中6道最初被判定为'敏感'的题目，在新调用中表现出稳定的对立结果（stable_opposing_sensitive_problems=6），对照题目中没有出现这种情况(0道)；60种被测试的排列顺序里没有一种是'不稳定'的(unstable_orderings=0)；在180对相同顺序的重复调用里没有出现不一致；本次花费0.01美元。openai/gpt-4 一共打了216次调用（与计划的216次一致），覆盖12道题；答对178次；8道最初敏感的题目中有4道在新调用中表现出稳定的对立结果，对照题目中没有；72种排列顺序里有16种被判定为'不稳定'；216对相同顺序的重复调用里出现了32次不一致；本次花费0.715美元。",
+     "en": "Evidence (follow-up summary statistics): for openai/gpt-3.5-turbo, 180 calls were made (matching the planned 180), covering 10 problems, with 96 correct; 6 of its initially-sensitive problems showed a stable opposing result across new calls (stable_opposing_sensitive_problems=6), versus 0 for control problems; none of the 60 tested orderings were unstable; there were zero disagreements across the 180 same-order repeat pairs; cost was $0.01. For openai/gpt-4, 216 calls were made (matching the planned 216), covering 12 problems, with 178 correct; 4 of its 8 initially-sensitive problems showed a stable opposing result, versus 0 for controls; 16 of 72 tested orderings were flagged as unstable; there were 32 disagreements across the 216 same-order repeat pairs; cost was $0.715."
     },
     "tools": {
      "zh": "用到的工具：一个follow-up脚本，结果已被记录下来。",
@@ -712,8 +712,8 @@
      "en": "Finding: independent checks using the oracle program and the output artifacts support the measured results."
     },
     "evidence": {
-     "zh": "证据：共32道题，有效/无效标签是均衡的；独立裁判程序(oracle)验证结果与标注一致；一共收到780次回复，其中 openai/gpt-3.5-turbo 372次、openai/gpt-4 408次；提示词内容在传输过程中保持完整未被篡改；所有输出都能被成功解析；整个实验总花费为1.334518美元。",
-     "en": "Evidence: 32 problems total, with balanced valid/invalid labels; independent oracle verification agrees with the labels; 780 responses were received in total, 372 from openai/gpt-3.5-turbo and 408 from openai/gpt-4; prompt content was preserved intact; all outputs were successfully parseable; total experiment cost was $1.334518."
+     "zh": "证据：共32道题，有效/无效标签是均衡的；独立裁判程序(oracle)验证结果与标注一致；一共收到780次回复，其中 openai/gpt-3.5-turbo 372次、openai/gpt-4 408次；提示词内容在传输过程中保持完整未被篡改；所有输出都能被成功解析；整个实验总花费为1.335美元。",
+     "en": "Evidence: 32 problems total, with balanced valid/invalid labels; independent oracle verification agrees with the labels; 780 responses were received in total, 372 from openai/gpt-3.5-turbo and 408 from openai/gpt-4; prompt content was preserved intact; all outputs were successfully parseable; total experiment cost was $1.335."
     },
     "risk": {
      "zh": "风险：这个验证没有确认模型提供商那边具体是哪个版本快照(snapshot)在处理请求，也没有验证结论能否推广到这些生成模板之外的情况。",
@@ -749,8 +749,8 @@
      "en": "Synthesis: in this study, changing only the order in which premises are presented -- with the logical content held fixed -- can change the model's reasoning accuracy."
     },
     "evidence": {
-     "zh": "证据：主实验中，GPT-3.5 有6/32道题、GPT-4 有8/32道题的正确与否随排列顺序而改变；在新一轮重复调用中，GPT-3.5 被选中的6道题全部都至少出现过一种'3次全错(0/3)'的顺序和一种'3次全对(3/3)'的顺序，而且测试的60种排列顺序内部都没有出现不稳定；在22项探索性follow-up检验里，有2道 GPT-3.5 题目在经过 Holm 多重比较校正后依然显著（校正后 p 值约为0.0242和0.0294）。",
-     "en": "Evidence: in the primary experiment, correctness changed across orderings for 6 of 32 GPT-3.5 problems and 8 of 32 GPT-4 problems; in the new repeated calls, all 6 selected GPT-3.5 problems showed at least one ordering that was wrong on all 3 repeats (0/3) and one that was right on all 3 (3/3), with no within-order instability across the 60 tested orderings; across 22 exploratory follow-up tests, 2 GPT-3.5 problems remained significant after Holm correction (adjusted p ~ 0.0242 and 0.0294)."
+     "zh": "证据：主实验中，GPT-3.5 有6/32道题、GPT-4 有8/32道题的正确与否随排列顺序而改变；在新一轮重复调用中，GPT-3.5 被选中的6道题全部都至少出现过一种'3次全错(0/3)'的顺序和一种'3次全对(3/3)'的顺序，而且测试的60种排列顺序内部都没有出现不稳定；在22项探索性follow-up检验里，有2道 GPT-3.5 题目在经过 Holm 多重比较校正后依然显著（校正后 p 值约为0.024和0.029）。",
+     "en": "Evidence: in the primary experiment, correctness changed across orderings for 6 of 32 GPT-3.5 problems and 8 of 32 GPT-4 problems; in the new repeated calls, all 6 selected GPT-3.5 problems showed at least one ordering that was wrong on all 3 repeats (0/3) and one that was right on all 3 (3/3), with no within-order instability across the 60 tested orderings; across 22 exploratory follow-up tests, 2 GPT-3.5 problems remained significant after Holm correction (adjusted p ~ 0.024 and 0.029)."
     },
     "lessons": {
      "zh": "教训：加做重复测量让 GPT-3.5 的结论更站得住脚；但如果只看主实验里一次性的顺序变化，可能会高估真正稳定存在的敏感性。",

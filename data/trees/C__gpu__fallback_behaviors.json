@@ -186,8 +186,8 @@
      "en": "The remaining budget is enough to support analysis of the GPU-only trials (the ones that don't call a paid API)."
     },
     "evidence": {
-     "zh": "再次查询预算状态，显示已用花费约0.6186275美元，剩余约4.3813725美元。",
-     "en": "Checking the budget status again showed about $0.6186275 of usage reported so far, with about $4.3813725 remaining."
+     "zh": "再次查询预算状态，显示已用花费约0.619美元，剩余约4.381美元。",
+     "en": "Checking the budget status again showed about $0.619 of usage reported so far, with about $4.381 remaining."
     },
     "tools": {
      "zh": "用一个查询预算状态的脚本查询当前预算使用情况。",

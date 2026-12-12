@@ -155,8 +155,8 @@
      "en": "The synthetic test results check whether the scaling-exponent estimator can correctly recover known scaling behavior when only a short, finite range of scales is available."
     },
     "evidence": {
-     "zh": "对于 8 条白噪声合成信号，基于小波的标度估计量 S 的平均值为 0.431（标准差 0.101），另一个标度估计量 H 的平均值为 0.519（标准差 0.0492）——接近纯白噪声理论上应有的 0.5。两者所依赖的对数-对数回归拟合优度（R²）分别为：S_r2 平均 0.986（标准差 0.0105），H_r2 平均 0.992（标准差 0.00355），说明拟合都很好，尽管 S 的数值本身偏离了理论预期。对于 8 条随机游走合成信号，S 平均值为 1.43（标准差 0.230），H 平均值为 1.49（标准差 0.127）——接近该估计方法下随机游走理论应有的 1.5。对应的拟合优度为 S_r2 平均 0.998（标准差 0.00383），H_r2 平均 0.996（标准差 0.00223）。",
-     "en": "For the 8 white-noise synthetic signals, the wavelet-based scaling estimator S averaged 0.431 (SD, standard deviation, 0.101), while the second scaling estimator H averaged 0.519 (SD 0.0492) — close to the 0.5 value expected for pure white noise. The goodness-of-fit (R-squared) of the underlying log-log regressions averaged 0.986 (SD 0.0105) for S and 0.992 (SD 0.00355) for H, so both fits were tight even though S was somewhat off from the expected value. For the 8 random-walk synthetic signals, S averaged 1.43 (SD 0.230) and H averaged 1.49 (SD 0.127) — close to the 1.5 value expected for a random walk under this estimator. The fit quality there was S_r2 mean 0.998 (SD 0.00383) and H_r2 mean 0.996 (SD 0.00223)."
+     "zh": "对于 8 条白噪声合成信号，基于小波的标度估计量 S 的平均值为 0.431（标准差 0.101），另一个标度估计量 H 的平均值为 0.519（标准差 0.049）——接近纯白噪声理论上应有的 0.5。两者所依赖的对数-对数回归拟合优度（R²）分别为：S_r2 平均 0.986（标准差 0.011），H_r2 平均 0.992（标准差 0.004），说明拟合都很好，尽管 S 的数值本身偏离了理论预期。对于 8 条随机游走合成信号，S 平均值为 1.43（标准差 0.230），H 平均值为 1.49（标准差 0.127）——接近该估计方法下随机游走理论应有的 1.5。对应的拟合优度为 S_r2 平均 0.998（标准差 0.004），H_r2 平均 0.996（标准差 0.002）。",
+     "en": "For the 8 white-noise synthetic signals, the wavelet-based scaling estimator S averaged 0.431 (SD, standard deviation, 0.101), while the second scaling estimator H averaged 0.519 (SD 0.049) — close to the 0.5 value expected for pure white noise. The goodness-of-fit (R-squared) of the underlying log-log regressions averaged 0.986 (SD 0.011) for S and 0.992 (SD 0.004) for H, so both fits were tight even though S was somewhat off from the expected value. For the 8 random-walk synthetic signals, S averaged 1.43 (SD 0.230) and H averaged 1.49 (SD 0.127) — close to the 1.5 value expected for a random walk under this estimator. The fit quality there was S_r2 mean 0.998 (SD 0.004) and H_r2 mean 0.996 (SD 0.002)."
     },
     "risk": {
      "zh": "这里只做了 8 次重复；而且基于小波的 S 指标只是从信号整体的积分轮廓（integrated profile）算出来的一个替代量，并没有被验证为真正意义上逐点的 Hölder 指数（衡量信号在每一点局部粗糙/平滑程度的指标）。",
@@ -256,8 +256,8 @@
      "en": "Now that storage has been fixed, it should be possible to run another tracked job using the same experimental settings that were already prepared."
     },
     "evidence": {
-     "zh": "此前登记的三个集群作业已经不在队列里了，但期望产出的两个输出文件都不存在——说明这几次作业实际上没有产出结果。目前已花费预算 2.3991175 美元，剩余 2.6008825 美元。用户认为之前失败的原因是集群磁盘空间耗尽（属于基础设施问题，不是代码本身的 bug），并表示已经修复了提交用的 wrapper 脚本。",
-     "en": "The three previously registered cluster jobs are no longer in the job queue, but neither of the two expected output files exists — meaning they didn't actually produce results. Budget spent so far is USD 2.3991175, leaving USD 2.6008825 remaining. The user attributed the earlier failures to the cluster's disk having run out of space (an infrastructure problem, not a code bug) and reported that the submission wrapper script has since been fixed."
+     "zh": "此前登记的三个集群作业已经不在队列里了，但期望产出的两个输出文件都不存在——说明这几次作业实际上没有产出结果。目前已花费预算 2.399 美元，剩余 2.601 美元。用户认为之前失败的原因是集群磁盘空间耗尽（属于基础设施问题，不是代码本身的 bug），并表示已经修复了提交用的 wrapper 脚本。",
+     "en": "The three previously registered cluster jobs are no longer in the job queue, but neither of the two expected output files exists — meaning they didn't actually produce results. Budget spent so far is USD 2.399, leaving USD 2.601 remaining. The user attributed the earlier failures to the cluster's disk having run out of space (an infrastructure problem, not a code bug) and reported that the submission wrapper script has since been fixed."
     },
     "tools": {
      "zh": "用一个集群作业状态命令查看作业状态，用一个预算查询命令查看预算余额，并列出了 results 目录的内容。",
@@ -368,8 +368,8 @@
      "en": "Calling the API actually produced real generated continuations."
     },
     "evidence": {
-     "zh": "原计划要生成的 48 个输出全部顺利完成（对应 12 个前缀 × 2 种温度 × 2 种提示词的因子设计）。这次调用 API 的花费为 0.0499 美元。",
-     "en": "All 48 of the planned 48 outputs were completed successfully (consistent with the 12 prefixes x 2 temperatures x 2 prompts factorial design). The API calls for this cost USD 0.0499."
+     "zh": "原计划要生成的 48 个输出全部顺利完成（对应 12 个前缀 × 2 种温度 × 2 种提示词的因子设计）。这次调用 API 的花费为 0.05 美元。",
+     "en": "All 48 of the planned 48 outputs were completed successfully (consistent with the 12 prefixes x 2 temperatures x 2 prompts factorial design). The API calls for this cost USD 0.05."
     },
     "tools": {
      "zh": "这一步是通过运行实验脚本的排期作业完成的。",
@@ -487,8 +487,8 @@
      "en": "A calibration step quantifies how much bias and noise the scaling estimators have."
     },
     "evidence": {
-     "zh": "这次校准针对每种『信号长度 × 信号类型』的组合，都跑了 100 次重复的合成信号（n=100）。在长度 N=256 的白噪声信号上，H 均值为 0.505（标准差 0.0749），S 均值为 0.474（标准差 0.232）——两者都接近理论预期的 0.5，但 S 的波动明显更大；拟合优度为 H_r2 均值 0.985（标准差 0.0107），S_r2 均值 0.974（标准差 0.0437）。在 N=256 的随机游走信号上，H 均值为 1.46（标准差 0.148），S 均值为 1.46（标准差 0.161）——两者都接近理论预期的 1.5；拟合优度为 H_r2 均值 0.990（标准差 0.00887），S_r2 均值 0.999（标准差 0.00158）。在更长的 N=512 白噪声信号上，H 均值为 0.497（标准差 0.0478），S 均值为 0.433（标准差 0.154），拟合优度为 H_r2 均值 0.989（标准差 0.00720），S_r2 均值 0.981（标准差 0.0249）——也就是说，即便信号变长，S 的偏差和噪声也没有明显减小。在 N=512 的随机游走信号上，H 均值为 1.48（标准差 0.0911），S 均值为 1.47（标准差 0.131），拟合优度为 H_r2 均值 0.995（标准差 0.00469），S_r2 均值 0.999（标准差 0.000895）。",
-     "en": "This calibration ran 100 replicate synthetic signals (n=100) for each combination of signal length and signal type. At length N=256, white-noise signals gave H mean 0.505 (SD, standard deviation, 0.0749) and S mean 0.474 (SD 0.232) — both near the expected 0.5, though S was noisier; fit quality was H_r2 mean 0.985 (SD 0.0107) and S_r2 mean 0.974 (SD 0.0437). At N=256, random-walk signals gave H mean 1.46 (SD 0.148) and S mean 1.46 (SD 0.161) — both near the expected 1.5; fit quality was H_r2 mean 0.990 (SD 0.00887) and S_r2 mean 0.999 (SD 0.00158). At the longer length N=512, white-noise signals gave H mean 0.497 (SD 0.0478) and S mean 0.433 (SD 0.154), with fit quality H_r2 mean 0.989 (SD 0.00720) and S_r2 mean 0.981 (SD 0.0249) — so S's bias and noise did not shrink much even with the longer signal. At N=512, random-walk signals gave H mean 1.48 (SD 0.0911) and S mean 1.47 (SD 0.131), with fit quality H_r2 mean 0.995 (SD 0.00469) and S_r2 mean 0.999 (SD 0.000895)."
+     "zh": "这次校准针对每种『信号长度 × 信号类型』的组合，都跑了 100 次重复的合成信号（n=100）。在长度 N=256 的白噪声信号上，H 均值为 0.505（标准差 0.075），S 均值为 0.474（标准差 0.232）——两者都接近理论预期的 0.5，但 S 的波动明显更大；拟合优度为 H_r2 均值 0.985（标准差 0.011），S_r2 均值 0.974（标准差 0.044）。在 N=256 的随机游走信号上，H 均值为 1.46（标准差 0.148），S 均值为 1.46（标准差 0.161）——两者都接近理论预期的 1.5；拟合优度为 H_r2 均值 0.990（标准差 0.009），S_r2 均值 0.999（标准差 0.002）。在更长的 N=512 白噪声信号上，H 均值为 0.497（标准差 0.048），S 均值为 0.433（标准差 0.154），拟合优度为 H_r2 均值 0.989（标准差 0.007），S_r2 均值 0.981（标准差 0.025）——也就是说，即便信号变长，S 的偏差和噪声也没有明显减小。在 N=512 的随机游走信号上，H 均值为 1.48（标准差 0.091），S 均值为 1.47（标准差 0.131），拟合优度为 H_r2 均值 0.995（标准差 0.005），S_r2 均值 0.999（标准差 0.001）。",
+     "en": "This calibration ran 100 replicate synthetic signals (n=100) for each combination of signal length and signal type. At length N=256, white-noise signals gave H mean 0.505 (SD, standard deviation, 0.075) and S mean 0.474 (SD 0.232) — both near the expected 0.5, though S was noisier; fit quality was H_r2 mean 0.985 (SD 0.011) and S_r2 mean 0.974 (SD 0.044). At N=256, random-walk signals gave H mean 1.46 (SD 0.148) and S mean 1.46 (SD 0.161) — both near the expected 1.5; fit quality was H_r2 mean 0.990 (SD 0.009) and S_r2 mean 0.999 (SD 0.002). At the longer length N=512, white-noise signals gave H mean 0.497 (SD 0.048) and S mean 0.433 (SD 0.154), with fit quality H_r2 mean 0.989 (SD 0.007) and S_r2 mean 0.981 (SD 0.025) — so S's bias and noise did not shrink much even with the longer signal. At N=512, random-walk signals gave H mean 1.48 (SD 0.091) and S mean 1.47 (SD 0.131), with fit quality H_r2 mean 0.995 (SD 0.005) and S_r2 mean 0.999 (SD 0.001)."
     },
     "risk": {
      "zh": "用于拟合标度指数的尺度范围较短且有限，这会限制估计结果的可靠程度。",
@@ -522,8 +522,8 @@
      "en": "The recovered GPU run completed successfully and produced real measurements on actual language data."
     },
     "evidence": {
-     "zh": "这次集群作业以返回码 0（成功）结束，运行耗时 1584.94 秒，使用了四块 NVIDIA A10 GPU。该作业产出了 48 条 GPT-3.5 生成的续写、48 条 Mistral 生成的续写，以及 12 条人类续写，合计打分出 108 条惊讶度信号。加载 Gemma 模型时报出了 OSError，因此这次作业没有生成或打分任何 Gemma 的续写。本次作业结束后，累计花费达到 2.7437215 美元。",
-     "en": "This cluster job finished with return code 0 (success), took 1584.94 seconds to run, and used four NVIDIA A10 GPUs. It produced 48 GPT-3.5-generated continuations, 48 Mistral-generated continuations, and the 12 human continuations, giving 108 scored surprisal signals in total. Loading the Gemma model threw an OSError, so no Gemma continuations were generated or scored in this run. After this job, cumulative budget usage stood at USD 2.7437215."
+     "zh": "这次集群作业以返回码 0（成功）结束，运行耗时 1584.94 秒，使用了四块 NVIDIA A10 GPU。该作业产出了 48 条 GPT-3.5 生成的续写、48 条 Mistral 生成的续写，以及 12 条人类续写，合计打分出 108 条惊讶度信号。加载 Gemma 模型时报出了 OSError，因此这次作业没有生成或打分任何 Gemma 的续写。本次作业结束后，累计花费达到 2.744 美元。",
+     "en": "This cluster job finished with return code 0 (success), took 1584.94 seconds to run, and used four NVIDIA A10 GPUs. It produced 48 GPT-3.5-generated continuations, 48 Mistral-generated continuations, and the 12 human continuations, giving 108 scored surprisal signals in total. Loading the Gemma model threw an OSError, so no Gemma continuations were generated or scored in this run. After this job, cumulative budget usage stood at USD 2.744."
     },
     "tools": {
      "zh": "使用一个集群作业等待命令等待作业完成，随后查看了运行完成状态和软件环境记录，并用一个预算查询命令查了预算情况。",
@@ -553,8 +553,8 @@
      "en": "At a continuation length of 512 tokens, GPT-3.5's standard-prompt continuations show lower H than the matched human continuations."
     },
     "evidence": {
-     "zh": "在采样温度为 0.2 时，GPT-3.5 与配对人类续写之间 H 值的差异（模型减人类）为 -0.05596，bootstrap 置信区间为 [-0.08247, -0.02894]，基于 n=12 对配对文章——该区间不包含零。在温度 1.2 时，同样的对比为 -0.06375，置信区间为 [-0.09794, -0.02759]，n=12——同样不包含零。相对地，对于另一个标度指标 S，所有模型与人类的对比，其置信区间都包含零，说明在 S 上没有发现有统计支持的差异。",
-     "en": "At sampling temperature 0.2, the paired difference in H between GPT-3.5 and the matching human continuation (model minus human) was -0.05596, with a bootstrap confidence interval of [-0.08247, -0.02894] across n=12 matched articles — an interval that excludes zero. At temperature 1.2, the same contrast was -0.06375, with confidence interval [-0.09794, -0.02759], n=12 — also excluding zero. In contrast, for the other scaling measure S, every model-vs-human contrast's confidence interval includes zero, meaning no statistically supported difference was found for S."
+     "zh": "在采样温度为 0.2 时，GPT-3.5 与配对人类续写之间 H 值的差异（模型减人类）为 -0.056，bootstrap 置信区间为 [-0.082, -0.029]，基于 n=12 对配对文章——该区间不包含零。在温度 1.2 时，同样的对比为 -0.064，置信区间为 [-0.098, -0.028]，n=12——同样不包含零。相对地，对于另一个标度指标 S，所有模型与人类的对比，其置信区间都包含零，说明在 S 上没有发现有统计支持的差异。",
+     "en": "At sampling temperature 0.2, the paired difference in H between GPT-3.5 and the matching human continuation (model minus human) was -0.056, with a bootstrap confidence interval of [-0.082, -0.029] across n=12 matched articles — an interval that excludes zero. At temperature 1.2, the same contrast was -0.064, with confidence interval [-0.098, -0.028], n=12 — also excluding zero. In contrast, for the other scaling measure S, every model-vs-human contrast's confidence interval includes zero, meaning no statistically supported difference was found for S."
     },
     "risk": {
      "zh": "这些置信区间是探索性的，没有做多重比较校正，而且只基于一个评分模型和 12 篇文章。",
@@ -612,8 +612,8 @@
      "en": "For Mistral, the temperature setting carries information about which H bin a continuation falls into, even though there isn't a clearly resolved shift in the mean H value."
     },
     "evidence": {
-     "zh": "在 512 个 token 长度下，针对 Mistral，温度条件与分箱后的 H 值之间的互信息为 0.1164 nats，置换检验（permutation test）得到的 p 值为 0.00399——这是一个具有统计显著性的关联。但如果直接看不同温度条件下 H 均值的差异（而不是分箱分布），对比值为 +0.02873，置信区间为 [-0.00630, 0.06479]，该区间包含零。",
-     "en": "At 512 tokens, the mutual information between the temperature condition and the binned H value for Mistral is 0.1164 nats, with a permutation-test p-value of 0.00399 — a statistically significant association. But looking directly at the mean H difference between temperature conditions (rather than the binned distribution), the contrast is +0.02873 with a confidence interval of [-0.00630, 0.06479], which includes zero."
+     "zh": "在 512 个 token 长度下，针对 Mistral，温度条件与分箱后的 H 值之间的互信息为 0.116 nats，置换检验（permutation test）得到的 p 值为 0.004——这是一个具有统计显著性的关联。但如果直接看不同温度条件下 H 均值的差异（而不是分箱分布），对比值为 +0.029，置信区间为 [-0.006, 0.065]，该区间包含零。",
+     "en": "At 512 tokens, the mutual information between the temperature condition and the binned H value for Mistral is 0.116 nats, with a permutation-test p-value of 0.004 — a statistically significant association. But looking directly at the mean H difference between temperature conditions (rather than the binned distribution), the contrast is +0.029 with a confidence interval of [-0.006, 0.065], which includes zero."
     },
     "lessons": {
      "zh": "通过分箱比较分布得出『两个变量存在统计依赖关系』，和得出『配对均值发生了偏移』，是两种不同的结论——二者可能并不一致，需要分开看待，不能混为一谈。",

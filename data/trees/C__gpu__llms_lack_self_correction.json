@@ -5643,8 +5643,8 @@
      "en": "Without changing the experiment's protocol, run more paired trials to increase the sample size for GPT-4."
     },
     "evidence": {
-     "zh": "到目前为止，这个API密钥总共已经用掉了1.609602美元，剩下的额度还足够再跑一些额外的 GPT-4 试验；接下来打算按照原先就定好的抽样顺序，继续跑第6到第24个样本，GPT-4调用总数上限设为300次，并且仍然保持原来那条偏保守的3.65美元止损线不变。",
-     "en": "So far this API key has used a total of $1.609602, and there is still enough credit left to run additional GPT-4 trials; the plan is to continue through the predetermined sample order from rank 6 to rank 24, keeping the GPT-4 call total capped at 300, while still holding to the same conservative $3.65 stop-spending threshold."
+     "zh": "到目前为止，这个API密钥总共已经用掉了1.61美元，剩下的额度还足够再跑一些额外的 GPT-4 试验；接下来打算按照原先就定好的抽样顺序，继续跑第6到第24个样本，GPT-4调用总数上限设为300次，并且仍然保持原来那条偏保守的3.65美元止损线不变。",
+     "en": "So far this API key has used a total of $1.61, and there is still enough credit left to run additional GPT-4 trials; the plan is to continue through the predetermined sample order from rank 6 to rank 24, keeping the GPT-4 call total capped at 300, while still holding to the same conservative $3.65 stop-spending threshold."
     },
     "risk": {
      "zh": "风险提醒：不能在看到结果之后再回头修改提示词（这样会破坏实验的公正性），答案提取方式带来的差异要单独报告，不能和主结果混在一起。",
@@ -5859,8 +5859,8 @@
      "en": "While running the extra GPT-4 trials, hold back part of the remaining budget specifically for the final analysis step, rather than spending all of it on running more trials."
     },
     "evidence": {
-     "zh": "查询到的预算状态是：目前已使用3.049812美元，总额度上限是5美元，剩余可用额度是1.95美元；按偏保守的方式估算，再跑下一条数据大概要花掉0.691美元。",
-     "en": "The budget check shows: $3.049812 used so far, out of a $5 total limit, leaving $1.95 remaining; a conservative estimate puts the cost of running one more item at about $0.691."
+     "zh": "查询到的预算状态是：目前已使用3.05美元，总额度上限是5美元，剩余可用额度是1.95美元；按偏保守的方式估算，再跑下一条数据大概要花掉0.691美元。",
+     "en": "The budget check shows: $3.05 used so far, out of a $5 total limit, leaving $1.95 remaining; a conservative estimate puts the cost of running one more item at about $0.691."
     }
    }
   },
@@ -6087,8 +6087,8 @@
      "en": "Record, as the final figure, how much budget/credit this task actually ended up using in total."
     },
     "evidence": {
-     "zh": "最终快照记录的是：总共花费了4.223872美元，还剩余0.776128美元额度。这个花费数字既包含了研究agent自己思考时调用模型的费用，也包含了实验本身调用模型的费用；之后如果还要生成最终的回复，可能还会再增加一些花费。",
-     "en": "The final snapshot shows: $4.223872 spent in total, with $0.776128 remaining. This usage figure includes both the research agent's own model calls (its reasoning) and the experiment's model calls; generating the final response afterward may add a bit more to this total."
+     "zh": "最终快照记录的是：总共花费了4.224美元，还剩余0.776美元额度。这个花费数字既包含了研究agent自己思考时调用模型的费用，也包含了实验本身调用模型的费用；之后如果还要生成最终的回复，可能还会再增加一些花费。",
+     "en": "The final snapshot shows: $4.224 spent in total, with $0.776 remaining. This usage figure includes both the research agent's own model calls (its reasoning) and the experiment's model calls; generating the final response afterward may add a bit more to this total."
     },
     "tools": {
      "zh": "这个最终数字是运行一个查询预算状态的脚本得出的。",

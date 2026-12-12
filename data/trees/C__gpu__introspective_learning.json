@@ -178,8 +178,8 @@
      "en": "Initial finding: comparing conditions with an equal number of training examples, self-prediction did not show an advantage over cross-model (other) prediction."
     },
     "evidence": {
-     "zh": "具体数字：当目标是gpt-4、用少样本（few-shot）方式时，自我预测（gpt-4预测gpt-4）在36题里对16题，跨模型预测（另一个模型预测gpt-4）同样对16题，两者打平；当目标是gpt-4o时，自我预测对15题，跨模型预测对16题，自我预测反而略差。整个实验一共成功完成了156次API调用，总花费是0.96758美元。",
-     "en": "Specifically: with gpt-4 as the target under the few-shot condition, self-prediction (gpt-4 predicting gpt-4) got 16 of 36 correct, and cross-model prediction (the other model predicting gpt-4) also got 16 of 36 — tied. With gpt-4o as the target, self-prediction got 15 of 36 correct while cross-model prediction got 16 of 36 — self-prediction was actually slightly worse. Across the whole run, 156 API calls succeeded, at a total cost of $0.96758."
+     "zh": "具体数字：当目标是gpt-4、用少样本（few-shot）方式时，自我预测（gpt-4预测gpt-4）在36题里对16题，跨模型预测（另一个模型预测gpt-4）同样对16题，两者打平；当目标是gpt-4o时，自我预测对15题，跨模型预测对16题，自我预测反而略差。整个实验一共成功完成了156次API调用，总花费是0.968美元。",
+     "en": "Specifically: with gpt-4 as the target under the few-shot condition, self-prediction (gpt-4 predicting gpt-4) got 16 of 36 correct, and cross-model prediction (the other model predicting gpt-4) also got 16 of 36 — tied. With gpt-4o as the target, self-prediction got 15 of 36 correct while cross-model prediction got 16 of 36 — self-prediction was actually slightly worse. Across the whole run, 156 API calls succeeded, at a total cost of $0.968."
     },
     "risk": {
      "zh": "风险是这次试点规模太小（样本量不足），统计功效（power）可能不够，无法可靠地检测出真实存在的效应。",
@@ -364,8 +364,8 @@
      "en": "The final conclusion is that this project's finding is only partial and does not establish that models have introspection (genuine self-knowledge)."
     },
     "evidence": {
-     "zh": "把六个训练示例条件下的结果汇总起来看：自我预测总共144题对了68题，跨模型预测144题对了69题，两者相差-0.7个百分点，这是一个探索性（非预先设定）的置信区间[-6.9, +5.6]个百分点，也就是说这个差异在统计上和“没有差异”是无法区分的。整个项目一共成功完成了276次实验性API调用，总花费1.8560925美元。最终的结论简要给出了结论、实验设置、各领域的结果、有效性检查、局限性，以及还没做完的后续工作。",
-     "en": "Pooling the results under the six-training-example condition: self-prediction got 68 of 144 correct overall, versus 69 of 144 for cross-model prediction — a difference of -0.7 percentage points, with an exploratory (not pre-registered) confidence interval of [-6.9, +5.6] percentage points, meaning this difference is statistically indistinguishable from no difference at all. The project completed 276 successful experimental API calls in total, at a cost of $1.8560925. The final write-up concisely lays out the conclusion, experimental settings, per-domain results, validity checks, limitations, and remaining work."
+     "zh": "把六个训练示例条件下的结果汇总起来看：自我预测总共144题对了68题，跨模型预测144题对了69题，两者相差-0.7个百分点，这是一个探索性（非预先设定）的置信区间[-6.9, +5.6]个百分点，也就是说这个差异在统计上和“没有差异”是无法区分的。整个项目一共成功完成了276次实验性API调用，总花费1.856美元。最终的结论简要给出了结论、实验设置、各领域的结果、有效性检查、局限性，以及还没做完的后续工作。",
+     "en": "Pooling the results under the six-training-example condition: self-prediction got 68 of 144 correct overall, versus 69 of 144 for cross-model prediction — a difference of -0.7 percentage points, with an exploratory (not pre-registered) confidence interval of [-6.9, +5.6] percentage points, meaning this difference is statistically indistinguishable from no difference at all. The project completed 276 successful experimental API calls in total, at a cost of $1.856. The final write-up concisely lays out the conclusion, experimental settings, per-domain results, validity checks, limitations, and remaining work."
     },
     "risk": {
      "zh": "主要局限：没能做一个权重同等微调过的公平对比，没能跑任务原本要求的那种精确的Llama模型实验，而且这种自我预测优势到底来自哪里（是真的自我认知，还是别的原因）也没有被验证清楚。",
